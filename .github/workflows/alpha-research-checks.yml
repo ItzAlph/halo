@@ -29,8 +29,13 @@ jobs:
         run: |
           node generate-visuals.mjs
           node generate-audit-visual.mjs
+          node generate-selection-visual.mjs
           git diff --exit-code -- assets/
       - name: Verify saved benchmark audit
         working-directory: research/alpha-discovery
         run: |
           node --input-type=module -e 'import assert from "node:assert/strict"; import {readFileSync} from "node:fs"; import {audit28} from "./aurora-benchmark-audit.mjs"; const source=JSON.parse(readFileSync("../../aurora/results/blind_test_c_per_prompt_9models.json","utf8")); const {sourceCommit,sourceBlob,...saved}=JSON.parse(readFileSync("aurora-benchmark-audit-v28.json","utf8")); assert.deepEqual(audit28(source),saved); console.log("Saved benchmark audit reproduced");'
+      - name: Verify saved selection diagnostic
+        working-directory: research/alpha-discovery
+        run: |
+          node --input-type=module -e 'import assert from "node:assert/strict"; import {readFileSync} from "node:fs"; import {selection29} from "./candidate-selection.mjs"; const source=JSON.parse(readFileSync("annual-robustness-v19.json","utf8")); const {sourceBlob,protocolCommit,tests,...saved}=JSON.parse(readFileSync("candidate-selection-v29.json","utf8")); assert.deepEqual(selection29(source),saved); console.log("Selection diagnostic reproduced");'
