@@ -24,3 +24,13 @@ jobs:
       - name: Local paper filesystem
         working-directory: research/alpha-discovery
         run: node test-paper-store.mjs
+      - name: Rebuild visual documentation
+        working-directory: research/alpha-discovery
+        run: |
+          node generate-visuals.mjs
+          node generate-audit-visual.mjs
+          git diff --exit-code -- assets/
+      - name: Verify saved benchmark audit
+        working-directory: research/alpha-discovery
+        run: |
+          node --input-type=module -e 'import assert from "node:assert/strict"; import {readFileSync} from "node:fs"; import {audit28} from "./aurora-benchmark-audit.mjs"; const source=JSON.parse(readFileSync("../../aurora/results/blind_test_c_per_prompt_9models.json","utf8")); const {sourceCommit,sourceBlob,...saved}=JSON.parse(readFileSync("aurora-benchmark-audit-v28.json","utf8")); assert.deepEqual(audit28(source),saved); console.log("Saved benchmark audit reproduced");'
