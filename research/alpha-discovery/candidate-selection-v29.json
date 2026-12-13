@@ -1,0 +1,296 @@
+{
+  "sourceBlob": "4972ccd67005758c2c131f23969fd268e9849279",
+  "protocolCommit": "dd8a36efb0b3f933028031ff483cb66a5c66278c",
+  "status": "RETROSPECTIVE_SELECTION_DIAGNOSTIC_ONLY",
+  "gate": [
+    {
+      "arm": "sma",
+      "baseReturn": 0.19653805154776194,
+      "stressReturn": 0.08750730565863996,
+      "baseDrawdown": 0.19862837376414832,
+      "checks": {
+        "basePositive": true,
+        "stressPositive": true,
+        "adjustedLowerBoundsPositive": false,
+        "independentProspectiveEvidence": false,
+        "dataRightsCleared": false,
+        "executionVerified": false
+      },
+      "failed": [
+        "adjustedLowerBoundsPositive",
+        "independentProspectiveEvidence",
+        "dataRightsCleared",
+        "executionVerified"
+      ],
+      "status": "RESEARCH_ONLY",
+      "eligibleForRelease": false,
+      "liveExecutionAllowed": false
+    },
+    {
+      "arm": "momentum",
+      "baseReturn": 0.15310755358615413,
+      "stressReturn": 0.14425102233075004,
+      "baseDrawdown": 0.16794548383777697,
+      "checks": {
+        "basePositive": true,
+        "stressPositive": true,
+        "adjustedLowerBoundsPositive": false,
+        "independentProspectiveEvidence": false,
+        "dataRightsCleared": false,
+        "executionVerified": false
+      },
+      "failed": [
+        "adjustedLowerBoundsPositive",
+        "independentProspectiveEvidence",
+        "dataRightsCleared",
+        "executionVerified"
+      ],
+      "status": "RESEARCH_ONLY",
+      "eligibleForRelease": false,
+      "liveExecutionAllowed": false
+    }
+  ],
+  "decisions": [
+    {
+      "year": "2021",
+      "prior": [
+        "2019",
+        "2020"
+      ],
+      "ranked": [
+        {
+          "arm": "sma",
+          "score": 0.4012268729620079
+        },
+        {
+          "arm": "momentum",
+          "score": 0.12993729636443008
+        }
+      ],
+      "chosen": "sma",
+      "outcomes": {
+        "selector": {
+          "base": 1.600968976456389,
+          "stress": 1.9977611178020087
+        },
+        "sma": {
+          "base": 1.600968976456389,
+          "stress": 1.9977611178020087
+        },
+        "momentum": {
+          "base": 1.349608319239597,
+          "stress": 2.104923853005306
+        },
+        "passive": {
+          "base": 2.284327633463726,
+          "stress": 2.2744893833428907
+        },
+        "cash": {
+          "base": 0,
+          "stress": 0
+        }
+      }
+    },
+    {
+      "year": "2022",
+      "prior": [
+        "2020",
+        "2021"
+      ],
+      "ranked": [
+        {
+          "arm": "momentum",
+          "score": 2.104923853005306
+        },
+        {
+          "arm": "sma",
+          "score": 1.9977611178020087
+        }
+      ],
+      "chosen": "momentum",
+      "outcomes": {
+        "selector": {
+          "base": -0.2522704002904266,
+          "stress": -0.4797169745238312
+        },
+        "sma": {
+          "base": -0.41145647838961574,
+          "stress": -0.49540949180214344
+        },
+        "momentum": {
+          "base": -0.2522704002904266,
+          "stress": -0.4797169745238312
+        },
+        "passive": {
+          "base": -0.6594394083678716,
+          "stress": -0.6604595624620122
+        },
+        "cash": {
+          "base": 0,
+          "stress": 0
+        }
+      }
+    },
+    {
+      "year": "2023",
+      "prior": [
+        "2021",
+        "2022"
+      ],
+      "ranked": [],
+      "chosen": "cash",
+      "outcomes": {
+        "selector": {
+          "base": 0,
+          "stress": 0
+        },
+        "sma": {
+          "base": 0.9415511837090509,
+          "stress": 0.8857362433996412
+        },
+        "momentum": {
+          "base": 0.506443306998793,
+          "stress": 0.5697037351341137
+        },
+        "passive": {
+          "base": 1.2284538216959864,
+          "stress": 1.22177845659014
+        },
+        "cash": {
+          "base": 0,
+          "stress": 0
+        }
+      }
+    },
+    {
+      "year": "2024",
+      "prior": [
+        "2022",
+        "2023"
+      ],
+      "ranked": [],
+      "chosen": "cash",
+      "outcomes": {
+        "selector": {
+          "base": 0,
+          "stress": 0
+        },
+        "sma": {
+          "base": 0.43752416132177285,
+          "stress": 0.2143669810747657
+        },
+        "momentum": {
+          "base": 0.31371616638789224,
+          "stress": -0.2085643802670033
+        },
+        "passive": {
+          "base": 0.830590687789531,
+          "stress": 0.8251071273579094
+        },
+        "cash": {
+          "base": 0,
+          "stress": 0
+        }
+      }
+    },
+    {
+      "year": "2025",
+      "prior": [
+        "2023",
+        "2024"
+      ],
+      "ranked": [
+        {
+          "arm": "sma",
+          "score": 0.2143669810747657
+        }
+      ],
+      "chosen": "sma",
+      "outcomes": {
+        "selector": {
+          "base": 0.43051835468645083,
+          "stress": 0.28715268356387535
+        },
+        "sma": {
+          "base": 0.43051835468645083,
+          "stress": 0.28715268356387535
+        },
+        "momentum": {
+          "base": 0.20238313823365517,
+          "stress": -0.32137528354382117
+        },
+        "passive": {
+          "base": -0.08780929010706684,
+          "stress": -0.09054177034758715
+        },
+        "cash": {
+          "base": 0,
+          "stress": 0
+        }
+      }
+    },
+    {
+      "year": "2026",
+      "prior": [
+        "2024",
+        "2025"
+      ],
+      "ranked": [
+        {
+          "arm": "sma",
+          "score": 0.2143669810747657
+        }
+      ],
+      "chosen": "sma",
+      "outcomes": {
+        "selector": {
+          "base": 0.19653805154776194,
+          "stress": 0.08750730565863996
+        },
+        "sma": {
+          "base": 0.19653805154776194,
+          "stress": 0.08750730565863996
+        },
+        "momentum": {
+          "base": 0.15310755358615413,
+          "stress": 0.14425102233075004
+        },
+        "passive": {
+          "base": -0.37924797343402783,
+          "stress": -0.38110744495512394
+        },
+        "cash": {
+          "base": 0,
+          "stress": 0
+        }
+      }
+    }
+  ],
+  "compound": {
+    "selector": {
+      "base": 2.3288919118039044,
+      "stress": 1.1832271777192611
+    },
+    "sma": {
+      "base": 6.313035832815688,
+      "stress": 3.848743909168032
+    },
+    "momentum": {
+      "base": 3.8206663622673167,
+      "stress": 0.5583854230762062
+    },
+    "passive": {
+      "base": 1.5836848864243467,
+      "stress": 1.5375944668891912
+    },
+    "cash": {
+      "base": 0,
+      "stress": 0
+    }
+  },
+  "liveExecutionAllowed": false,
+  "prospectiveStarted": false,
+  "tests": {
+    "checks": 10
+  }
+}
