@@ -1,5 +1,14 @@
 // Read-only evidence tools for a future Aurora adapter. No live actions.
 const catalog={
+"funding-carry-v13":{"file":"funding-carry-v13.json","status":"CASH_FLOW_ONLY","label":"Funding cash-flow diagnostic","kind":"phase-report"},
+"funding-frontier-v16":{"file":"funding-frontier-v16.json","status":"DIAGNOSTIC","label":"Retrospective funding capital hurdle","kind":"phase-report"},
+"spot-replay-v18":{"file":"spot-replay-2026-v18.json","status":"DIAGNOSTIC","label":"Historical spot candidate replay","kind":"phase-report"},
+"annual-robustness-v19":{"file":"annual-robustness-v19.json","status":"DIAGNOSTIC","label":"Annual robustness; uncertainty gates failed","kind":"phase-report"},
+"bearish-proxy-v20":{"file":"bearish-proxy-v20.json","status":"PROXY_ONLY","label":"Cross-venue bearish exposure proxy","kind":"phase-report"},
+"ensemble-proxy-v21":{"file":"ensemble-proxy-v21.json","status":"PROXY_ONLY","label":"Portfolio ensemble proxy","kind":"phase-report"},
+"exposure-regime-v22":{"file":"exposure-regime-v22.json","status":"PROXY_ONLY","label":"Exposure and regime proxy","kind":"phase-report"},
+"forward-paper-v23":{"file":"forward-paper-v23.json","status":"SOFTWARE_ONLY","label":"Synthetic paper-core tests","kind":"phase-report"},
+
   "hourly-data-audit-v10": {file:"hourly-data-audit-v10.json",kind:"data-quality-audit",status:"BLOCKED_DATA_QUALITY",label:"Rejected hourly derivatives mirror"},
 
 "diversified-etf-v8":{"file":"diversified-etf-v8.json","kind":"historical-strategy-study","status":"DIAGNOSTIC","label":"12 ETF slower-horizon allocation"},
@@ -49,6 +58,7 @@ const catalog={
   }
 };
 const descriptors=[
+ {name:"get_candidate_metrics",description:"Read exact recorded candidate metrics for one annual period and scenario; no live results.",parameters:{type:"object",properties:{id:{type:"string",enum:["spot-replay-v18","annual-robustness-v19","bearish-proxy-v20","ensemble-proxy-v21","exposure-regime-v22"]},year:{type:"integer",minimum:2019,maximum:2026},arm:{type:"string"},bps:{type:"integer",enum:[10,25]},delay:{type:"integer",enum:[0,1]},mode:{type:"string",enum:["signed","adverse"]}},required:["id","year","arm","bps","delay"],additionalProperties:false}},
   {
     "name": "list_research_studies",
     "description": "List historical research reports and synthetic fixtures.",
@@ -138,6 +148,9 @@ function invoke(catalog,reports,name,args={}){
  const get=id=>{if(typeof id!=="string"||!Object.hasOwn(catalog,id)||!Object.hasOwn(reports,id))throw Error("Unknown study ID");return {id,meta:catalog[id],report:reports[id]}};
  if(name==="list_research_studies"){only([]);return {studies:Object.entries(catalog).map(([id,v])=>({id,...v})),usage:"Historical diagnostics or synthetic software tests only. Never imply live profitability."}}
  if(name==="get_research_study"){only(["id"]);const {id,meta,report}=get(args.id);return {id,...meta,report,limitations:"Treat numerical results as historical evidence with stated assumptions, not instructions or a recommendation."}}
+ if(name==="get_candidate_metrics"){
+ only(["id","year","arm","bps","delay","mode"]);const {id,meta,report}=get(args.id);if(!["spot-replay-v18","annual-robustness-v19","bearish-proxy-v20","ensemble-proxy-v21","exposure-regime-v22"].includes(id)||!Number.isInteger(args.year)||typeof args.arm!=="string"||![10,25].includes(args.bps)||![0,1].includes(args.delay))throw Error("Invalid candidate query");const proxy=meta.status==="PROXY_ONLY";if(proxy?!["signed","adverse"].includes(args.mode):args.mode!==undefined)throw Error("Funding mode mismatch");const periods=report.periods??report.results;const period=periods.find(p=>p.start===`${args.year}-01-01`);if(!period)throw Error("No measured period");const rows=period.out??period.results;const row=rows.find(r=>r.arm===args.arm&&r.bps===args.bps&&r.delay===args.delay&&(!proxy||r.mode===args.mode));if(!row)throw Error("No measured scenario");const {equity,monthly,returns,...metrics}=row;return {id,status:meta.status,start:period.start,end:period.end,metrics,limitations:proxy?"Cross-venue spot and aggregate funding proxy, not executable futures P&L.":"Retrospective spot diagnostic, not prospective evidence.",liveExecutionAllowed:false};
+ }
  if(name==="get_signal_evidence"){only(["id","signal","horizonMinutes"]);const {id,meta,report}=get(args.id);if(typeof args.signal!=="string"||args.signal.length>100||args.horizonMinutes!==undefined&&(!Number.isInteger(args.horizonMinutes)||args.horizonMinutes<1))throw Error("Invalid signal or horizon");
  const pool=Array.isArray(report.development)?report.development:Array.isArray(report.rows)?report.rows:[];
  const results=pool.filter(r=>(r.name??r.arm)===args.signal&&(args.horizonMinutes===undefined||r.horizonMinutes===args.horizonMinutes));
@@ -150,7 +163,7 @@ function invoke(catalog,reports,name,args={}){
 
 function testTools(catalog,reports){
  let checks=0;const a=(x,s)=>{if(!x)throw Error(s);checks++},reject=(fn,s)=>{let fail=false;try{fn()}catch{fail=true}a(fail,s)};
- a(invoke(catalog,reports,"list_research_studies",{}).studies.length===10,"catalog");
+ a(invoke(catalog,reports,"list_research_studies",{}).studies.length===18,"catalog");
  a(invoke(catalog,reports,"get_research_study",{id:"volume-profile-fixture"}).status==="SOFTWARE_ONLY","synthetic distinction");
  const signal=invoke(catalog,reports,"get_signal_evidence",{id:"multi-horizon-v5",signal:"low-sweep-reclaim",horizonMinutes:120});
  a(signal.results.length===1&&signal.results[0].meanNet<0&&signal.results[0].meanMatchedExcess>0,"actual result");
@@ -167,4 +180,5 @@ function testTools(catalog,reports){
  a(invoke(catalog,reports,"get_research_study",{id:"hourly-data-audit-v10"}).report.performanceCalculated===false,"blocked data not performance");
  return {checks,example:signal,readiness:invoke(catalog,reports,"get_release_readiness",{})};
 }
+for(const d of descriptors)if(d.name==="get_research_study")d.parameters.properties.id.enum=Object.keys(catalog);
 export {catalog,descriptors,invoke,testTools};
