@@ -1,0 +1,40 @@
+{
+  "status": "SYNTHETIC_FIXTURES_ONLY",
+  "checks": 17,
+  "fixture": {
+    "poc": {
+      "index": 11,
+      "lowerTicks": 110,
+      "upperExclusiveTicks": 120,
+      "volumeLots": 5,
+      "buyLots": 0,
+      "sellLots": 5,
+      "unknownLots": 0
+    },
+    "valueArea": {
+      "lowerTicks": 110,
+      "upperExclusiveTicks": 130,
+      "volumeLots": 8,
+      "fraction": 0.7272727272727273
+    },
+    "closeClassification": "ABOVE",
+    "totalLots": 11,
+    "firstTouch": {
+      "state": "TOUCHED",
+      "profileEndMs": 100,
+      "asOfMs": 121,
+      "firstTouch": {
+        "id": "e",
+        "ts": 110,
+        "priceTicks": 110
+      }
+    },
+    "comparison": {
+      "relationship": "HIGHER",
+      "overlapTicks": 0,
+      "pocMigrationTicks": 40,
+      "currentState": "FROZEN",
+      "currentAsOfMs": 200
+    }
+  }
+}
