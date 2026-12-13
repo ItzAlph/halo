@@ -1,0 +1,437 @@
+{
+  "source": {
+    "repo": "daniegitx1/btc-price-history",
+    "file": "data/btc_usd_daily.csv",
+    "blob": "1c28188f8497cc6cbe1d455f42c69d496bc81ad5",
+    "venue": "Bitstamp BTC/USD",
+    "bars": 3999,
+    "from": "2016-01-01",
+    "to": "2026-12-12",
+    "rights": "Publicly accessible research inspection; commercial use and redistribution not established. Raw data not copied."
+  },
+  "tests": {
+    "checks": 8,
+    "positive": {
+      "selected": "ridge",
+      "evidence": "EXPLORATORY_PASS"
+    },
+    "negative": {
+      "selected": "cash",
+      "evidence": "NO_EDGE_ESTABLISHED"
+    }
+  },
+  "status": "RESEARCH_ONLY",
+  "parameters": {
+    "horizon": 5,
+    "bpsPerSide": 10,
+    "margin": 0.001,
+    "developmentTail": 0.003125
+  },
+  "counts": {
+    "train": 475,
+    "dev": 158,
+    "test": 158
+  },
+  "dates": {
+    "train": [
+      "2016-01-21",
+      "2022-07-24"
+    ],
+    "dev": [
+      "2022-08-02",
+      "2024-10-01"
+    ],
+    "test": [
+      "2024-10-10",
+      "2026-12-10"
+    ]
+  },
+  "development": [
+    {
+      "name": "cash",
+      "netReturn": 0,
+      "maxDrawdown": 0,
+      "entries": 0,
+      "exits": 0,
+      "coverage": 0,
+      "turnover": 0,
+      "feesInStartingEquity": 0,
+      "meanPeriodReturn": 0,
+      "meanExcess": -0.008326562071420735,
+      "absoluteCI": [
+        0,
+        0
+      ],
+      "excessCI": [
+        -0.02156530291907716,
+        0.0035588647004248398
+      ],
+      "benchmark": {
+        "netReturn": 1.7483703156734554,
+        "maxDrawdown": 0.3557790588331494,
+        "entries": 1,
+        "exits": 1,
+        "coverage": 1,
+        "turnover": 1.9990009990009991,
+        "feesInStartingEquity": 0.003750122436111565
+      },
+      "matchedRandom": {
+        "median": 0,
+        "p95": 0,
+        "n": 128
+      }
+    },
+    {
+      "name": "buy-and-hold",
+      "netReturn": 1.7483703156734554,
+      "maxDrawdown": 0.3557790588331494,
+      "entries": 1,
+      "exits": 1,
+      "coverage": 1,
+      "turnover": 1.9990009990009991,
+      "feesInStartingEquity": 0.003750122436111565,
+      "meanPeriodReturn": 0.008326562071420735,
+      "meanExcess": 0,
+      "absoluteCI": [
+        -0.0035588647004248398,
+        0.02156530291907716
+      ],
+      "excessCI": [
+        0,
+        0
+      ],
+      "benchmark": {
+        "netReturn": 1.7483703156734554,
+        "maxDrawdown": 0.3557790588331494,
+        "entries": 1,
+        "exits": 1,
+        "coverage": 1,
+        "turnover": 1.9990009990009991,
+        "feesInStartingEquity": 0.003750122436111565
+      },
+      "matchedRandom": {
+        "median": 1.7483703156734554,
+        "p95": 1.7483703156734554,
+        "n": 128
+      }
+    },
+    {
+      "name": "momentum",
+      "netReturn": 0.07162114953709398,
+      "maxDrawdown": 0.48076894080308596,
+      "entries": 22,
+      "exits": 22,
+      "coverage": 0.5632911392405063,
+      "turnover": 43.97802197802197,
+      "feesInStartingEquity": 0.04726167948874838,
+      "meanPeriodReturn": 0.0016324130802644384,
+      "meanExcess": -0.006694148991156295,
+      "absoluteCI": [
+        -0.009436511840695406,
+        0.014492496584041958
+      ],
+      "excessCI": [
+        -0.014371438007349599,
+        0.0009441625305475244
+      ],
+      "benchmark": {
+        "netReturn": 1.7483703156734554,
+        "maxDrawdown": 0.3557790588331494,
+        "entries": 1,
+        "exits": 1,
+        "coverage": 1,
+        "turnover": 1.9990009990009991,
+        "feesInStartingEquity": 0.003750122436111565
+      },
+      "matchedRandom": {
+        "median": 0.6151616163530755,
+        "p95": 1.7127351345147779,
+        "n": 128
+      }
+    },
+    {
+      "name": "reversal",
+      "netReturn": 0.968127772965506,
+      "maxDrawdown": 0.2500456578077088,
+      "entries": 41,
+      "exits": 41,
+      "coverage": 0.4936708860759494,
+      "turnover": 81.95904095904093,
+      "feesInStartingEquity": 0.11554617358769409,
+      "meanPeriodReturn": 0.005206131054062159,
+      "meanExcess": -0.0031204310173585745,
+      "absoluteCI": [
+        -0.002185173160451312,
+        0.013221183454218641
+      ],
+      "excessCI": [
+        -0.01340790509058,
+        0.006917164479054566
+      ],
+      "benchmark": {
+        "netReturn": 1.7483703156734554,
+        "maxDrawdown": 0.3557790588331494,
+        "entries": 1,
+        "exits": 1,
+        "coverage": 1,
+        "turnover": 1.9990009990009991,
+        "feesInStartingEquity": 0.003750122436111565
+      },
+      "matchedRandom": {
+        "median": 0.5310026367398775,
+        "p95": 1.9173031108804883,
+        "n": 128
+      }
+    },
+    {
+      "name": "ridge",
+      "netReturn": 0.6994290224536508,
+      "maxDrawdown": 0.3953508464347014,
+      "entries": 12,
+      "exits": 12,
+      "coverage": 0.8924050632911392,
+      "turnover": 23.988011988011987,
+      "feesInStartingEquity": 0.029550410244808867,
+      "meanPeriodReturn": 0.004989134583895973,
+      "meanExcess": -0.003337427487524759,
+      "absoluteCI": [
+        -0.006356953297366045,
+        0.017704233786991586
+      ],
+      "excessCI": [
+        -0.009056788531758871,
+        0.0014797176333911151
+      ],
+      "benchmark": {
+        "netReturn": 1.7483703156734554,
+        "maxDrawdown": 0.3557790588331494,
+        "entries": 1,
+        "exits": 1,
+        "coverage": 1,
+        "turnover": 1.9990009990009991,
+        "feesInStartingEquity": 0.003750122436111565
+      },
+      "matchedRandom": {
+        "median": 1.3615942020805658,
+        "p95": 2.4612251613916216,
+        "n": 128
+      }
+    },
+    {
+      "name": "boosted-stumps",
+      "netReturn": 0.3988660944846327,
+      "maxDrawdown": 0.3743391204892976,
+      "entries": 26,
+      "exits": 26,
+      "coverage": 0.7974683544303798,
+      "turnover": 51.97402597402596,
+      "feesInStartingEquity": 0.05386444854105139,
+      "meanPeriodReturn": 0.00349834134717981,
+      "meanExcess": -0.004828220724240923,
+      "absoluteCI": [
+        -0.007061710000559013,
+        0.015421637586567767
+      ],
+      "excessCI": [
+        -0.012571254044510172,
+        0.0014977539737214014
+      ],
+      "benchmark": {
+        "netReturn": 1.7483703156734554,
+        "maxDrawdown": 0.3557790588331494,
+        "entries": 1,
+        "exits": 1,
+        "coverage": 1,
+        "turnover": 1.9990009990009991,
+        "feesInStartingEquity": 0.003750122436111565
+      },
+      "matchedRandom": {
+        "median": 1.0893949224623394,
+        "p95": 2.550649895465243,
+        "n": 128
+      }
+    }
+  ],
+  "selected": "cash",
+  "holdout": {
+    "netReturn": 0,
+    "maxDrawdown": 0,
+    "entries": 0,
+    "exits": 0,
+    "coverage": 0,
+    "turnover": 0,
+    "feesInStartingEquity": 0,
+    "meanPeriodReturn": 0,
+    "meanExcess": -0.0004032706164574068,
+    "absoluteCI": [
+      0,
+      0
+    ],
+    "excessCI": [
+      -0.009784287518724106,
+      0.008790152146846749
+    ],
+    "benchmark": {
+      "netReturn": -0.1651232647043721,
+      "maxDrawdown": 0.6550533961901097,
+      "entries": 1,
+      "exits": 1,
+      "coverage": 1,
+      "turnover": 1.9990009990009991,
+      "feesInStartingEquity": 0.0018347134467443706
+    },
+    "matchedRandom": {
+      "median": 0,
+      "p95": 0,
+      "n": 128
+    }
+  },
+  "stress": {
+    "netReturn": 0,
+    "maxDrawdown": 0,
+    "entries": 0,
+    "exits": 0,
+    "coverage": 0,
+    "turnover": 0,
+    "feesInStartingEquity": 0,
+    "meanPeriodReturn": 0,
+    "meanExcess": -0.00038922662784539444,
+    "absoluteCI": [
+      0,
+      0
+    ],
+    "excessCI": [
+      -0.009759281566762845,
+      0.008795946836935048
+    ],
+    "benchmark": {
+      "netReturn": -0.16679135342242302,
+      "maxDrawdown": 0.6550533961901097,
+      "entries": 1,
+      "exits": 1,
+      "coverage": 1,
+      "turnover": 1.998003992015968,
+      "feesInStartingEquity": 0.0036657647908006274
+    },
+    "matchedRandom": {
+      "median": 0,
+      "p95": 0,
+      "n": 128
+    }
+  },
+  "holdoutEquity": [
+    {
+      "date": "2024-10-11",
+      "equity": 1
+    },
+    {
+      "date": "2024-11-10",
+      "equity": 1
+    },
+    {
+      "date": "2024-12-10",
+      "equity": 1
+    },
+    {
+      "date": "2025-01-09",
+      "equity": 1
+    },
+    {
+      "date": "2025-02-08",
+      "equity": 1
+    },
+    {
+      "date": "2025-03-10",
+      "equity": 1
+    },
+    {
+      "date": "2025-04-09",
+      "equity": 1
+    },
+    {
+      "date": "2025-05-09",
+      "equity": 1
+    },
+    {
+      "date": "2025-06-08",
+      "equity": 1
+    },
+    {
+      "date": "2025-07-08",
+      "equity": 1
+    },
+    {
+      "date": "2025-08-07",
+      "equity": 1
+    },
+    {
+      "date": "2025-09-06",
+      "equity": 1
+    },
+    {
+      "date": "2025-10-06",
+      "equity": 1
+    },
+    {
+      "date": "2025-11-05",
+      "equity": 1
+    },
+    {
+      "date": "2025-12-05",
+      "equity": 1
+    },
+    {
+      "date": "2026-01-04",
+      "equity": 1
+    },
+    {
+      "date": "2026-02-03",
+      "equity": 1
+    },
+    {
+      "date": "2026-03-05",
+      "equity": 1
+    },
+    {
+      "date": "2026-04-04",
+      "equity": 1
+    },
+    {
+      "date": "2026-05-04",
+      "equity": 1
+    },
+    {
+      "date": "2026-06-03",
+      "equity": 1
+    },
+    {
+      "date": "2026-07-03",
+      "equity": 1
+    },
+    {
+      "date": "2026-08-02",
+      "equity": 1
+    },
+    {
+      "date": "2026-09-01",
+      "equity": 1
+    },
+    {
+      "date": "2026-10-01",
+      "equity": 1
+    },
+    {
+      "date": "2026-10-31",
+      "equity": 1
+    },
+    {
+      "date": "2026-11-30",
+      "equity": 1
+    },
+    {
+      "date": "2026-12-10",
+      "equity": 1
+    }
+  ],
+  "evidence": "NO_EDGE_ESTABLISHED"
+}
