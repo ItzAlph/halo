@@ -1,0 +1,12 @@
+import * as base from "./signal-engine.mjs";
+import * as v2 from "./signal-engine-v2.mjs";
+import * as intraday from "./intraday-events.mjs";
+import * as walk from "./walk-forward.mjs";
+import * as horizon from "./multi-horizon-events.mjs";
+import * as profile from "./trade-profile.mjs";
+import * as ingestion from "./trade-ingestion.mjs";
+import {catalog,testTools} from "./research-tools.mjs";
+import {readFileSync} from "node:fs";
+const reports=Object.fromEntries(Object.entries(catalog).map(([id,m])=>[id,JSON.parse(readFileSync(new URL(m.file,import.meta.url),"utf8"))]));
+const checks={v1:base.selfTest().checks,v2:v2.testV2(base).checks,intraday:intraday.test(),walkForward:walk.testWalk(base,v2).checks,multiHorizon:horizon.testHorizon(intraday),profile:profile.selfTest().checks,tradeIngestion:ingestion.selfTest().checks,researchTools:testTools(catalog,reports).checks};
+console.log(JSON.stringify({checks,total:Object.values(checks).reduce((a,b)=>a+b,0)},null,2));
