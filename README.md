@@ -1,238 +1,123 @@
-<p align="center">
-    <img src="/logo.png" height="100" alt="Halo logo: a white ring on black">
-    <h3 align="center">Halo Competition</h3>
-</p>
+# Aurora-R1 — Open-Source 3-Role Algorithmic Trading AI
 
-<p align="center">
-  Dec 1–10 · $400k in prizes ($250k in cash) · $5M in compute and API credits
-</p>
+**Aurora-R1** is a compact open-source trading model built by post-training [`thinkingmachines/Inkling-2-Mini`](https://huggingface.co/thinkingmachines/Inkling-2-Mini) with **Halo 1.3.0** multi-stage SFT and three iterative rounds of Offline GRPO into a single **`61.8 MB` LoRA adapter** (`r=64, alpha=128`).
 
-<p align="center">
-  <a href="https://whitecircle.com/halo/competition/terms.md"><strong>Terms</strong></a> ·
-  <a href="https://whitecircle.com/halo/docs"><strong>Halo docs</strong></a> ·
-  <a href="https://pypi.org/project/whitehalo/"><strong>PyPI (<code>whitehalo</code>)</strong></a> ·
-  <a href="examples/"><strong>Examples</strong></a>
-</p>
+Running deterministically at `T=0` with `reasoning_effort=none`, one model serves all three NexusTrade Aurora production roles: **Planner** (`97.44%` vs. Base `0.0%`), **Multi-Turn Tool Executor** (`95.70%` raw / `97.81%` non-imitation — `#1` of 11 models on `exec48`), and **Python Strategy Author** (`100.0%` active valid across 60 blind, ticker-masked out-of-sample market tests from July 2024 to November 2026, matching `$8/$40` Claude Fable 5.2 and `$3/$15` Gemini 4 Neon while beating `$8/$40` GPT-6.3 Astra and GPT-6.2 Astra).
 
-<br/>
-
-The `competition` branch of [Halo](https://github.com/whitecircle/halo) is where every Halo Competition participant starts. It is Halo 1.3.0 plus the `competition/` folder: the setup script, the submission manifest and a one-page description of your submission.
-
-The [Competition Terms](https://whitecircle.com/halo/competition/terms.md) are the rules that bind.
-
-## Dates
-
-| When | What |
+| Resource | Link |
 |---|---|
-| Dec 1 | The competition opens |
-| Dec 10, 11:59 PM CET (10:59 PM UTC) | Cutoff. Your final code must be in your public fork before this time |
-| Dec 11–17 | We rerun and judge every submission |
-| Dec 18 | Winners are announced |
+| **Model Weights (61.8 MB LoRA)** | [huggingface.co/austin-starks/Aurora-R1](https://huggingface.co/austin-starks/Aurora-R1) |
+| **Open Training & Eval Dataset** | [huggingface.co/datasets/austin-starks/nexustrade-aurora-executor-v1](https://huggingface.co/datasets/austin-starks/nexustrade-aurora-executor-v1) |
+| **Interactive 10-Model Explorer** | [aurora-r1.lovable.app](https://aurora-r1.lovable.app/) |
+| **Technical Blog Writeup** | [nexustrade.io/blog/aurora-r1-open-source-trading-ai-20261210](https://nexustrade.io/blog/aurora-r1-open-source-trading-ai-20261210) |
+| **Halo Competition Manifest** | [`competition/SUBMISSION.md`](competition/SUBMISSION.md) · [`competition/submission.yaml`](competition/submission.yaml) |
 
-You do not have to be around for all ten days. What counts is that your final code is in your public fork, and runs, before the cutoff.
+---
 
-## Changes since Dec 1
+## Reproduce Every Benchmark
 
-The branch can gain commits while the competition runs. Each line names a change to what you do, with the time of its commit in UTC:
+Every number reported in the blog post, Hugging Face model card, and interactive explorer can be reproduced locally. Choose the verification depth that matches your hardware:
 
-- Dec 1, 10:02: the reference benchmarks landed, with [Measuring an optimization](#measuring-an-optimization).
-- Dec 1, 12:29: the reference benchmarks are optional. The judges use them, and a change no row shows is measured with a benchmark of your own, described in sections 2 and 3 of the manifest.
-- Dec 1, 14:06: the App copies up to 50 branches of a repository, not 20, and the public fork no longer has a Dec 8 date. It has to exist, with the App on it, before the cutoff.
-- Dec 1, 14:27: four fixes to the reference benchmarks landed. To measure with them, merge the branch's tip and move `base_commit` to it, as [Measuring an optimization](#measuring-an-optimization) says.
-- Dec 1, 14:38: the writeup goes on your HuggingFace Space or on Lovable.
-- Dec 1, 18:35: the setup script checks the GitHub CLI's sign-in for the `workflow` scope and asks to add it before it creates anything, since GitHub refuses to push Halo's workflow files without it. If your setup stopped at step 3 with a push refused for that scope, download the script again and run it in the same folder with the same options, and it reuses what the first run made.
+### 1. Laptop / CPU Verification (~5 seconds, `$0`, no GPU, no API keys)
 
-## Set up
-
-You need `git`. The script installs the GitHub CLI if it is missing, signs you in, and asks before it creates anything:
+Reproduces the complete **10-model Blind Test-C scoreboard** (All-60, Clean-44, Clean-42 + 50,000 paired bootstraps vs. Aurora-R1, including GPT-6.3 Astra), downloads the public CC-BY-4.0 IEX OHLCV parquet from Hugging Face to **compile and re-backtest Aurora-R1's 60 strategies live on your CPU** (asserting `< 0.0001` diff against published scores), and audits train/eval leakage:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/whitecircle/halo/competition/competition/setup.sh -o setup.sh
-bash setup.sh
+git clone -b work https://github.com/austin-starks/halo.git && cd halo
+pip install numpy pandas pyarrow huggingface_hub
+
+# Reproduce 10-model scoreboard + 50k paired bootstraps + live CPU re-backtest of all 60 Aurora-R1 strategies (~3s)
+python aurora/scripts/reproduceBenchmarks.py --rebacktest
+
+# Verify zero ticker, temporal, Role-1, Role-2, and Clean-42 leakage (~4s)
+python aurora/scripts/auditCompetitionLeakage.py --allow-disclosed-template-overlaps
 ```
 
-It gives you:
+Optional deeper CPU checks:
+```bash
+# Live CPU re-backtest ALL 600 strategies across ALL 10 models (1,800 OOS windows, ~50s, max diff <= 0.00005)
+python aurora/scripts/reproduceBenchmarks.py --rebacktest --all-models --allow-python-exec
 
-- a **private copy**, `<you>/halo-private`, where you work. Only you, your teammates and the competition's GitHub App can see it;
-- a local clone of it on a branch `work` that starts from `competition`. The script writes `base_commit` into `competition/submission.yaml` and does not commit it: commit it with your first change;
-- a **public fork**, `<you>/halo`, which is how you hand in your final code. You can skip it at first and run the script again later. You need it, with the GitHub App on it, for the final submission.
+# Frozen 9-model competition bootstrap table (only requires numpy, ~1s)
+python aurora/scripts/computeBootstrapStats.py
+```
 
-Then the script opens the install page of the `halo-competition` GitHub App. Keep "Only select repositories" and tick only your private copy and, if you created it, your public fork. The App is how your work is recorded, so leave it installed until the results are out.
+### 2. Full From-Scratch GPU Evaluation (~8 minutes on 1× H200, `$0` API keys)
 
-The script is safe to run again. On a team, only the team lead runs it. The lead commits the filled `base_commit`, pushes `work` and adds the teammates as collaborators on the private copy. Once `work` is pushed, each teammate clones that branch with `git clone -b work https://github.com/<lead>/halo-private` and adds Halo as a remote with `git remote add halo https://github.com/whitecircle/halo.git`, without running the script. A plain clone lands on `main`, which has no `competition/` folder. Everyone who commits to the private copy after `base_commit` counts as a member of the team.
-
-## Run Halo
-
-Halo needs NVIDIA Hopper (H100, H200) or Blackwell (B200, B300, RTX PRO 6000) GPUs on an x86_64 Linux machine, so it does not run on a laptop. On an RTX PRO 6000 (`RTX 6000 PRO` in the manifest), add `--attn_implementation=sdpa` after the `--` of a launch: the auto-selected FlashAttention-4 does not run on it. Expert parallelism does not run there either, because DeepEP needs NVLink between the GPUs. Only layouts without it, such as one GPU or plain FSDP2, can run on the card, and none has been validated there ([Supported matrix](human-docs/supported-matrix.md)).
-
-You write code and configs in your private copy and launch on a GPU machine: your own, or one from [Modal](human-docs/modal.md) or [HuggingFace Jobs](human-docs/huggingface-jobs.md). The jobs on those two pages run Halo 1.3.0 from the image, not your checkout, so changes you make to Halo's code do not reach them.
-
-Install `whitehalo`, not `halo`: `pip install halo` is an unrelated package. `whitehalo` pulls the Halo image for your GPUs and runs Halo inside it, so nothing is compiled on your machine.
+Downloads `thinkingmachines/Inkling-2-Mini`, applies `austin-starks/Aurora-R1`, pulls the held-out prompts and CC-BY-4.0 IEX OHLCV datasets from `austin-starks/nexustrade-aurora-executor-v1`, generates every completion from scratch at `T=0`, compiles against the vendored MIT `nexustrade` SDK, and backtests every strategy deterministically:
 
 ```bash
-pip install whitehalo==1.3.0 # Python 3.12 or newer
-whitehalo doctor             # checks Docker, the NVIDIA driver (R580 or newer), the GPU type and disk
-whitehalo setup              # pulls the image for your GPUs; add --with-vllm for online or environmental GRPO (--with-vllm-inkling2 for Inkling 2)
-cp .env.example .env         # in your private copy: add HF_TOKEN, WHITECIRCLE_API_KEY and your other keys
-whitehalo launch sft examples/sft/qwen3/qwen3-4b-ultrachat-lora.yaml -n 1 -- --report_to=none
+pip install torch transformers peft accelerate numpy pandas pyarrow huggingface_hub
+
+# Blind Test-C (60 unseen Universe-C prompts, ~8 min on 1x H200; omit --suites to run all 5 suites)
+python aurora/scripts/evalAurora3RoleOffline.py \
+  --model thinkingmachines/Inkling-2-Mini \
+  --adapter austin-starks/Aurora-R1 \
+  --suites test_universe_c \
+  --preds-dir /tmp/aurora_eval \
+  --seed 42
 ```
 
-`whitehalo setup` pulls the image of its own version and tags it for local use. Pin `whitehalo` to 1.3.0, the release this branch starts from, which pulls `public.ecr.aws/whitecircle/halo:blackwell-1.3.0` or `:hopper-1.3.0`; a later `whitehalo` would pull a later image. Run `whitehalo launch` from the root of your private copy: there it mounts your checkout at `/workspace`, and anywhere else it runs the image's own Halo without your changes. `whitehalo launch --help` lists the options, `--dry-run` prints the container command, and `whitehalo shell` opens a shell in the container. [whitehalo](human-docs/whitehalo.md) and [Installation](human-docs/installation.md) have the details, and [Quickstart](human-docs/quickstart.md) walks through a first run.
+Omitting `--suites` evaluates all 5 suites end to end: `planner_chrono_39`, `exec48`, `constraint_eval_30`, `authoring_eval_100`, and `test_universe_c`. Add `--score-only --preds-dir /tmp/aurora_eval` afterward to re-score saved completions on CPU.
 
-## Tracks
+### 3. Training Configs & Saved Per-Prompt Artifacts
 
-A project is one of two kinds, and its track ID names the kind and the model.
-
-| Track IDs | Partner | Model |
-|---|---|---|
-| `opt-gpt-oss`, `ft-gpt-oss` | OpenAI | gpt-oss |
-| `opt-gemma`, `ft-gemma` | Google DeepMind | Gemma |
-| `opt-mistral`, `ft-mistral` | Mistral | Mistral |
-| `opt-inkling`, `ft-inkling` | Thinking Machines | Inkling |
-| `opt-meta`, `ft-meta` | Meta | Muse Glimmer or Muse Spark (not in Halo's [compatibility matrix](agent-docs/models/README.md#compatibility-matrix)) |
-| `opt-nemotron`, `ft-nemotron` | NVIDIA | Nemotron |
-| `opt-hf`, `ft-hf` | HuggingFace | `opt-hf`: the parts of Halo built on Hugging Face libraries; `ft-hf`: any other model on the Hub |
-
-- **Optimization (`opt-*`):** make Halo train the track's model faster or with less memory, without changing what it trains. You measure your change against the Halo commit you started from (`base_commit` in the manifest), and we rerun your measurement from a clean checkout. The reference benchmarks in `scripts/benchmarks/reference/` are the tool the judges use for that ([Measuring an optimization](#measuring-an-optimization)); you can use them or bring a benchmark of your own. Submissions are ranked within one category and one GPU type, and the judges also score how small and modular the change is.
-- **Post-training (`ft-*`):** post-train a model with Halo so it gets measurably better at something useful. Your code, data and model have to be public by the final submission. Your training data must not overlap your eval: the judges check for duplicates and test on fresh items.
-
-A model that Halo supports and no partner track names still takes part, in the HuggingFace track. It is compared with other submissions on the same model and the same GPU type when there are other results on that model. Halo's [compatibility matrix](agent-docs/models/README.md#compatibility-matrix) lists the supported families.
-
-A project of either kind can also win a best-use prize from a partner. If your project uses Modal, Baseten, Nebius Token Factory, OpenRouter, Firecrawl, Lovable or White Circle, list them in `partner_tracks` in the manifest (`modal`, `baseten`, `nebius`, `openrouter`, `firecrawl`, `lovable`, `white-circle`) and in the "Platforms used" section of your writeup, with what ran there and how much. A submission that does not use Halo cannot win.
-
-## Measuring an optimization
-
-The reference benchmarks in `scripts/benchmarks/reference/` measure an optimization on fixed workloads called rows. `compare.py run` launches your `base_commit` and your checkout in turn on one node. It judges the speedup at each point against that point's noise and checks that both sides train the same rows to the same losses. [Reference benchmarks](agent-docs/optimization/reference-benchmarks.md) explains how a row is measured and judged, and what a run costs. The kit is optional. The judges use it to rerun and compare submissions, so a row of your track is the shortest way to a result they can check. A change the rows cannot show is measured with a benchmark of your own: commit its code and configs, and describe it in sections 2 and 3 of the manifest.
-
-Pick a row of your track. `compare.py list` prints every row, and each row ID starts with its model:
-
-| Track | Rows |
+| Stage / Artifact | File |
 |---|---|
-| `opt-gpt-oss` | `gpt-oss-20b-*` |
-| `opt-gemma` | `gemma4-26b-a4b-*` |
-| `opt-mistral` | `mistral-small-4-*` |
-| `opt-nemotron` | `nemotron-3.5-lightning-*` |
-| `opt-inkling` | `inkling2-*` |
-| `opt-hf` | `qwen3-*` and `qwen3.5-*` |
+| Stage-1.6 3-Role SFT (`r=16`) | [`aurora/scripts/aurora_stage16_3role_sft.yaml`](aurora/scripts/aurora_stage16_3role_sft.yaml) |
+| Offline GRPO Rounds 2–4 (`r=64`, final Aurora-R1) | [`aurora/scripts/aurora_round2_offline_grpo.yaml`](aurora/scripts/aurora_round2_offline_grpo.yaml) · [`aurora_round3_offline_grpo_hf.yaml`](aurora/scripts/aurora_round3_offline_grpo_hf.yaml) · [`aurora_round4_offline_grpo_hf.yaml`](aurora/scripts/aurora_round4_offline_grpo_hf.yaml) |
+| Deterministic Multi-Window Backtester (`5 bps` next-open) | [`aurora/scripts/simpleBacktester.py`](aurora/scripts/simpleBacktester.py) |
+| Vendored MIT NexusTrade Python SDK | [`aurora/vendor/nexustrade_sdk/`](aurora/vendor/nexustrade_sdk/) |
+| Frontier Open-Weights & MicroVM Runners | [`aurora/scripts/runBasetenModelApisEval.py`](aurora/scripts/runBasetenModelApisEval.py) · [`aurora/scripts/runBasetenSandboxVerification.py`](aurora/scripts/runBasetenSandboxVerification.py) |
+| All 600 Per-Prompt Strategies & Equity Curves (10 Models) | [`aurora/results/all60_test_c_explorer.json`](aurora/results/all60_test_c_explorer.json) |
+| Frozen 9-Model Competition Table & Summary JSON | [`aurora/results/blind_test_c_per_prompt_9models.json`](aurora/results/blind_test_c_per_prompt_9models.json) · [`aurora/results/writeup_summary.json`](aurora/results/writeup_summary.json) |
 
-A change on a model with no row, Meta's models among them, is measured with a command of your own, as sections 2 and 3 of the manifest describe. So is a change in one of these, which no row measures:
+---
 
-- weight loading, on any model;
-- async RL or weight sync on Gemma 4, Inkling 2 or the HuggingFace track's models;
-- the `other` category on Mistral Small 4 or Inkling 2;
-- a full fine-tune of Inkling-2-Mini, whose only row is LoRA.
+## 10-Model Out-of-Sample Benchmark (`Blind Test-C`, `exec48`, `const30`)
 
-The kit has no row for teacher distillation. A classification or reward row checks the data it trained and that its loss stays finite, so it cannot show that the update is unchanged. The samples-per-second rate of an `rl` row cannot show a small gain yet, while the seconds per sync of a `weight-sync` row compare fairly. The guide's [Limits](agent-docs/optimization/reference-benchmarks.md#limits) give the reasons.
+Training data ends on or before **`2023-12-29`** on 73 Universe-A stocks. After a 6-month embargo, **Blind Test-C** tests `60` ticker-masked (`ASSET_1..4`) prompts across **48 strictly disjoint Universe-C stocks** across 3 windows spanning **`2024-07-01` to `2026-11-24`** (`5 bps` next-open fills, full Python inside Baseten Sandbox microVMs, canonical `avg_cash <= 0.95` active gate; `rel_v3` measures Sortino relative to equal-weight buy-and-hold where `0.00` = parity and closer to `0` is better).
 
-The row's category and method, both in `compare.py list`, set `optimization.category`:
+| Model | Price (`$/1M` in/out) | Active (All-60) | `rel_v3` (All-60) | `rel_v3` (Clean-44) | `rel_v3` (Clean-42) | `uncapped` (All-60) | `exec48` Raw | `const30` (Full / Strict) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| **Aurora-R1 (Ours)** | **`$0.025 / $0.10`*** | **100.0%** | **-0.2044** | **-0.2050** | -0.2168 | -0.1005 | **95.70%** | 90.0% / 90.0% |
+| Claude Fable 5.2 | `$8.00 / $40.00` | 100.0% | -0.2058 | -0.2070 | -0.2157 | **-0.0696** | 85.97% | **100.0%** / 76.7% |
+| Gemini 4 Neon | `$3.00 / $15.00` | 100.0% | -0.2482 | -0.2194 | **-0.2046** | -0.1156 | 91.95% | **100.0%** / **100.0%** |
+| DeepSeek-V4.1-Flash | `$0.30 / $1.20` | 100.0% | -0.3083 | -0.2601 | -0.2672 | -0.1716 | 84.66% | 93.3% / 93.3% |
+| GPT-6.3 Astra *(Dec 13 update)* | `$8.00 / $40.00` | 86.7% | -0.5542 | -0.5806 | -0.5425 | -0.4467 | 84.07% | 93.3% / 60.0% |
+| Nemotron-3-Ultra-550B | `$0.60 / $2.40` | 78.3% | -0.7006 | -0.8170 | -0.8597 | -0.6116 | 92.81% | 83.3% / 83.3% |
+| GLM-5.4 | `$1.40 / $4.40` | 81.7% | -0.7453 | -0.8466 | -0.8713 | -0.6581 | 88.07% | 96.7% / 93.3% |
+| GPT-6.2 Astra | `$8.00 / $40.00` | 78.3% | -0.7710 | -0.8764 | -0.8782 | -0.6685 | 84.56% | **100.0%** / 33.3% |
+| Base Inkling-2-Mini | `$0.025 / $0.10` | 73.3% | -0.8016 | -0.8050 | -0.8487 | -0.7231 | 90.86% | 86.7% / 86.7% |
+| Kimi-K3.1-Pro | `$2.00 / $10.00` | 73.3% | -0.8865 | -0.9690 | -0.9488 | -0.8033 | 85.10% | 86.7% / 73.3% |
 
-| Row | `optimization.category` |
-|---|---|
-| `step-time`, method `sft` | `sft-step-time` |
-| `step-time`, method `grpo-offline`, on Mistral Small 4 or Nemotron 3.5 Lightning | `async-rl` |
-| Any other `step-time` row | `other` |
-| `rl` | `async-rl` |
-| `data-processing`, `tokenization` or `weight-sync` | The same name |
+*\*`$0.025/$0.10` is OpenRouter's base-model inference floor across 7 providers (up to `$0.15/$0.60`); serving the `Aurora-R1` LoRA adapter requires self-hosting (e.g., SGLang/vLLM/Modal). Claude Opus 5.5 (`$4/$20`) was also evaluated on `exec48` (`88.02%` raw / `93.5%` non-imitation).*
 
-`compare.py run` refuses a base commit without the kit. If your `base_commit` predates the kit on this branch (`git cat-file -e <base_commit>:scripts/benchmarks/reference/compare.py` fails), merge the branch's tip into your work, write the tip into `base_commit` and commit:
+### 3-Role Progression (Base Inkling-2-Mini -> Aurora-R1)
 
-```bash
-git fetch halo competition
-git merge FETCH_HEAD
-git rev-parse FETCH_HEAD   # the new base_commit
-```
+| Role / Suite | Base Inkling-2-Mini | Aurora-R1 |
+|---|---:|---:|
+| **Role 1 — Planner** (`planner_chrono_39`) | `0.0%` (`0/39`) | **`97.44%`** (`38/39`) |
+| **Role 2 — Tool Executor** (`exec48` Raw / Non-Imitation) | `90.86%` / `95.59%` | **`95.70%` / `97.81%`** (`#1` of 11) |
+| **Role 3 — Strategy Author** (`Blind Test-C` Active / `rel_v3`) | `73.3%` / `-0.8016` | **`100.0%` / `-0.2044`** (`#1` of 10) |
+| **Role 3 — Authoring Eval** (`authoring_eval_100` / `day75`) | `85.0%` / `-0.3923` | **`99.0%` / `-0.0265`** |
+| **Unified 3-Role Composite** | `59.10%` | **`97.19%`** |
 
-If the merge stops on a conflict in `competition/submission.yaml` or `competition/SUBMISSION.md`, keep your filled-in values and the new comments.
+---
 
-Every time you merge the branch's tip into your work, write that tip into `base_commit` too, and measure again. With the old `base_commit`, the branch's own commits count as your change, and `report` prints no result block while the kit differs from the base's copy.
+## Disclosures & Limitations
 
-The two Mistral Small 4 training rows, `mistral-small-4-sft-ep8` and `mistral-small-4-offline-grpo-ep8`, train a bf16 copy of the FP8 release, which you convert once as the guide's [Setup](agent-docs/optimization/reference-benchmarks.md#setup) shows. On one run the download was 242 GB, and the conversion then wrote 222 GiB in 19 minutes on 32 CPU cores with no GPU, so it needs about 450 GiB of free disk. Leave `REF_MISTRAL4_BF16` out of `run.command`, since the directory exists only on your machine.
+- **Disclosed prompt-template overlaps (`Clean-44` & `Clean-42`):** Our pre-publication audit (`auditCompetitionLeakage.py`) flagged `16/60` Blind Test-C constraint prompts as verbatim template copies of Rounds 2–4 GRPO prompts with a trailing tag and `2/60` (`const_002`, `const_010`) as parametric near-duplicates (Jaccard `0.947`/`0.973`), all evaluated on strictly unseen Universe-C stocks and `2024–2026` dates, plus `3/30` overlaps in `const30`. Stripping them leaves Aurora-R1 `#1` on Clean-44 (`-0.2050`) and statistically tied at the top on Clean-42 (`-0.2168`, `p >= 0.41` vs. Neon/Fable/DeepSeek; `p < 0.0001` ahead of GPT-6.3 Astra and the other 5 models).
+- **No model beat buy-and-hold on average across all 60 blind prompts:** Aurora-R1 averaged `-1.35%` return (`-6.50%` alpha vs. `+5.15%` buy-and-hold) while staying `71.5%` invested (`21.23%` active MaxDD vs. `12.61%–18.96%` for more cash-heavy models).
+- **Simulator-to-Rust parity:** Replaying `210` strategies across the open Python backtester and NexusTrade's production Rust engine showed a `1.70pp` median return gap (`9.5%` sign disagreement).
+- **Decoding notes:** Aurora-R1 and Base Inkling ran at `T=0, reasoning_effort="none", max_tokens=2048`; closed flagships ran at `T=0, reasoning.effort="low", max_tokens=4096`; Kimi-K3.1-Pro hit Baseten's `8,192`-token provider completion cap on `11/60` prompts.
 
-Run the kit inside the Halo image from the root of your checkout, on an idle node, as the guide's [Setup](agent-docs/optimization/reference-benchmarks.md#setup) describes. Use `whitehalo shell --scratch <directory on a large disk> -- <command>`, or set `HALO_SCRATCH` to that directory. Otherwise `whitehalo` mounts scratch only from a local disk other than the one at `/` with more than 20 GB free. Without one, the kit writes inside the container, and its data, downloads and `result.json` are gone when the container exits. The full run of your row is your measurement:
+---
 
-```bash
-python scripts/benchmarks/reference/compare.py run <row> --base <base_commit>
-python scripts/benchmarks/reference/compare.py report <root>/results/<row>
-```
+## About This Repository (Halo 1.3.0 Fork)
 
-`run` names the scratch root in its first line and writes `result.json` under `<root>/results/<row>`. Run one `run` or `rl` at a time per scratch root, because two that share a root and a base commit race on the export of the base commit's tree. `report` prints the result table, then the `result:` block for the manifest, which exists only for a run of every point of the row that passed every check.
+This repository is the public `work` branch fork of [White Circle Halo 1.3.0](https://github.com/whitecircle/halo) built for the December 2026 Halo Competition (`ft-inkling` track).
 
-`run.command` is one `measure` command at one point of your row: `python scripts/benchmarks/reference/compare.py measure <row> --point <seq>x<batch>`, with no `--point` for a data-processing or tokenization row. For a largest-batch point, give the batch that `run` found, which the point's label in the block names. Run the command in a checkout of `base_commit` and in yours, each with its own `--root`: the last line of both starts with `REFERENCE_RESULT` and holds the same `batch_digests_sha256`. An `rl` or `weight-sync` row has no `measure`. `compare.py run <row>` prints the commands that start its rollout server and its launches, `compare.py rl` judges their results, and `run.command` is the trainer's launch line among those commands.
-
-A row runs its own config on both commits, and `compare.py` takes no override. So a change that needs a new config key shows in no row, because the base refuses the key and an edited row config gives no result block. Make such a change the default, or switch it on with a `HALO_` environment variable read through `halo/env.py`. Set the variable for the whole `run`, for example with `whitehalo shell --env HALO_<NAME>=1 -- <command>`, and put it in front of `run.command`. Both sides inherit it, and the base ignores a variable it does not read.
-
-The rest of the manifest comes from the kit's output:
-
-| Field | What goes there |
-|---|---|
-| `result` | The `result:` block that `report` or `rl` prints, unchanged. A point that does not fit on both sides is named in its `conditions` and left out of its `points`. A data-processing or tokenization row's block has no `seed`, so keep the template's `seed: null` |
-| `artifacts` | `result.json`, copied into your checkout and committed |
-| `run.config` | The row's `config`, as `compare.py show <row>` prints it |
-| `run.gpus` | The row's trainer GPUs from `compare.py list`, plus the rollout server's for an `rl` or `weight-sync` row, which the row's notes name; 1 for a data-processing or tokenization row |
-| `run.hardware` | The GPU type that `gpu_name` in `result.json` names; a data-processing or tokenization row records none, so give the machine's |
-| `run.minutes` | How long `run.command` takes from an empty scratch root and HF cache, the model download and the data build included |
-| `optimization.dataset`, `subset` | The row's `dataset` from `compare.py show <row>`: its `id`, and its `config`, or its `split` where `config` is null |
-| `optimization.dataset_reason` | For a training row: it trains on the data of the recipe it derives from, which FineWeb's raw text cannot replace |
-| `extra.model` | The row's `model` ID from `compare.py show <row>` |
-| `extra.reference_row` | The row ID |
-
-## How your work is recorded
-
-The GitHub App copies every branch you have pushed to your private copy about every 30 minutes, and notes when it first saw each commit. That record shows who had a method first, so push as you go. A commit that sits only on your machine is not recorded.
-
-The App sends you nothing: no comment, no status, no receipt. Silence after a push is normal.
-
-Three things keep the record complete:
-
-- Work on `work`, or on any branch that starts from `competition`.
-- Keep the repository small. A file over 10 MB is left out of the copy, and the files you change should stay under 100 MB together. Link checkpoints and datasets; do not commit them.
-- Keep it to 50 branches at most. Past that, only the 50 with the newest commits are copied.
-
-## Submit
-
-Your submission is your final code in your public fork, with two files filled in:
-
-1. `competition/submission.yaml`, the manifest. The comments in the file say what goes in each field. Add no fields of your own: a key the file does not have makes the whole manifest unreadable. In your final commit, set `final_review: true`; section 7 of the file says which version is judged.
-2. `competition/SUBMISSION.md`, one page that says in words what you did, what you measured and how to reproduce it. It also names the branch of your public fork that holds the final code. To enter several tracks, hand in one branch per track, each with its own manifest and `competition/SUBMISSION.md`.
-
-Before the cutoff:
-
-1. Publish your writeup, your public article about the project, on your HuggingFace Space or on Lovable, open without signing in, and put its address in `writeup`. The comment on `writeup` in the manifest lists what it covers.
-2. For a post-training track, make your HuggingFace model and datasets public, with cards that say they are for the White Circle Halo Competition. Post about the project on X with a link to your writeup, and put the post's address in `finetune.post`.
-3. If you skipped the fork at setup, run the setup script again. Then push the branch with your final code and the filled manifest to your public fork (`git push public <branch>`).
-
-Push well before 11:59 PM CET on Dec 10, and push nothing after it, to GitHub or to HuggingFace. The date written in a commit does not count.
-
-Nothing checks the manifest for you while the competition runs. Read it once more before the cutoff: a misspelled track ID or a field of the wrong type is found only when we judge.
-
-## Rules in short
-
-- Keep your private copy private until the results are out, and add only your team as collaborators. A team is one to four accepted participants.
-- No secrets in the repository or its history.
-- Credit other people's published work in `builds_on`. You are scored on what you add.
-- Share code inside your team only. Discussing ideas in public is fine.
-- Found a loophole in a benchmark or a rule? Do not use it. Report it privately to halo@whitecircle.ai.
-- Any attempt to prompt-inject or manipulate the reviewers, human or automated, disqualifies the participant, with no appeal.
-- Public code and a public writeup are conditions for a prize.
-
-## Coding agents
-
-Agents and your own harnesses are welcome. Make your agent read [AGENTS.md](AGENTS.md) first: it checks your setup, asks you to confirm the rules, shows the agent around Halo, keeps the manifest and `competition/SUBMISSION.md` true, and refuses what would disqualify you. [CLAUDE.md](CLAUDE.md) is the rulebook for working in Halo's code.
-
-Some tracks judge how you worked with agents. Keep your session files: they are your trajectories, and the manifest's `trajectories` field says how to attach them with secrets removed.
-
-## Help
-
-A bug in Halo, or a question about how Halo works, goes in an [issue](https://github.com/whitecircle/halo/issues/new/choose) on `whitecircle/halo`: tick the Halo Competition box at the top, and include the Halo commit, the GPU, the exact command, the config and `<output_dir>/log/run.log`. Questions about the rules go to halo@whitecircle.ai.
-
-## Halo
-
-Halo is an open-source framework built by [White Circle](https://whitecircle.com) for training large language and multimodal models: pre-training, SFT, preference optimization and asynchronous multi-turn RL, on one GPU or across nodes. The full README, with the benchmarks and the design, is on [`main`](https://github.com/whitecircle/halo#readme).
-
-- **2026-12-01 — Halo 1.3.0.** The release this branch starts from, on Transformers 5.24.1 ([release notes](https://github.com/whitecircle/halo/releases/tag/v1.3.0)).
-
-Documentation: [human-docs/](human-docs/README.md) is the guide for people, and [agent-docs/](agent-docs/README.md) is the detailed reference. Recipes are under [examples/](examples/).
-
-## License
-
-Changes to Halo are under the [Halo License](LICENSE). Code that is separate from Halo, such as your training scripts, data pipelines and evals, is under Apache-2.0. A trained model follows the license of its base model. The [Competition Terms](https://whitecircle.com/halo/competition/terms.md) have the details.
+- Full Halo competition writeup & judging manifest: [`competition/SUBMISSION.md`](competition/SUBMISSION.md) and [`competition/submission.yaml`](competition/submission.yaml)
+- Upstream Halo 1.3.0 documentation & recipes: [`human-docs/`](human-docs/README.md), [`agent-docs/`](agent-docs/README.md), [`examples/`](examples/)
+- **License:** Changes to Halo are under the [Halo License](LICENSE). Aurora training, evaluation, and verification scripts under `aurora/` are Apache-2.0. The vendored `nexustrade` Python SDK is MIT. Trained weights follow the base model license (`thinkingmachines/Inkling-2-Mini`).
