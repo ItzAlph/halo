@@ -1,0 +1,709 @@
+{
+  "source": "0a863818fdcde9f0f76dac3f6f324a5d20592b4b",
+  "checks": 7,
+  "qualification": "CASH_FLOW_ONLY_NOT_PNL",
+  "results": [
+    {
+      "start": "2020-01-01",
+      "end": "2022-12-31",
+      "arms": [
+        {
+          "arm": "cash",
+          "weeks": 155,
+          "activeWeeks": 0,
+          "positive": 0,
+          "negative": 0,
+          "zero": 0,
+          "entries": 0,
+          "exits": 0,
+          "gross": 0,
+          "drag": [
+            {
+              "bps": 5,
+              "annual": 0,
+              "fees": 0,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0
+            },
+            {
+              "bps": 5,
+              "annual": 0.03,
+              "fees": 0,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0
+            },
+            {
+              "bps": 5,
+              "annual": 0.08,
+              "fees": 0,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0
+            },
+            {
+              "bps": 10,
+              "annual": 0,
+              "fees": 0,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0
+            },
+            {
+              "bps": 10,
+              "annual": 0.03,
+              "fees": 0,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0
+            },
+            {
+              "bps": 10,
+              "annual": 0.08,
+              "fees": 0,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0
+            },
+            {
+              "bps": 20,
+              "annual": 0,
+              "fees": 0,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0
+            },
+            {
+              "bps": 20,
+              "annual": 0.03,
+              "fees": 0,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0
+            },
+            {
+              "bps": 20,
+              "annual": 0.08,
+              "fees": 0,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0
+            }
+          ]
+        },
+        {
+          "arm": "continuous",
+          "weeks": 155,
+          "activeWeeks": 155,
+          "positive": 139,
+          "negative": 16,
+          "zero": 0,
+          "entries": 1,
+          "exits": 1,
+          "gross": 0.5181767699999997,
+          "drag": [
+            {
+              "bps": 5,
+              "annual": 0,
+              "fees": 0.002,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0.5161767699999997
+            },
+            {
+              "bps": 5,
+              "annual": 0.03,
+              "fees": 0.002,
+              "additional": 0.08917808219178082,
+              "fundingLessIllustrativeDrag": 0.4269986878082189
+            },
+            {
+              "bps": 5,
+              "annual": 0.08,
+              "fees": 0.002,
+              "additional": 0.23780821917808218,
+              "fundingLessIllustrativeDrag": 0.2783685508219176
+            },
+            {
+              "bps": 10,
+              "annual": 0,
+              "fees": 0.004,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0.5141767699999997
+            },
+            {
+              "bps": 10,
+              "annual": 0.03,
+              "fees": 0.004,
+              "additional": 0.08917808219178082,
+              "fundingLessIllustrativeDrag": 0.4249986878082189
+            },
+            {
+              "bps": 10,
+              "annual": 0.08,
+              "fees": 0.004,
+              "additional": 0.23780821917808218,
+              "fundingLessIllustrativeDrag": 0.2763685508219176
+            },
+            {
+              "bps": 20,
+              "annual": 0,
+              "fees": 0.008,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0.5101767699999997
+            },
+            {
+              "bps": 20,
+              "annual": 0.03,
+              "fees": 0.008,
+              "additional": 0.08917808219178082,
+              "fundingLessIllustrativeDrag": 0.4209986878082189
+            },
+            {
+              "bps": 20,
+              "annual": 0.08,
+              "fees": 0.008,
+              "additional": 0.23780821917808218,
+              "fundingLessIllustrativeDrag": 0.2723685508219176
+            }
+          ]
+        },
+        {
+          "arm": "conditional",
+          "weeks": 155,
+          "activeWeeks": 139,
+          "positive": 129,
+          "negative": 10,
+          "zero": 0,
+          "entries": 11,
+          "exits": 11,
+          "gross": 0.5156959599999998,
+          "drag": [
+            {
+              "bps": 5,
+              "annual": 0,
+              "fees": 0.022,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0.4936959599999998
+            },
+            {
+              "bps": 5,
+              "annual": 0.03,
+              "fees": 0.022,
+              "additional": 0.07997260273972602,
+              "fundingLessIllustrativeDrag": 0.4137233572602738
+            },
+            {
+              "bps": 5,
+              "annual": 0.08,
+              "fees": 0.022,
+              "additional": 0.21326027397260275,
+              "fundingLessIllustrativeDrag": 0.2804356860273971
+            },
+            {
+              "bps": 10,
+              "annual": 0,
+              "fees": 0.044,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0.47169595999999986
+            },
+            {
+              "bps": 10,
+              "annual": 0.03,
+              "fees": 0.044,
+              "additional": 0.07997260273972602,
+              "fundingLessIllustrativeDrag": 0.39172335726027385
+            },
+            {
+              "bps": 10,
+              "annual": 0.08,
+              "fees": 0.044,
+              "additional": 0.21326027397260275,
+              "fundingLessIllustrativeDrag": 0.2584356860273971
+            },
+            {
+              "bps": 20,
+              "annual": 0,
+              "fees": 0.088,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0.4276959599999999
+            },
+            {
+              "bps": 20,
+              "annual": 0.03,
+              "fees": 0.088,
+              "additional": 0.07997260273972602,
+              "fundingLessIllustrativeDrag": 0.34772335726027387
+            },
+            {
+              "bps": 20,
+              "annual": 0.08,
+              "fees": 0.088,
+              "additional": 0.21326027397260275,
+              "fundingLessIllustrativeDrag": 0.21443568602739713
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": "2023-01-01",
+      "end": "2024-12-31",
+      "arms": [
+        {
+          "arm": "cash",
+          "weeks": 104,
+          "activeWeeks": 0,
+          "positive": 0,
+          "negative": 0,
+          "zero": 0,
+          "entries": 0,
+          "exits": 0,
+          "gross": 0,
+          "drag": [
+            {
+              "bps": 5,
+              "annual": 0,
+              "fees": 0,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0
+            },
+            {
+              "bps": 5,
+              "annual": 0.03,
+              "fees": 0,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0
+            },
+            {
+              "bps": 5,
+              "annual": 0.08,
+              "fees": 0,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0
+            },
+            {
+              "bps": 10,
+              "annual": 0,
+              "fees": 0,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0
+            },
+            {
+              "bps": 10,
+              "annual": 0.03,
+              "fees": 0,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0
+            },
+            {
+              "bps": 10,
+              "annual": 0.08,
+              "fees": 0,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0
+            },
+            {
+              "bps": 20,
+              "annual": 0,
+              "fees": 0,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0
+            },
+            {
+              "bps": 20,
+              "annual": 0.03,
+              "fees": 0,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0
+            },
+            {
+              "bps": 20,
+              "annual": 0.08,
+              "fees": 0,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0
+            }
+          ]
+        },
+        {
+          "arm": "continuous",
+          "weeks": 104,
+          "activeWeeks": 104,
+          "positive": 100,
+          "negative": 4,
+          "zero": 0,
+          "entries": 1,
+          "exits": 1,
+          "gross": 0.1978277899999999,
+          "drag": [
+            {
+              "bps": 5,
+              "annual": 0,
+              "fees": 0.002,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0.1958277899999999
+            },
+            {
+              "bps": 5,
+              "annual": 0.03,
+              "fees": 0.002,
+              "additional": 0.059835616438356165,
+              "fundingLessIllustrativeDrag": 0.13599217356164373
+            },
+            {
+              "bps": 5,
+              "annual": 0.08,
+              "fees": 0.002,
+              "additional": 0.15956164383561644,
+              "fundingLessIllustrativeDrag": 0.03626614616438345
+            },
+            {
+              "bps": 10,
+              "annual": 0,
+              "fees": 0.004,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0.1938277899999999
+            },
+            {
+              "bps": 10,
+              "annual": 0.03,
+              "fees": 0.004,
+              "additional": 0.059835616438356165,
+              "fundingLessIllustrativeDrag": 0.13399217356164372
+            },
+            {
+              "bps": 10,
+              "annual": 0.08,
+              "fees": 0.004,
+              "additional": 0.15956164383561644,
+              "fundingLessIllustrativeDrag": 0.03426614616438345
+            },
+            {
+              "bps": 20,
+              "annual": 0,
+              "fees": 0.008,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0.18982778999999989
+            },
+            {
+              "bps": 20,
+              "annual": 0.03,
+              "fees": 0.008,
+              "additional": 0.059835616438356165,
+              "fundingLessIllustrativeDrag": 0.12999217356164372
+            },
+            {
+              "bps": 20,
+              "annual": 0.08,
+              "fees": 0.008,
+              "additional": 0.15956164383561644,
+              "fundingLessIllustrativeDrag": 0.030266146164383445
+            }
+          ]
+        },
+        {
+          "arm": "conditional",
+          "weeks": 104,
+          "activeWeeks": 100,
+          "positive": 97,
+          "negative": 3,
+          "zero": 0,
+          "entries": 4,
+          "exits": 4,
+          "gross": 0.19653646999999985,
+          "drag": [
+            {
+              "bps": 5,
+              "annual": 0,
+              "fees": 0.008,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0.18853646999999985
+            },
+            {
+              "bps": 5,
+              "annual": 0.03,
+              "fees": 0.008,
+              "additional": 0.057534246575342465,
+              "fundingLessIllustrativeDrag": 0.1310022234246574
+            },
+            {
+              "bps": 5,
+              "annual": 0.08,
+              "fees": 0.008,
+              "additional": 0.15342465753424658,
+              "fundingLessIllustrativeDrag": 0.03511181246575326
+            },
+            {
+              "bps": 10,
+              "annual": 0,
+              "fees": 0.016,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0.18053646999999984
+            },
+            {
+              "bps": 10,
+              "annual": 0.03,
+              "fees": 0.016,
+              "additional": 0.057534246575342465,
+              "fundingLessIllustrativeDrag": 0.12300222342465737
+            },
+            {
+              "bps": 10,
+              "annual": 0.08,
+              "fees": 0.016,
+              "additional": 0.15342465753424658,
+              "fundingLessIllustrativeDrag": 0.027111812465753254
+            },
+            {
+              "bps": 20,
+              "annual": 0,
+              "fees": 0.032,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0.16453646999999985
+            },
+            {
+              "bps": 20,
+              "annual": 0.03,
+              "fees": 0.032,
+              "additional": 0.057534246575342465,
+              "fundingLessIllustrativeDrag": 0.10700222342465739
+            },
+            {
+              "bps": 20,
+              "annual": 0.08,
+              "fees": 0.032,
+              "additional": 0.15342465753424658,
+              "fundingLessIllustrativeDrag": 0.011111812465753268
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": "2025-01-01",
+      "end": "2026-04-30",
+      "arms": [
+        {
+          "arm": "cash",
+          "weeks": 69,
+          "activeWeeks": 0,
+          "positive": 0,
+          "negative": 0,
+          "zero": 0,
+          "entries": 0,
+          "exits": 0,
+          "gross": 0,
+          "drag": [
+            {
+              "bps": 5,
+              "annual": 0,
+              "fees": 0,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0
+            },
+            {
+              "bps": 5,
+              "annual": 0.03,
+              "fees": 0,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0
+            },
+            {
+              "bps": 5,
+              "annual": 0.08,
+              "fees": 0,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0
+            },
+            {
+              "bps": 10,
+              "annual": 0,
+              "fees": 0,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0
+            },
+            {
+              "bps": 10,
+              "annual": 0.03,
+              "fees": 0,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0
+            },
+            {
+              "bps": 10,
+              "annual": 0.08,
+              "fees": 0,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0
+            },
+            {
+              "bps": 20,
+              "annual": 0,
+              "fees": 0,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0
+            },
+            {
+              "bps": 20,
+              "annual": 0.03,
+              "fees": 0,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0
+            },
+            {
+              "bps": 20,
+              "annual": 0.08,
+              "fees": 0,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0
+            }
+          ]
+        },
+        {
+          "arm": "continuous",
+          "weeks": 69,
+          "activeWeeks": 69,
+          "positive": 57,
+          "negative": 12,
+          "zero": 0,
+          "entries": 1,
+          "exits": 1,
+          "gross": 0.052578650000000005,
+          "drag": [
+            {
+              "bps": 5,
+              "annual": 0,
+              "fees": 0.002,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0.05057865
+            },
+            {
+              "bps": 5,
+              "annual": 0.03,
+              "fees": 0.002,
+              "additional": 0.039698630136986296,
+              "fundingLessIllustrativeDrag": 0.010880019863013707
+            },
+            {
+              "bps": 5,
+              "annual": 0.08,
+              "fees": 0.002,
+              "additional": 0.10586301369863013,
+              "fundingLessIllustrativeDrag": -0.05528436369863013
+            },
+            {
+              "bps": 10,
+              "annual": 0,
+              "fees": 0.004,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0.04857865
+            },
+            {
+              "bps": 10,
+              "annual": 0.03,
+              "fees": 0.004,
+              "additional": 0.039698630136986296,
+              "fundingLessIllustrativeDrag": 0.008880019863013705
+            },
+            {
+              "bps": 10,
+              "annual": 0.08,
+              "fees": 0.004,
+              "additional": 0.10586301369863013,
+              "fundingLessIllustrativeDrag": -0.05728436369863013
+            },
+            {
+              "bps": 20,
+              "annual": 0,
+              "fees": 0.008,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0.044578650000000004
+            },
+            {
+              "bps": 20,
+              "annual": 0.03,
+              "fees": 0.008,
+              "additional": 0.039698630136986296,
+              "fundingLessIllustrativeDrag": 0.0048800198630137084
+            },
+            {
+              "bps": 20,
+              "annual": 0.08,
+              "fees": 0.008,
+              "additional": 0.10586301369863013,
+              "fundingLessIllustrativeDrag": -0.06128436369863013
+            }
+          ]
+        },
+        {
+          "arm": "conditional",
+          "weeks": 69,
+          "activeWeeks": 58,
+          "positive": 53,
+          "negative": 5,
+          "zero": 0,
+          "entries": 5,
+          "exits": 5,
+          "gross": 0.05290869,
+          "drag": [
+            {
+              "bps": 5,
+              "annual": 0,
+              "fees": 0.01,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0.04290869
+            },
+            {
+              "bps": 5,
+              "annual": 0.03,
+              "fees": 0.01,
+              "additional": 0.03336986301369863,
+              "fundingLessIllustrativeDrag": 0.009538826986301367
+            },
+            {
+              "bps": 5,
+              "annual": 0.08,
+              "fees": 0.01,
+              "additional": 0.088986301369863,
+              "fundingLessIllustrativeDrag": -0.046077611369863006
+            },
+            {
+              "bps": 10,
+              "annual": 0,
+              "fees": 0.02,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0.032908690000000004
+            },
+            {
+              "bps": 10,
+              "annual": 0.03,
+              "fees": 0.02,
+              "additional": 0.03336986301369863,
+              "fundingLessIllustrativeDrag": -0.0004611730136986278
+            },
+            {
+              "bps": 10,
+              "annual": 0.08,
+              "fees": 0.02,
+              "additional": 0.088986301369863,
+              "fundingLessIllustrativeDrag": -0.056077611369863
+            },
+            {
+              "bps": 20,
+              "annual": 0,
+              "fees": 0.04,
+              "additional": 0,
+              "fundingLessIllustrativeDrag": 0.01290869
+            },
+            {
+              "bps": 20,
+              "annual": 0.03,
+              "fees": 0.04,
+              "additional": 0.03336986301369863,
+              "fundingLessIllustrativeDrag": -0.02046117301369863
+            },
+            {
+              "bps": 20,
+              "annual": 0.08,
+              "fees": 0.04,
+              "additional": 0.088986301369863,
+              "fundingLessIllustrativeDrag": -0.076077611369863
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
