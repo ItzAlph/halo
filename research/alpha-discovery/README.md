@@ -11,6 +11,14 @@
 
 The project extends Aurora-R1 with deterministic research tools, cost-aware simulation, independent accounting, portfolio construction and a prospective paper framework. The original model benchmark is not evidence of positive alpha. Our first positive historical spot results appeared in Phase 18; subsequent tests revealed cost sensitivity, bear-market losses and unresolved statistical uncertainty. The latest engineering run verified 223 research assertions and five distinct filesystem checks on Linux with Node 22, at commit 8c65a7a. No new market observations were collected after Phase 18/20 inputs. The current visuals describe saved results, not a live dashboard.
 
+## Original Aurora failure audit
+
+![Aurora benchmark failure breakdown](assets/aurora-failure-audit.svg)
+
+Only 7/60 original equity benchmark cases were both profitable and benchmark-beating. 36/60 were nonpositive on both measures. This is a saved benchmark audit, not new crypto performance. [Phase 28](PHASE-28.md) · [Audit JSON](aurora-benchmark-audit-v28.json).
+
+**Data rights gate:** Binance Vision terms dated Aug 26, 2026 restrict commercial use and derivative redistribution. Existing mirror-derived research is not cleared for commercial use, training, or deployment; do not ingest more without rights review.
+
 ## Spot strategies | Jan 1–Nov 28, 2026
 
 ![Monthly sampled spot equity curves, including both positive candidates and failed channel breakout](assets/spot-equity-2026.svg)
@@ -80,6 +88,7 @@ cd research/alpha-discovery
 node run-all-tests.mjs
 node test-paper-store.mjs
 node generate-visuals.mjs
+node generate-audit-visual.mjs
 ```
 
 The SVG generator uses committed report JSON; it does not fetch raw data. Historical replay itself requires authorized input, the exact pinned source revisions and assumptions in the protocols. Do not commit raw third-party datasets, credentials or private strategy details to this public fork. No model server is started by these commands. [Visual provenance](VISUALS.md) · [Phase 26](PHASE-26.md).
@@ -110,7 +119,8 @@ The SVG generator uses committed report JSON; it does not fetch raw data. Histor
 | [24](PHASE-24.md) | Journal, storage, evidence interface |
 | [25](PHASE-25.md) | Read-only capture, timing conflict, CI |
 | [26](PHASE-26.md) | Verified CI and model-facing evaluation |
-| [Visual update](VISUALS.md) | Reproducible dashboard, provenance and limitations |
+| [27 — Visual update](VISUALS.md) | Reproducible dashboard, provenance and limitations |
+| [28](PHASE-28.md) | Original benchmark failure audit and data rights gate |
 
 ## Next release gates
 
