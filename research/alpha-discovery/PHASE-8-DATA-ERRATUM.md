@@ -1,0 +1,3 @@
+# Phase 8 data availability erratum
+
+Initial parser rejected the common panel: HYG is absent for 28 source sessions from 2007-03-01 to 2007-04-10. All 11 other selected series were positive and present. Before computing performance, move the common warmup start to 2007-04-11, requiring no missing rows thereafter. The 2014–2019 development and 2020–2026 evaluation dates, universe, thresholds and costs remain fixed. The schedule anchor changes mechanically with the first complete date; do not try alternatives. Initial 10 synthetic accounting checks completed before the parser rejected the data. No financial outcome was computed in that attempt.
