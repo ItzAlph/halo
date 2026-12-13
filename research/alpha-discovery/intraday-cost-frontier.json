@@ -1,0 +1,103 @@
+{
+  "sourceBlob": "292573d594c91faac9da9870773b263061a8f690",
+  "status": "DIAGNOSTIC_ONLY",
+  "method": "Algebraic inversion of Phase 3 fixed proportional cost model; no new signals or independent test. Mean gross = (1+mean net)*(1+c)/(1-c)-1; same affine transformation of bootstrap interval. Break-even side cost c=g/(2+g) for positive g.",
+  "rows": [
+    {
+      "name": "low-sweep-reclaim",
+      "events": 95,
+      "grossBps": -2.708060435084869,
+      "grossCIBps": [
+        -11.796917355341163,
+        4.591667638287333
+      ],
+      "breakEvenBpsPerSide": null,
+      "netAtBpsPerSide": {
+        "0": -2.708060435084869,
+        "5": -12.700356226752474,
+        "10": -22.68266970494426,
+        "20": -42.61740949522363
+      }
+    },
+    {
+      "name": "low-sweep-uptrend",
+      "events": 28,
+      "grossBps": -1.624977100118663,
+      "grossCIBps": [
+        -23.315842740047053,
+        10.939188713767756
+      ],
+      "breakEvenBpsPerSide": null,
+      "netAtBpsPerSide": {
+        "0": -1.624977100118663,
+        "5": -11.618355433851146,
+        "10": -21.601750372644002,
+        "20": -41.538649846225574
+      }
+    },
+    {
+      "name": "low-sweep-gap-flip-proxy",
+      "events": 6,
+      "grossBps": 1.2978823026910113,
+      "grossCIBps": [
+        -32.85684260545318,
+        33.53186917013362
+      ],
+      "breakEvenBpsPerSide": 0.6488990416163883,
+      "netAtBpsPerSide": {
+        "0": 1.2978823026910113,
+        "5": -8.69841742974331,
+        "10": -18.684730848761433,
+        "20": -38.62745854482541
+      }
+    },
+    {
+      "name": "low-sweep-relative-volume",
+      "events": 26,
+      "grossBps": -6.590968217340398,
+      "grossCIBps": [
+        -22.384582179859613,
+        8.166092753996157
+      ],
+      "breakEvenBpsPerSide": null,
+      "netAtBpsPerSide": {
+        "0": -6.590968217340398,
+        "5": -16.579383041709363,
+        "10": -26.557819429692266,
+        "20": -46.484816647610614
+      }
+    },
+    {
+      "name": "upper-breakout-uptrend",
+      "events": 109,
+      "grossBps": 2.0197901322305256,
+      "grossCIBps": [
+        -1.7801224199220922,
+        5.762012881092016
+      ],
+      "breakEvenBpsPerSide": 1.0097930876095653,
+      "netAtBpsPerSide": {
+        "0": 2.0197901322305256,
+        "5": -7.977231147261454,
+        "10": -17.964265392507173,
+        "20": -37.908432582868244
+      }
+    },
+    {
+      "name": "upper-sweep-reclaim-long-control",
+      "events": 116,
+      "grossBps": -1.781893809587043,
+      "grossCIBps": [
+        -8.033005416101524,
+        4.175628141300791
+      ],
+      "breakEvenBpsPerSide": null,
+      "netAtBpsPerSide": {
+        "0": -1.781893809587043,
+        "5": -11.775115305028283,
+        "10": -21.75835356221456,
+        "20": -41.6949401416844
+      }
+    }
+  ]
+}
