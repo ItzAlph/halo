@@ -1,0 +1,66 @@
+{
+  "checks": 11,
+  "example": {
+    "id": "multi-horizon-v5",
+    "kind": "overlapping-event-study",
+    "results": [
+      {
+        "name": "low-sweep-reclaim",
+        "arm": 0,
+        "horizonMinutes": 120,
+        "opportunities": 15479,
+        "events": 929,
+        "eventDays": 54,
+        "matchedEvents": 926,
+        "meanGross": 0.00006731327803315918,
+        "meanNet": -0.0019308232120327333,
+        "meanMatchedExcess": 0.0011073501886268394,
+        "netCI": [
+          -0.00279865691295763,
+          -0.0008817445955792449
+        ],
+        "matchedCI": [
+          0.000549013105550277,
+          0.0019710451282200585
+        ],
+        "costLadder": {
+          "0": 0.00006731327803310982,
+          "5": -0.0009322542514800247,
+          "10": -0.0019308232120328617,
+          "20": -0.003924971405711464
+        }
+      }
+    ],
+    "source": {
+      "repository": "ff137/bitstamp-btcusd-minute-data",
+      "path": "data/updates/btcusd_bitstamp_1min_latest.csv",
+      "blob": "d49a87eb7046f29eda819212435f1b6984da3232",
+      "lines": [
+        259202,
+        518401
+      ],
+      "rows": 259200,
+      "from": "2025-07-06T00:01:00.000Z",
+      "to": "2026-01-02T00:00:00.000Z",
+      "attribution": "Bitstamp BTC/USD minute data, github.com/ff137/bitstamp-btcusd-minute-data; source declares CC BY 4.0 for update rows; commercial venue permissions unverified."
+    },
+    "selected": null,
+    "evidence": "NO_EDGE_ESTABLISHED",
+    "limitations": "Overlapping forward outcomes are not independent trades or compounded portfolio returns."
+  },
+  "readiness": {
+    "status": "RESEARCH_ONLY",
+    "liveExecutionAllowed": false,
+    "validatedTradingEdge": false,
+    "modelIntegration": "NOT_CONNECTED",
+    "missing": [
+      "Independent baseline reproduction",
+      "Authorized data and measured execution costs",
+      "Fresh preregistered validation",
+      "Independent simulator parity",
+      "Prospective paper evaluation",
+      "Actual Aurora inference and incremental-value ablation"
+    ],
+    "policy": "No tool in this registry executes trades, changes model weights, or promotes a candidate."
+  }
+}
