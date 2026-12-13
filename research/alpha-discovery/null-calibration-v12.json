@@ -1,0 +1,46 @@
+{
+  "checks": 7,
+  "results": [
+    {
+      "drift": 0,
+      "trials": 128,
+      "arms": 512,
+      "eligible": 512,
+      "trialsCorrected": 0,
+      "trialsNominal": 0,
+      "armsCorrected": 0,
+      "armsNominal": 0,
+      "correctedCI": [
+        0,
+        0.02913695627350686
+      ],
+      "nominalCI": [
+        0,
+        0.02913695627350686
+      ],
+      "illustrative12CycleRiskCorrected": 0,
+      "illustrative12CycleRiskNominal": 0
+    },
+    {
+      "drift": 0.003,
+      "trials": 128,
+      "arms": 512,
+      "eligible": 512,
+      "trialsCorrected": 0,
+      "trialsNominal": 1,
+      "armsCorrected": 0,
+      "armsNominal": 1,
+      "correctedCI": [
+        0,
+        0.02913695627350686
+      ],
+      "nominalCI": [
+        0.0013804318928742967,
+        0.04292625943885903
+      ],
+      "illustrative12CycleRiskCorrected": 0,
+      "illustrative12CycleRiskNominal": 0.08982476268514739
+    }
+  ],
+  "synthetic": true
+}
