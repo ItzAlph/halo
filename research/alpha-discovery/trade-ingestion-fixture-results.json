@@ -1,0 +1,40 @@
+{
+  "status": "SYNTHETIC_FIXTURE_ONLY",
+  "checks": 10,
+  "fixture": {
+    "trades": [
+      {
+        "id": "10",
+        "ts": 1735689600000,
+        "priceTicks": 10002,
+        "sizeLots": 3,
+        "aggressor": "sell"
+      },
+      {
+        "id": "11",
+        "ts": 1735689600123,
+        "priceTicks": 10001,
+        "sizeLots": 2,
+        "aggressor": "buy"
+      }
+    ],
+    "manifest": {
+      "source": "synthetic",
+      "venue": "BINANCE_SPOT",
+      "symbol": "BTCUSDT",
+      "startMs": 1735689600000,
+      "endMs": 1735689601000,
+      "complete": false,
+      "tickSize": "0.01",
+      "lotSize": "0.00001",
+      "timeUnit": "us",
+      "tradeCount": 2,
+      "idGaps": 0,
+      "firstId": "10",
+      "lastId": "11",
+      "firstTimestampMs": 1735689600000,
+      "lastTimestampMs": 1735689600123,
+      "warning": "This parser does not establish full session coverage. Verify exchange archive checksum, source entitlement, interval boundaries, and missing trade IDs independently before attesting complete=true."
+    }
+  }
+}
