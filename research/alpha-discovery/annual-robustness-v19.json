@@ -1,0 +1,1270 @@
+{
+  "status": "RETROSPECTIVE_DIAGNOSTIC_ONLY",
+  "sourceRepository": "thatssoheil/crypto-macro-analysis",
+  "sourceCommit": "48cd58ecef16949f16f20b39c009c38062be2795",
+  "sources": {
+    "BTC": "9d29f37808c5543ebb4be6d27d81b0f608d6f4d3",
+    "ETH": "717739233fe685611ff10cfed85c5f5ef9bf4748"
+  },
+  "protocolCommit": "ad676c67a062e06312d72e54ebba9c73a33a5598",
+  "parity": 16,
+  "maxDiff": 2.531308496145357e-14,
+  "counts": [
+    {
+      "arm": "sma",
+      "positive": 7,
+      "positiveStress": 7,
+      "beatsPassive": 3
+    },
+    {
+      "arm": "momentum",
+      "positive": 7,
+      "positiveStress": 5,
+      "beatsPassive": 5
+    }
+  ],
+  "periods": [
+    {
+      "start": "2019-01-01",
+      "end": "2020-01-01",
+      "results": [
+        {
+          "arm": "cash",
+          "bps": 10,
+          "delay": 0,
+          "return": 0,
+          "maxDrawdown": 0,
+          "turnover": 0
+        },
+        {
+          "arm": "cash",
+          "bps": 10,
+          "delay": 1,
+          "return": 0,
+          "maxDrawdown": 0,
+          "turnover": 0
+        },
+        {
+          "arm": "cash",
+          "bps": 25,
+          "delay": 0,
+          "return": 0,
+          "maxDrawdown": 0,
+          "turnover": 0
+        },
+        {
+          "arm": "cash",
+          "bps": 25,
+          "delay": 1,
+          "return": 0,
+          "maxDrawdown": 0,
+          "turnover": 0
+        },
+        {
+          "arm": "passive",
+          "bps": 10,
+          "delay": 0,
+          "return": 0.45786182352643334,
+          "maxDrawdown": 0.5503945097138927,
+          "turnover": 1.999000999001001
+        },
+        {
+          "arm": "passive",
+          "bps": 10,
+          "delay": 1,
+          "return": 0.45786182352643334,
+          "maxDrawdown": 0.5503945097138927,
+          "turnover": 1.999000999001001
+        },
+        {
+          "arm": "passive",
+          "bps": 25,
+          "delay": 0,
+          "return": 0.4534947777069718,
+          "maxDrawdown": 0.5503945097138923,
+          "turnover": 1.997506234413967
+        },
+        {
+          "arm": "passive",
+          "bps": 25,
+          "delay": 1,
+          "return": 0.4534947777069718,
+          "maxDrawdown": 0.5503945097138923,
+          "turnover": 1.997506234413967
+        },
+        {
+          "arm": "sma",
+          "bps": 10,
+          "delay": 0,
+          "return": 0.40382578054046436,
+          "maxDrawdown": 0.43693568990716614,
+          "turnover": 22.603810310555055
+        },
+        {
+          "arm": "sma",
+          "bps": 10,
+          "delay": 1,
+          "return": 0.45014027666909895,
+          "maxDrawdown": 0.4442796989034419,
+          "turnover": 22.87157902754585
+        },
+        {
+          "arm": "sma",
+          "bps": 25,
+          "delay": 0,
+          "return": 0.3570043191077743,
+          "maxDrawdown": 0.4497888139888595,
+          "turnover": 22.598183802349944
+        },
+        {
+          "arm": "sma",
+          "bps": 25,
+          "delay": 1,
+          "return": 0.4012268729620079,
+          "maxDrawdown": 0.45713478213916825,
+          "turnover": 22.861315502001943
+        },
+        {
+          "arm": "momentum",
+          "bps": 10,
+          "delay": 0,
+          "return": 0.5859297592784347,
+          "maxDrawdown": 0.4448795745044185,
+          "turnover": 81.94205794205793
+        },
+        {
+          "arm": "momentum",
+          "bps": 10,
+          "delay": 1,
+          "return": 0.2778289959201323,
+          "maxDrawdown": 0.5040575595150173,
+          "turnover": 81.94205794205793
+        },
+        {
+          "arm": "momentum",
+          "bps": 25,
+          "delay": 0,
+          "return": 0.4023794969002037,
+          "maxDrawdown": 0.47773963227340566,
+          "turnover": 81.85536159600994
+        },
+        {
+          "arm": "momentum",
+          "bps": 25,
+          "delay": 1,
+          "return": 0.12993729636443008,
+          "maxDrawdown": 0.5336403825870393,
+          "turnover": 81.85536159600994
+        }
+      ],
+      "volMatched": [
+        {
+          "arm": "sma",
+          "scale": 0.76524541536942,
+          "passiveReturn": 0.39919899937548387
+        },
+        {
+          "arm": "momentum",
+          "scale": 0.9244557975748803,
+          "passiveReturn": 0.44332268233705485
+        }
+      ]
+    },
+    {
+      "start": "2020-01-01",
+      "end": "2021-01-01",
+      "results": [
+        {
+          "arm": "cash",
+          "bps": 10,
+          "delay": 0,
+          "return": 0,
+          "maxDrawdown": 0,
+          "turnover": 0
+        },
+        {
+          "arm": "cash",
+          "bps": 10,
+          "delay": 1,
+          "return": 0,
+          "maxDrawdown": 0,
+          "turnover": 0
+        },
+        {
+          "arm": "cash",
+          "bps": 25,
+          "delay": 0,
+          "return": 0,
+          "maxDrawdown": 0,
+          "turnover": 0
+        },
+        {
+          "arm": "cash",
+          "bps": 25,
+          "delay": 1,
+          "return": 0,
+          "maxDrawdown": 0,
+          "turnover": 0
+        },
+        {
+          "arm": "passive",
+          "bps": 10,
+          "delay": 0,
+          "return": 3.884789135821735,
+          "maxDrawdown": 0.5842085986834439,
+          "turnover": 1.9990009990009985
+        },
+        {
+          "arm": "passive",
+          "bps": 10,
+          "delay": 1,
+          "return": 3.884789135821735,
+          "maxDrawdown": 0.5842085986834439,
+          "turnover": 1.9990009990009985
+        },
+        {
+          "arm": "passive",
+          "bps": 25,
+          "delay": 0,
+          "return": 3.870156680516077,
+          "maxDrawdown": 0.5842085986834441,
+          "turnover": 1.9975062344139645
+        },
+        {
+          "arm": "passive",
+          "bps": 25,
+          "delay": 1,
+          "return": 3.870156680516077,
+          "maxDrawdown": 0.5842085986834441,
+          "turnover": 1.9975062344139645
+        },
+        {
+          "arm": "sma",
+          "bps": 10,
+          "delay": 0,
+          "return": 3.0932561473077698,
+          "maxDrawdown": 0.24838004595464447,
+          "turnover": 20.508435832377764
+        },
+        {
+          "arm": "sma",
+          "bps": 10,
+          "delay": 1,
+          "return": 3.648452634973725,
+          "maxDrawdown": 0.23021374604084688,
+          "turnover": 20.70676722031108
+        },
+        {
+          "arm": "sma",
+          "bps": 25,
+          "delay": 0,
+          "return": 2.969207350286032,
+          "maxDrawdown": 0.2519997534769216,
+          "turnover": 20.502060434425175
+        },
+        {
+          "arm": "sma",
+          "bps": 25,
+          "delay": 1,
+          "return": 3.5062575981696282,
+          "maxDrawdown": 0.23286949528858847,
+          "turnover": 20.698459318533914
+        },
+        {
+          "arm": "momentum",
+          "bps": 10,
+          "delay": 0,
+          "return": 7.1124817761403545,
+          "maxDrawdown": 0.3219376814192094,
+          "turnover": 81.9340659340659
+        },
+        {
+          "arm": "momentum",
+          "bps": 10,
+          "delay": 1,
+          "return": 4.841590316700206,
+          "maxDrawdown": 0.39446397293303836,
+          "turnover": 81.9340659340659
+        },
+        {
+          "arm": "momentum",
+          "bps": 25,
+          "delay": 0,
+          "return": 6.173569980181229,
+          "maxDrawdown": 0.3239688267348416,
+          "turnover": 81.83541147132165
+        },
+        {
+          "arm": "momentum",
+          "bps": 25,
+          "delay": 1,
+          "return": 4.165503983706321,
+          "maxDrawdown": 0.4034792589570352,
+          "turnover": 81.83541147132165
+        }
+      ],
+      "volMatched": [
+        {
+          "arm": "sma",
+          "scale": 0.6639013924170307,
+          "passiveReturn": 2.162117254304223
+        },
+        {
+          "arm": "momentum",
+          "scale": 0.8226512782427663,
+          "passiveReturn": 2.937096316899005
+        }
+      ]
+    },
+    {
+      "start": "2021-01-01",
+      "end": "2022-01-01",
+      "results": [
+        {
+          "arm": "cash",
+          "bps": 10,
+          "delay": 0,
+          "return": 0,
+          "maxDrawdown": 0,
+          "turnover": 0
+        },
+        {
+          "arm": "cash",
+          "bps": 10,
+          "delay": 1,
+          "return": 0,
+          "maxDrawdown": 0,
+          "turnover": 0
+        },
+        {
+          "arm": "cash",
+          "bps": 25,
+          "delay": 0,
+          "return": 0,
+          "maxDrawdown": 0,
+          "turnover": 0
+        },
+        {
+          "arm": "cash",
+          "bps": 25,
+          "delay": 1,
+          "return": 0,
+          "maxDrawdown": 0,
+          "turnover": 0
+        },
+        {
+          "arm": "passive",
+          "bps": 10,
+          "delay": 0,
+          "return": 2.284327633463726,
+          "maxDrawdown": 0.5472861079495781,
+          "turnover": 1.9990009990009998
+        },
+        {
+          "arm": "passive",
+          "bps": 10,
+          "delay": 1,
+          "return": 2.284327633463726,
+          "maxDrawdown": 0.5472861079495781,
+          "turnover": 1.9990009990009998
+        },
+        {
+          "arm": "passive",
+          "bps": 25,
+          "delay": 0,
+          "return": 2.2744893833428907,
+          "maxDrawdown": 0.5472861079495781,
+          "turnover": 1.9975062344139658
+        },
+        {
+          "arm": "passive",
+          "bps": 25,
+          "delay": 1,
+          "return": 2.2744893833428907,
+          "maxDrawdown": 0.5472861079495781,
+          "turnover": 1.9975062344139658
+        },
+        {
+          "arm": "sma",
+          "bps": 10,
+          "delay": 0,
+          "return": 1.600968976456389,
+          "maxDrawdown": 0.2907987417806315,
+          "turnover": 25.776583888494798
+        },
+        {
+          "arm": "sma",
+          "bps": 10,
+          "delay": 1,
+          "return": 2.1173150148933844,
+          "maxDrawdown": 0.27163844044453644,
+          "turnover": 26.06055652106901
+        },
+        {
+          "arm": "sma",
+          "bps": 25,
+          "delay": 0,
+          "return": 1.5022629743651015,
+          "maxDrawdown": 0.29401277431622685,
+          "turnover": 25.77183980463313
+        },
+        {
+          "arm": "sma",
+          "bps": 25,
+          "delay": 1,
+          "return": 1.9977611178020087,
+          "maxDrawdown": 0.27613823921412994,
+          "turnover": 26.052360085101373
+        },
+        {
+          "arm": "momentum",
+          "bps": 10,
+          "delay": 0,
+          "return": 1.349608319239597,
+          "maxDrawdown": 0.5167490687443976,
+          "turnover": 71.94605394605392
+        },
+        {
+          "arm": "momentum",
+          "bps": 10,
+          "delay": 1,
+          "return": 2.4590346321629912,
+          "maxDrawdown": 0.33832118889169527,
+          "turnover": 71.94605394605392
+        },
+        {
+          "arm": "momentum",
+          "bps": 25,
+          "delay": 0,
+          "return": 1.1090725278644662,
+          "maxDrawdown": 0.5280299433103561,
+          "turnover": 71.86533665835408
+        },
+        {
+          "arm": "momentum",
+          "bps": 25,
+          "delay": 1,
+          "return": 2.104923853005306,
+          "maxDrawdown": 0.3520716039302647,
+          "turnover": 71.86533665835408
+        }
+      ],
+      "volMatched": [
+        {
+          "arm": "sma",
+          "scale": 0.704685245253531,
+          "passiveReturn": 1.5420529416431825
+        },
+        {
+          "arm": "momentum",
+          "scale": 0.8909966787028502,
+          "passiveReturn": 2.0162800194118145
+        }
+      ]
+    },
+    {
+      "start": "2022-01-01",
+      "end": "2023-01-01",
+      "results": [
+        {
+          "arm": "cash",
+          "bps": 10,
+          "delay": 0,
+          "return": 0,
+          "maxDrawdown": 0,
+          "turnover": 0
+        },
+        {
+          "arm": "cash",
+          "bps": 10,
+          "delay": 1,
+          "return": 0,
+          "maxDrawdown": 0,
+          "turnover": 0
+        },
+        {
+          "arm": "cash",
+          "bps": 25,
+          "delay": 0,
+          "return": 0,
+          "maxDrawdown": 0,
+          "turnover": 0
+        },
+        {
+          "arm": "cash",
+          "bps": 25,
+          "delay": 1,
+          "return": 0,
+          "maxDrawdown": 0,
+          "turnover": 0
+        },
+        {
+          "arm": "passive",
+          "bps": 10,
+          "delay": 0,
+          "return": -0.6594394083678716,
+          "maxDrawdown": 0.689169903619928,
+          "turnover": 1.9990009990009985
+        },
+        {
+          "arm": "passive",
+          "bps": 10,
+          "delay": 1,
+          "return": -0.6594394083678716,
+          "maxDrawdown": 0.689169903619928,
+          "turnover": 1.9990009990009985
+        },
+        {
+          "arm": "passive",
+          "bps": 25,
+          "delay": 0,
+          "return": -0.6604595624620122,
+          "maxDrawdown": 0.6891699036199281,
+          "turnover": 1.9975062344139645
+        },
+        {
+          "arm": "passive",
+          "bps": 25,
+          "delay": 1,
+          "return": -0.6604595624620122,
+          "maxDrawdown": 0.6891699036199281,
+          "turnover": 1.9975062344139645
+        },
+        {
+          "arm": "sma",
+          "bps": 10,
+          "delay": 0,
+          "return": -0.41145647838961574,
+          "maxDrawdown": 0.41440033150077793,
+          "turnover": 20.51766225752599
+        },
+        {
+          "arm": "sma",
+          "bps": 10,
+          "delay": 1,
+          "return": -0.4794981188325622,
+          "maxDrawdown": 0.4811150312736495,
+          "turnover": 20.69215549327917
+        },
+        {
+          "arm": "sma",
+          "bps": 25,
+          "delay": 0,
+          "return": -0.42930055598753714,
+          "maxDrawdown": 0.43130018008954907,
+          "turnover": 20.508664380635118
+        },
+        {
+          "arm": "sma",
+          "bps": 25,
+          "delay": 1,
+          "return": -0.49540949180214344,
+          "maxDrawdown": 0.49659853364395756,
+          "turnover": 20.68159560553042
+        },
+        {
+          "arm": "momentum",
+          "bps": 10,
+          "delay": 0,
+          "return": -0.2522704002904266,
+          "maxDrawdown": 0.42599976662347605,
+          "turnover": 61.96403596403595
+        },
+        {
+          "arm": "momentum",
+          "bps": 10,
+          "delay": 1,
+          "return": -0.4307195267604568,
+          "maxDrawdown": 0.5378616148386022,
+          "turnover": 59.96503496503495
+        },
+        {
+          "arm": "momentum",
+          "bps": 25,
+          "delay": 0,
+          "return": -0.3186738546972795,
+          "maxDrawdown": 0.4471276981200022,
+          "turnover": 61.910224438902716
+        },
+        {
+          "arm": "momentum",
+          "bps": 25,
+          "delay": 1,
+          "return": -0.4797169745238312,
+          "maxDrawdown": 0.5528633404457399,
+          "turnover": 59.91271820448875
+        }
+      ],
+      "volMatched": [
+        {
+          "arm": "sma",
+          "scale": 0.4591658026657711,
+          "passiveReturn": -0.348071759457076
+        },
+        {
+          "arm": "momentum",
+          "scale": 0.7351044574088526,
+          "passiveReturn": -0.5224900665352276
+        }
+      ]
+    },
+    {
+      "start": "2023-01-01",
+      "end": "2024-01-01",
+      "results": [
+        {
+          "arm": "cash",
+          "bps": 10,
+          "delay": 0,
+          "return": 0,
+          "maxDrawdown": 0,
+          "turnover": 0
+        },
+        {
+          "arm": "cash",
+          "bps": 10,
+          "delay": 1,
+          "return": 0,
+          "maxDrawdown": 0,
+          "turnover": 0
+        },
+        {
+          "arm": "cash",
+          "bps": 25,
+          "delay": 0,
+          "return": 0,
+          "maxDrawdown": 0,
+          "turnover": 0
+        },
+        {
+          "arm": "cash",
+          "bps": 25,
+          "delay": 1,
+          "return": 0,
+          "maxDrawdown": 0,
+          "turnover": 0
+        },
+        {
+          "arm": "passive",
+          "bps": 10,
+          "delay": 0,
+          "return": 1.2284538216959864,
+          "maxDrawdown": 0.2185789820981492,
+          "turnover": 1.9990009990009983
+        },
+        {
+          "arm": "passive",
+          "bps": 10,
+          "delay": 1,
+          "return": 1.2284538216959864,
+          "maxDrawdown": 0.2185789820981492,
+          "turnover": 1.9990009990009983
+        },
+        {
+          "arm": "passive",
+          "bps": 25,
+          "delay": 0,
+          "return": 1.22177845659014,
+          "maxDrawdown": 0.2185789820981494,
+          "turnover": 1.9975062344139642
+        },
+        {
+          "arm": "passive",
+          "bps": 25,
+          "delay": 1,
+          "return": 1.22177845659014,
+          "maxDrawdown": 0.2185789820981494,
+          "turnover": 1.9975062344139642
+        },
+        {
+          "arm": "sma",
+          "bps": 10,
+          "delay": 0,
+          "return": 0.9415511837090509,
+          "maxDrawdown": 0.1943724830146596,
+          "turnover": 20.343126710959904
+        },
+        {
+          "arm": "sma",
+          "bps": 10,
+          "delay": 1,
+          "return": 0.9442424602595589,
+          "maxDrawdown": 0.17146434026802038,
+          "turnover": 20.359166456033147
+        },
+        {
+          "arm": "sma",
+          "bps": 25,
+          "delay": 0,
+          "return": 0.8831730927879164,
+          "maxDrawdown": 0.21207360973585865,
+          "turnover": 20.334157061399285
+        },
+        {
+          "arm": "sma",
+          "bps": 25,
+          "delay": 1,
+          "return": 0.8857362433996412,
+          "maxDrawdown": 0.1897056037469379,
+          "turnover": 20.35058164590457
+        },
+        {
+          "arm": "momentum",
+          "bps": 10,
+          "delay": 0,
+          "return": 0.506443306998793,
+          "maxDrawdown": 0.29017697187035074,
+          "turnover": 87.93606393606392
+        },
+        {
+          "arm": "momentum",
+          "bps": 10,
+          "delay": 1,
+          "return": 0.7912027593752613,
+          "maxDrawdown": 0.23047683128162355,
+          "turnover": 87.93606393606392
+        },
+        {
+          "arm": "momentum",
+          "bps": 25,
+          "delay": 0,
+          "return": 0.3201574603360613,
+          "maxDrawdown": 0.30700997523337603,
+          "turnover": 87.84039900249371
+        },
+        {
+          "arm": "momentum",
+          "bps": 25,
+          "delay": 1,
+          "return": 0.5697037351341137,
+          "maxDrawdown": 0.2752905132485909,
+          "turnover": 87.84039900249371
+        }
+      ],
+      "volMatched": [
+        {
+          "arm": "sma",
+          "scale": 0.8461640148375419,
+          "passiveReturn": 0.9940505944448697
+        },
+        {
+          "arm": "momentum",
+          "scale": 0.9333154372283159,
+          "passiveReturn": 1.1247803292078151
+        }
+      ]
+    },
+    {
+      "start": "2024-01-01",
+      "end": "2025-01-01",
+      "results": [
+        {
+          "arm": "cash",
+          "bps": 10,
+          "delay": 0,
+          "return": 0,
+          "maxDrawdown": 0,
+          "turnover": 0
+        },
+        {
+          "arm": "cash",
+          "bps": 10,
+          "delay": 1,
+          "return": 0,
+          "maxDrawdown": 0,
+          "turnover": 0
+        },
+        {
+          "arm": "cash",
+          "bps": 25,
+          "delay": 0,
+          "return": 0,
+          "maxDrawdown": 0,
+          "turnover": 0
+        },
+        {
+          "arm": "cash",
+          "bps": 25,
+          "delay": 1,
+          "return": 0,
+          "maxDrawdown": 0,
+          "turnover": 0
+        },
+        {
+          "arm": "passive",
+          "bps": 10,
+          "delay": 0,
+          "return": 0.830590687789531,
+          "maxDrawdown": 0.3546041000752398,
+          "turnover": 1.9990009990009971
+        },
+        {
+          "arm": "passive",
+          "bps": 10,
+          "delay": 1,
+          "return": 0.830590687789531,
+          "maxDrawdown": 0.3546041000752398,
+          "turnover": 1.9990009990009971
+        },
+        {
+          "arm": "passive",
+          "bps": 25,
+          "delay": 0,
+          "return": 0.8251071273579094,
+          "maxDrawdown": 0.3546041000752391,
+          "turnover": 1.9975062344139631
+        },
+        {
+          "arm": "passive",
+          "bps": 25,
+          "delay": 1,
+          "return": 0.8251071273579094,
+          "maxDrawdown": 0.3546041000752391,
+          "turnover": 1.9975062344139631
+        },
+        {
+          "arm": "sma",
+          "bps": 10,
+          "delay": 0,
+          "return": 0.43752416132177285,
+          "maxDrawdown": 0.3180628615344321,
+          "turnover": 26.635666635965762
+        },
+        {
+          "arm": "sma",
+          "bps": 10,
+          "delay": 1,
+          "return": 0.26408953244717703,
+          "maxDrawdown": 0.3816236975253139,
+          "turnover": 26.744437236677157
+        },
+        {
+          "arm": "sma",
+          "bps": 25,
+          "delay": 0,
+          "return": 0.38118599291562516,
+          "maxDrawdown": 0.3333456480181869,
+          "turnover": 26.630874274059025
+        },
+        {
+          "arm": "sma",
+          "bps": 25,
+          "delay": 1,
+          "return": 0.2143669810747657,
+          "maxDrawdown": 0.394112598602141,
+          "turnover": 26.734149897206873
+        },
+        {
+          "arm": "momentum",
+          "bps": 10,
+          "delay": 0,
+          "return": 0.31371616638789224,
+          "maxDrawdown": 0.35675026301314916,
+          "turnover": 99.92007992007987
+        },
+        {
+          "arm": "momentum",
+          "bps": 10,
+          "delay": 1,
+          "return": -0.0804825478128961,
+          "maxDrawdown": 0.4576629177002446,
+          "turnover": 99.92007992007987
+        },
+        {
+          "arm": "momentum",
+          "bps": 25,
+          "delay": 0,
+          "return": 0.1307254319376372,
+          "maxDrawdown": 0.4121141774075132,
+          "turnover": 99.80049875311711
+        },
+        {
+          "arm": "momentum",
+          "bps": 25,
+          "delay": 1,
+          "return": -0.2085643802670033,
+          "maxDrawdown": 0.5058261250035592,
+          "turnover": 99.80049875311711
+        }
+      ],
+      "volMatched": [
+        {
+          "arm": "sma",
+          "scale": 0.7276201400078421,
+          "passiveReturn": 0.6002459067331085
+        },
+        {
+          "arm": "momentum",
+          "scale": 0.7528423611672095,
+          "passiveReturn": 0.6218287339658286
+        }
+      ]
+    },
+    {
+      "start": "2025-01-01",
+      "end": "2026-01-01",
+      "results": [
+        {
+          "arm": "cash",
+          "bps": 10,
+          "delay": 0,
+          "return": 0,
+          "maxDrawdown": 0,
+          "turnover": 0
+        },
+        {
+          "arm": "cash",
+          "bps": 10,
+          "delay": 1,
+          "return": 0,
+          "maxDrawdown": 0,
+          "turnover": 0
+        },
+        {
+          "arm": "cash",
+          "bps": 25,
+          "delay": 0,
+          "return": 0,
+          "maxDrawdown": 0,
+          "turnover": 0
+        },
+        {
+          "arm": "cash",
+          "bps": 25,
+          "delay": 1,
+          "return": 0,
+          "maxDrawdown": 0,
+          "turnover": 0
+        },
+        {
+          "arm": "passive",
+          "bps": 10,
+          "delay": 0,
+          "return": -0.08780929010706684,
+          "maxDrawdown": 0.4284093592320646,
+          "turnover": 1.9990009990009996
+        },
+        {
+          "arm": "passive",
+          "bps": 10,
+          "delay": 1,
+          "return": -0.08780929010706684,
+          "maxDrawdown": 0.4284093592320646,
+          "turnover": 1.9990009990009996
+        },
+        {
+          "arm": "passive",
+          "bps": 25,
+          "delay": 0,
+          "return": -0.09054177034758715,
+          "maxDrawdown": 0.4284093592320648,
+          "turnover": 1.9975062344139656
+        },
+        {
+          "arm": "passive",
+          "bps": 25,
+          "delay": 1,
+          "return": -0.09054177034758715,
+          "maxDrawdown": 0.4284093592320648,
+          "turnover": 1.9975062344139656
+        },
+        {
+          "arm": "sma",
+          "bps": 10,
+          "delay": 0,
+          "return": 0.43051835468645083,
+          "maxDrawdown": 0.14355881612115595,
+          "turnover": 20.31974939250882
+        },
+        {
+          "arm": "sma",
+          "bps": 10,
+          "delay": 1,
+          "return": 0.32720610378795434,
+          "maxDrawdown": 0.22303131302882395,
+          "turnover": 20.419980985736355
+        },
+        {
+          "arm": "sma",
+          "bps": 25,
+          "delay": 0,
+          "return": 0.387546644285228,
+          "maxDrawdown": 0.15287388599495344,
+          "turnover": 20.315650003189788
+        },
+        {
+          "arm": "sma",
+          "bps": 25,
+          "delay": 1,
+          "return": 0.28715268356387535,
+          "maxDrawdown": 0.2315036872702192,
+          "turnover": 20.413257448488228
+        },
+        {
+          "arm": "momentum",
+          "bps": 10,
+          "delay": 0,
+          "return": 0.20238313823365517,
+          "maxDrawdown": 0.289875518997732,
+          "turnover": 97.92307692307688
+        },
+        {
+          "arm": "momentum",
+          "bps": 10,
+          "delay": 1,
+          "return": -0.21391199472802647,
+          "maxDrawdown": 0.40948442166646015,
+          "turnover": 97.92307692307688
+        },
+        {
+          "arm": "momentum",
+          "bps": 25,
+          "delay": 0,
+          "return": 0.03800962587286283,
+          "maxDrawdown": 0.323156469713879,
+          "turnover": 97.80798004987525
+        },
+        {
+          "arm": "momentum",
+          "bps": 25,
+          "delay": 1,
+          "return": -0.32137528354382117,
+          "maxDrawdown": 0.43800484379617766,
+          "turnover": 97.80798004987525
+        }
+      ],
+      "volMatched": [
+        {
+          "arm": "sma",
+          "scale": 0.5792775936702687,
+          "passiveReturn": -0.017823653554785546
+        },
+        {
+          "arm": "momentum",
+          "scale": 0.8665158998698557,
+          "passiveReturn": -0.060958570997771244
+        }
+      ]
+    },
+    {
+      "start": "2026-01-01",
+      "end": "2026-11-28",
+      "results": [
+        {
+          "arm": "cash",
+          "bps": 10,
+          "delay": 0,
+          "return": 0,
+          "maxDrawdown": 0,
+          "turnover": 0
+        },
+        {
+          "arm": "cash",
+          "bps": 10,
+          "delay": 1,
+          "return": 0,
+          "maxDrawdown": 0,
+          "turnover": 0
+        },
+        {
+          "arm": "cash",
+          "bps": 25,
+          "delay": 0,
+          "return": 0,
+          "maxDrawdown": 0,
+          "turnover": 0
+        },
+        {
+          "arm": "cash",
+          "bps": 25,
+          "delay": 1,
+          "return": 0,
+          "maxDrawdown": 0,
+          "turnover": 0
+        },
+        {
+          "arm": "passive",
+          "bps": 10,
+          "delay": 0,
+          "return": -0.37924797343402783,
+          "maxDrawdown": 0.4648533932972232,
+          "turnover": 1.9990009990009974
+        },
+        {
+          "arm": "passive",
+          "bps": 10,
+          "delay": 1,
+          "return": -0.37924797343402783,
+          "maxDrawdown": 0.4648533932972232,
+          "turnover": 1.9990009990009974
+        },
+        {
+          "arm": "passive",
+          "bps": 25,
+          "delay": 0,
+          "return": -0.38110744495512394,
+          "maxDrawdown": 0.4648533932972234,
+          "turnover": 1.9975062344139634
+        },
+        {
+          "arm": "passive",
+          "bps": 25,
+          "delay": 1,
+          "return": -0.38110744495512394,
+          "maxDrawdown": 0.4648533932972234,
+          "turnover": 1.9975062344139634
+        },
+        {
+          "arm": "sma",
+          "bps": 10,
+          "delay": 0,
+          "return": 0.19653805154776194,
+          "maxDrawdown": 0.19862837376414832,
+          "turnover": 14.739996584351264
+        },
+        {
+          "arm": "sma",
+          "bps": 10,
+          "delay": 1,
+          "return": 0.11188731138411723,
+          "maxDrawdown": 0.2417652893096035,
+          "turnover": 14.773980896272779
+        },
+        {
+          "arm": "sma",
+          "bps": 25,
+          "delay": 0,
+          "return": 0.17036095802465012,
+          "maxDrawdown": 0.20533115512487987,
+          "turnover": 14.735112007311928
+        },
+        {
+          "arm": "sma",
+          "bps": 25,
+          "delay": 1,
+          "return": 0.08750730565863996,
+          "maxDrawdown": 0.24810447317980666,
+          "turnover": 14.768893151450753
+        },
+        {
+          "arm": "momentum",
+          "bps": 10,
+          "delay": 0,
+          "return": 0.15310755358615413,
+          "maxDrawdown": 0.16794548383777697,
+          "turnover": 63.95604395604394
+        },
+        {
+          "arm": "momentum",
+          "bps": 10,
+          "delay": 1,
+          "return": 0.26332939846896397,
+          "maxDrawdown": 0.2072332103950273,
+          "turnover": 65.95404595404594
+        },
+        {
+          "arm": "momentum",
+          "bps": 25,
+          "delay": 0,
+          "return": 0.04755639225109465,
+          "maxDrawdown": 0.20694085167308818,
+          "turnover": 63.89027431421444
+        },
+        {
+          "arm": "momentum",
+          "bps": 25,
+          "delay": 1,
+          "return": 0.14425102233075004,
+          "maxDrawdown": 0.23661571974357065,
+          "turnover": 65.88528678304236
+        }
+      ],
+      "volMatched": [
+        {
+          "arm": "sma",
+          "scale": 0.6092544153024999,
+          "passiveReturn": -0.23035133511762018
+        },
+        {
+          "arm": "momentum",
+          "scale": 0.7393459194036266,
+          "passiveReturn": -0.28057287171443746
+        }
+      ]
+    }
+  ],
+  "bootstrap": [
+    {
+      "arm": "sma",
+      "benchmark": "cash",
+      "block": 7,
+      "draws": 4000,
+      "annualLogMean": 0.19726758143930484,
+      "lower": -0.6290791919224755,
+      "upper": 1.1557535528679508
+    },
+    {
+      "arm": "sma",
+      "benchmark": "cash",
+      "block": 30,
+      "draws": 4000,
+      "annualLogMean": 0.19726758143930484,
+      "lower": -0.5053497579965556,
+      "upper": 1.108755483331138
+    },
+    {
+      "arm": "sma",
+      "benchmark": "passive",
+      "block": 7,
+      "draws": 4000,
+      "annualLogMean": 0.7214862871958645,
+      "lower": -0.2753692319265359,
+      "upper": 2.0360965978214693
+    },
+    {
+      "arm": "sma",
+      "benchmark": "passive",
+      "block": 30,
+      "draws": 4000,
+      "annualLogMean": 0.7214862871958645,
+      "lower": -0.40678437705936715,
+      "upper": 2.1619607651744253
+    },
+    {
+      "arm": "momentum",
+      "benchmark": "cash",
+      "block": 7,
+      "draws": 4000,
+      "annualLogMean": 0.15662075070657877,
+      "lower": -0.6858016826153409,
+      "upper": 1.3563522449145615
+    },
+    {
+      "arm": "momentum",
+      "benchmark": "cash",
+      "block": 30,
+      "draws": 4000,
+      "annualLogMean": 0.15662075070657877,
+      "lower": -0.4920874829455857,
+      "upper": 1.0241217403261755
+    },
+    {
+      "arm": "momentum",
+      "benchmark": "passive",
+      "block": 7,
+      "draws": 4000,
+      "annualLogMean": 0.6808394564631379,
+      "lower": -0.4347817969933842,
+      "upper": 2.057923067071089
+    },
+    {
+      "arm": "momentum",
+      "benchmark": "passive",
+      "block": 30,
+      "draws": 4000,
+      "annualLogMean": 0.6808394564631379,
+      "lower": -0.6123670624859195,
+      "upper": 2.3563296966911755
+    }
+  ]
+}
