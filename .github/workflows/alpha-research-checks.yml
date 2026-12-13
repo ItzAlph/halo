@@ -1,0 +1,26 @@
+name: Alpha research verification
+on:
+  push:
+    branches: [research/alpha-discovery]
+    paths:
+      - 'research/alpha-discovery/**'
+      - '.github/workflows/alpha-research-checks.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Research regression
+        working-directory: research/alpha-discovery
+        run: node run-all-tests.mjs
+      - name: Local paper filesystem
+        working-directory: research/alpha-discovery
+        run: node test-paper-store.mjs
