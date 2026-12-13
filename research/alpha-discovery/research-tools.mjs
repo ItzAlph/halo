@@ -178,6 +178,16 @@ function testTools(catalog,reports){
  a(invoke(catalog,reports,"get_signal_evidence",{id:"diversified-etf-v8",signal:"absolute"}).results[0].maxDrawdown>0,"ETF evidence");
  a(invoke(catalog,reports,"get_signal_evidence",{id:"funding-feature-v9",signal:"funding-ridge"}).selected==="cash","funding evidence");
  a(invoke(catalog,reports,"get_research_study",{id:"hourly-data-audit-v10"}).report.performanceCalculated===false,"blocked data not performance");
+ const q={id:"exposure-regime-v22",year:2026,arm:"risk",bps:10,delay:0,mode:"signed"};
+ const measured=invoke(catalog,reports,"get_candidate_metrics",q);
+ a(Math.abs(measured.metrics.return-.12403415168514864)<1e-9&&measured.status==="PROXY_ONLY"&&!measured.liveExecutionAllowed,"proxy provenance");
+ a(invoke(catalog,reports,"get_candidate_metrics",{id:"spot-replay-v18",year:2026,arm:"sma",bps:10,delay:0}).metrics.return>0,"spot measured");
+ reject(()=>invoke(catalog,reports,"get_candidate_metrics",{...q,mode:undefined}),"funding mode required");
+ reject(()=>invoke(catalog,reports,"get_candidate_metrics",{...q,arm:"invented"}),"unknown arm");
+ reject(()=>invoke(catalog,reports,"get_candidate_metrics",{...q,year:2027}),"unknown period");
+ reject(()=>invoke(catalog,reports,"get_candidate_metrics",{...q,allowLive:true}),"no overrides");
+ reject(()=>invoke(catalog,reports,"get_candidate_metrics",{...q,id:"../../secret"}),"no paths");
+ a(invoke(catalog,reports,"get_research_study",{id:"forward-paper-v23"}).report.prospectiveStarted===false,"no prospective evidence");
  return {checks,example:signal,readiness:invoke(catalog,reports,"get_release_readiness",{})};
 }
 for(const d of descriptors)if(d.name==="get_research_study")d.parameters.properties.id.enum=Object.keys(catalog);
