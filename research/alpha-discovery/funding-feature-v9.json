@@ -1,0 +1,301 @@
+{
+  "source": {
+    "fundingBlob": "0a863818fdcde9f0f76dac3f6f324a5d20592b4b",
+    "priceBlob": "1c28188f8497cc6cbe1d455f42c69d496bc81ad5",
+    "fundingDays": 2312,
+    "priceBars": 2312
+  },
+  "checks": 6,
+  "status": "RESEARCH_ONLY",
+  "counts": {
+    "train": 212,
+    "dev": 144,
+    "test": 95
+  },
+  "dates": {
+    "train": [
+      "2020-01-31",
+      "2022-12-27"
+    ],
+    "dev": [
+      "2023-01-10",
+      "2024-12-31"
+    ],
+    "test": [
+      "2025-01-09",
+      "2026-04-30"
+    ]
+  },
+  "thresholds": {
+    "low": 0.00006884999999999999,
+    "high": 0.0007872857142857142
+  },
+  "developmentMSE": {
+    "price": 0.0035442274095097348,
+    "funding": 0.003622305870731706
+  },
+  "development": [
+    {
+      "name": "cash",
+      "netReturn": 0,
+      "maxDrawdown": 0,
+      "entries": 0,
+      "exits": 0,
+      "coverage": 0,
+      "turnover": 0,
+      "feesInStartingEquity": 0,
+      "meanLogReturn": 0,
+      "meanLogExcess": -0.011579608335518382,
+      "absoluteCI": [
+        0,
+        0
+      ],
+      "excessCI": [
+        -0.024416469797793466,
+        0.0004104806702511396
+      ],
+      "benchmark": {
+        "netReturn": 4.298711089460746,
+        "maxDrawdown": 0.2623136879529605,
+        "entries": 1,
+        "exits": 1,
+        "coverage": 1,
+        "turnover": 1.9990009990009994,
+        "feesInStartingEquity": 0.006303016103566311
+      }
+    },
+    {
+      "name": "buy-hold",
+      "netReturn": 4.298711089460746,
+      "maxDrawdown": 0.2623136879529605,
+      "entries": 1,
+      "exits": 1,
+      "coverage": 1,
+      "turnover": 1.9990009990009994,
+      "feesInStartingEquity": 0.006303016103566311,
+      "meanLogReturn": 0.011579608335518382,
+      "meanLogExcess": 0,
+      "absoluteCI": [
+        -0.0004104806702511396,
+        0.024416469797793466
+      ],
+      "excessCI": [
+        0,
+        0
+      ],
+      "benchmark": {
+        "netReturn": 4.298711089460746,
+        "maxDrawdown": 0.2623136879529605,
+        "entries": 1,
+        "exits": 1,
+        "coverage": 1,
+        "turnover": 1.9990009990009994,
+        "feesInStartingEquity": 0.006303016103566311
+      }
+    },
+    {
+      "name": "momentum",
+      "netReturn": 1.779252399379903,
+      "maxDrawdown": 0.29727966295543873,
+      "entries": 18,
+      "exits": 18,
+      "coverage": 0.6180555555555556,
+      "turnover": 35.98201798201798,
+      "feesInStartingEquity": 0.05838046656328933,
+      "meanLogReturn": 0.007098485905905693,
+      "meanLogExcess": -0.004481122429612686,
+      "absoluteCI": [
+        -0.004380684055156976,
+        0.020077202325422136
+      ],
+      "excessCI": [
+        -0.011780600457622095,
+        0.0018310170671544178
+      ],
+      "benchmark": {
+        "netReturn": 4.298711089460746,
+        "maxDrawdown": 0.2623136879529605,
+        "entries": 1,
+        "exits": 1,
+        "coverage": 1,
+        "turnover": 1.9990009990009994,
+        "feesInStartingEquity": 0.006303016103566311
+      }
+    },
+    {
+      "name": "price-ridge",
+      "netReturn": 0.58304526651429,
+      "maxDrawdown": 0.1896357846977662,
+      "entries": 16,
+      "exits": 16,
+      "coverage": 0.2638888888888889,
+      "turnover": 31.98401598401598,
+      "feesInStartingEquity": 0.038853687564249346,
+      "meanLogReturn": 0.0031899331658858665,
+      "meanLogExcess": -0.008389675169632512,
+      "absoluteCI": [
+        -0.0014225069235432796,
+        0.00888406711651799
+      ],
+      "excessCI": [
+        -0.01861743630705913,
+        0.0017810840039544679
+      ],
+      "benchmark": {
+        "netReturn": 4.298711089460746,
+        "maxDrawdown": 0.2623136879529605,
+        "entries": 1,
+        "exits": 1,
+        "coverage": 1,
+        "turnover": 1.9990009990009994,
+        "feesInStartingEquity": 0.006303016103566311
+      }
+    },
+    {
+      "name": "low-funding",
+      "netReturn": 0.29333604248654055,
+      "maxDrawdown": 0.16051476766985162,
+      "entries": 6,
+      "exits": 6,
+      "coverage": 0.125,
+      "turnover": 11.994005994005995,
+      "feesInStartingEquity": 0.01321789193276798,
+      "meanLogReturn": 0.0017862844421594872,
+      "meanLogExcess": -0.009793323893358897,
+      "absoluteCI": [
+        -0.0008461094423811252,
+        0.005223802208332541
+      ],
+      "excessCI": [
+        -0.02269238978116081,
+        0.001519708779104886
+      ],
+      "benchmark": {
+        "netReturn": 4.298711089460746,
+        "maxDrawdown": 0.2623136879529605,
+        "entries": 1,
+        "exits": 1,
+        "coverage": 1,
+        "turnover": 1.9990009990009994,
+        "feesInStartingEquity": 0.006303016103566311
+      }
+    },
+    {
+      "name": "high-funding",
+      "netReturn": 0.21263919900926997,
+      "maxDrawdown": 0.1536031724326542,
+      "entries": 3,
+      "exits": 3,
+      "coverage": 0.04861111111111111,
+      "turnover": 5.997002997002998,
+      "feesInStartingEquity": 0.006827442353395333,
+      "meanLogReturn": 0.0013388829204633373,
+      "meanLogExcess": -0.010240725415055043,
+      "absoluteCI": [
+        -0.0000069479189832189884,
+        0.004120531736203965
+      ],
+      "excessCI": [
+        -0.02313230461236701,
+        0.002127409594988851
+      ],
+      "benchmark": {
+        "netReturn": 4.298711089460746,
+        "maxDrawdown": 0.2623136879529605,
+        "entries": 1,
+        "exits": 1,
+        "coverage": 1,
+        "turnover": 1.9990009990009994,
+        "feesInStartingEquity": 0.006303016103566311
+      }
+    },
+    {
+      "name": "low-funding-trend",
+      "netReturn": 0.14982711332646148,
+      "maxDrawdown": 0.04659526934933256,
+      "entries": 5,
+      "exits": 5,
+      "coverage": 0.0625,
+      "turnover": 9.995004995004996,
+      "feesInStartingEquity": 0.010950352384177674,
+      "meanLogReturn": 0.0009695249641366246,
+      "meanLogExcess": -0.010610083371381758,
+      "absoluteCI": [
+        -0.0008220920606559755,
+        0.0037094974843252426
+      ],
+      "excessCI": [
+        -0.02344941524173727,
+        0.0008533452805453139
+      ],
+      "benchmark": {
+        "netReturn": 4.298711089460746,
+        "maxDrawdown": 0.2623136879529605,
+        "entries": 1,
+        "exits": 1,
+        "coverage": 1,
+        "turnover": 1.9990009990009994,
+        "feesInStartingEquity": 0.006303016103566311
+      }
+    },
+    {
+      "name": "funding-ridge",
+      "netReturn": 0.5764738082604757,
+      "maxDrawdown": 0.30737643455843755,
+      "entries": 22,
+      "exits": 22,
+      "coverage": 0.3888888888888889,
+      "turnover": 43.97802197802197,
+      "feesInStartingEquity": 0.05588672367236628,
+      "meanLogReturn": 0.003161045736193021,
+      "meanLogExcess": -0.008418562599325365,
+      "absoluteCI": [
+        -0.005681704805508196,
+        0.013277442865839763
+      ],
+      "excessCI": [
+        -0.01667902333372505,
+        0.00020253719803428139
+      ],
+      "benchmark": {
+        "netReturn": 4.298711089460746,
+        "maxDrawdown": 0.2623136879529605,
+        "entries": 1,
+        "exits": 1,
+        "coverage": 1,
+        "turnover": 1.9990009990009994,
+        "feesInStartingEquity": 0.006303016103566311
+      }
+    }
+  ],
+  "selected": "cash",
+  "holdout": {
+    "netReturn": 0,
+    "maxDrawdown": 0,
+    "entries": 0,
+    "exits": 0,
+    "coverage": 0,
+    "turnover": 0,
+    "feesInStartingEquity": 0,
+    "meanLogReturn": 0,
+    "meanLogExcess": 0.0021295723753752033,
+    "absoluteCI": [
+      0,
+      0
+    ],
+    "excessCI": [
+      -0.007399877693166561,
+      0.01225971425264657
+    ],
+    "benchmark": {
+      "netReturn": -0.18315782224151111,
+      "maxDrawdown": 0.4965444807901994,
+      "entries": 1,
+      "exits": 1,
+      "coverage": 1,
+      "turnover": 1.9990009990009991,
+      "feesInStartingEquity": 0.001816660836597084
+    }
+  },
+  "stress": null
+}
