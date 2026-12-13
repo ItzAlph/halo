@@ -1,0 +1,440 @@
+{
+  "source": {
+    "repo": "manisahni/marketdata",
+    "path": "daily_adjclose.csv",
+    "blob": "3e68b4ee92b6a7078e86fc63449bfb7dc23ad071",
+    "rows": 4937,
+    "symbols": [
+      "SPY",
+      "QQQ",
+      "IWM",
+      "EFA",
+      "EEM",
+      "IEF",
+      "TLT",
+      "GLD",
+      "DBC",
+      "VNQ",
+      "HYG",
+      "SHY"
+    ],
+    "from": "2007-04-11",
+    "to": "2026-11-20"
+  },
+  "checks": 10,
+  "selected": "cash",
+  "development": [
+    {
+      "arm": "cash",
+      "netReturn": 0,
+      "cagr": 0,
+      "vol": 0,
+      "maxDrawdown": 0,
+      "turnover": 0,
+      "fees": 0,
+      "meanExposure": 0,
+      "rebalances": 72,
+      "annualLogGrowthCI": [
+        0,
+        0
+      ],
+      "annualLogExcessCI": [
+        -0.12869739108494033,
+        0.016742402870671733
+      ],
+      "annualLogMatchedExcessCI": [
+        0,
+        0
+      ],
+      "matched": {
+        "netReturn": 0,
+        "cagr": 0,
+        "vol": 0,
+        "maxDrawdown": 0,
+        "turnover": 0,
+        "fees": 0,
+        "meanExposure": 0,
+        "rebalances": 72
+      },
+      "meanAnnualLogExcess": -0.05847638201643152
+    },
+    {
+      "arm": "equal",
+      "netReturn": 0.41962704653137495,
+      "cagr": 0.06021994514165141,
+      "vol": 0.07221532460370399,
+      "maxDrawdown": 0.13184544360548245,
+      "turnover": 3.560188107921324,
+      "fees": 0.004200783389470504,
+      "meanExposure": 0.9947019867549669,
+      "rebalances": 72,
+      "annualLogGrowthCI": [
+        -0.016742402870671733,
+        0.12869739108494033
+      ],
+      "annualLogExcessCI": [
+        0,
+        0
+      ],
+      "annualLogMatchedExcessCI": [
+        0,
+        0
+      ],
+      "matched": {
+        "netReturn": 0.41962704653137495,
+        "cagr": 0.06021994514165141,
+        "vol": 0.07221532460370399,
+        "maxDrawdown": 0.13184544360548245,
+        "turnover": 3.560188107921324,
+        "fees": 0.004200783389470504,
+        "meanExposure": 0.9947019867549669,
+        "rebalances": 72
+      },
+      "meanAnnualLogExcess": 0
+    },
+    {
+      "arm": "SPY",
+      "netReturn": 0.9756975880729435,
+      "cagr": 0.12034563233285778,
+      "vol": 0.13091349958098722,
+      "maxDrawdown": 0.19348908192223158,
+      "turnover": 1.9990009990010122,
+      "fees": 0.0029766762623372736,
+      "meanExposure": 0.9993377483443708,
+      "rebalances": 0,
+      "annualLogGrowthCI": [
+        -0.02187931506973609,
+        0.2367353768861673
+      ],
+      "annualLogExcessCI": [
+        -0.02683548204886783,
+        0.13087676865907516
+      ],
+      "annualLogMatchedExcessCI": [
+        0,
+        0
+      ],
+      "matched": {
+        "netReturn": 0.9756975880729435,
+        "cagr": 0.12034563233285778,
+        "vol": 0.13091349958098722,
+        "maxDrawdown": 0.19348908192223158,
+        "turnover": 1.9990009990010122,
+        "fees": 0.0029766762623372736,
+        "meanExposure": 0.9993377483443708,
+        "rebalances": 0
+      },
+      "meanAnnualLogExcess": 0.05516085598048852
+    },
+    {
+      "arm": "SHY",
+      "netReturn": 0.0670158727052832,
+      "cagr": 0.01088409937314383,
+      "vol": 0.00953134832867585,
+      "maxDrawdown": 0.010734831951538792,
+      "turnover": 1.9990009990010122,
+      "fees": 0.002067084955662947,
+      "meanExposure": 0.9993377483443708,
+      "rebalances": 0,
+      "annualLogGrowthCI": [
+        0.0010493132350155225,
+        0.021119720808132764
+      ],
+      "annualLogExcessCI": [
+        -0.12067271015217843,
+        0.02878147793808356
+      ],
+      "annualLogMatchedExcessCI": [
+        0,
+        0
+      ],
+      "matched": {
+        "netReturn": 0.0670158727052832,
+        "cagr": 0.01088409937314383,
+        "vol": 0.00953134832867585,
+        "maxDrawdown": 0.010734831951538792,
+        "turnover": 1.9990009990010122,
+        "fees": 0.002067084955662947,
+        "meanExposure": 0.9993377483443708,
+        "rebalances": 0
+      },
+      "meanAnnualLogExcess": -0.047651088141068706
+    },
+    {
+      "arm": "absolute",
+      "netReturn": 0.23455615350653614,
+      "cagr": 0.0357907043693948,
+      "vol": 0.049300973839363035,
+      "maxDrawdown": 0.06285427367986707,
+      "turnover": 13.867814300818022,
+      "fees": 0.015175331269410118,
+      "meanExposure": 0.6833674335858617,
+      "rebalances": 72,
+      "annualLogGrowthCI": [
+        -0.013989410203639991,
+        0.08323297071978818
+      ],
+      "annualLogExcessCI": [
+        -0.07586090146722797,
+        0.02434450296197971
+      ],
+      "annualLogMatchedExcessCI": [
+        -0.02753086485059081,
+        0.0147789193590877
+      ],
+      "matched": {
+        "netReturn": 0.2796697702561146,
+        "cagr": 0.042013375528978436,
+        "vol": 0.04698322656125751,
+        "maxDrawdown": 0.07157294414611148,
+        "turnover": 10.43666537449353,
+        "fees": 0.011581541373438788,
+        "meanExposure": 0.6835055115864868,
+        "rebalances": 72
+      },
+      "meanAnnualLogExcess": -0.02331128139796133
+    },
+    {
+      "arm": "relative",
+      "netReturn": 0.2750882466637017,
+      "cagr": 0.04138984527005429,
+      "vol": 0.11775444440082945,
+      "maxDrawdown": 0.16241481228362487,
+      "turnover": 41.877407640438655,
+      "fees": 0.04728614440511003,
+      "meanExposure": 0.9947019867549669,
+      "rebalances": 72,
+      "annualLogGrowthCI": [
+        -0.07199005166167041,
+        0.15456492850677295
+      ],
+      "annualLogExcessCI": [
+        -0.10652814963746439,
+        0.06497895562327138
+      ],
+      "annualLogMatchedExcessCI": [
+        -0.10652814963746439,
+        0.06497895562327138
+      ],
+      "matched": {
+        "netReturn": 0.41962704653137495,
+        "cagr": 0.06021994514165141,
+        "vol": 0.07221532460370399,
+        "maxDrawdown": 0.13184544360548245,
+        "turnover": 3.560188107921324,
+        "fees": 0.004200783389470504,
+        "meanExposure": 0.9947019867549669,
+        "rebalances": 72
+      },
+      "meanAnnualLogExcess": -0.017920171354324787
+    },
+    {
+      "arm": "dual",
+      "netReturn": 0.2750882466637017,
+      "cagr": 0.04138984527005429,
+      "vol": 0.11775444440082945,
+      "maxDrawdown": 0.16241481228362487,
+      "turnover": 41.877407640438655,
+      "fees": 0.04728614440511003,
+      "meanExposure": 0.9947019867549669,
+      "rebalances": 72,
+      "annualLogGrowthCI": [
+        -0.07199005166167041,
+        0.15456492850677295
+      ],
+      "annualLogExcessCI": [
+        -0.10652814963746439,
+        0.06497895562327138
+      ],
+      "annualLogMatchedExcessCI": [
+        -0.10652814963746439,
+        0.06497895562327138
+      ],
+      "matched": {
+        "netReturn": 0.41962704653137495,
+        "cagr": 0.06021994514165141,
+        "vol": 0.07221532460370399,
+        "maxDrawdown": 0.13184544360548245,
+        "turnover": 3.560188107921324,
+        "fees": 0.004200783389470504,
+        "meanExposure": 0.9947019867549669,
+        "rebalances": 72
+      },
+      "meanAnnualLogExcess": -0.017920171354324787
+    },
+    {
+      "arm": "dual-inverse-vol",
+      "netReturn": 0.24565899317884865,
+      "cagr": 0.03733951281683279,
+      "vol": 0.11429237693383892,
+      "maxDrawdown": 0.16271873118455304,
+      "turnover": 50.991887129434275,
+      "fees": 0.05722351204929304,
+      "meanExposure": 0.9947019867549669,
+      "rebalances": 72,
+      "annualLogGrowthCI": [
+        -0.07765002091357635,
+        0.1459360728583233
+      ],
+      "annualLogExcessCI": [
+        -0.11281719004689661,
+        0.06482375850115502
+      ],
+      "annualLogMatchedExcessCI": [
+        -0.11281719004689642,
+        0.06482375850115525
+      ],
+      "matched": {
+        "netReturn": 0.4196270465313754,
+        "cagr": 0.06021994514165163,
+        "vol": 0.0722153246037038,
+        "maxDrawdown": 0.13184544360548134,
+        "turnover": 3.5601881079213236,
+        "fees": 0.0042007833894705075,
+        "meanExposure": 0.9947019867549669,
+        "rebalances": 72
+      },
+      "meanAnnualLogExcess": -0.02181710730050377
+    }
+  ],
+  "holdout": [
+    {
+      "arm": "cash",
+      "netReturn": 0,
+      "cagr": 0,
+      "vol": 0,
+      "maxDrawdown": 0,
+      "turnover": 0,
+      "fees": 0,
+      "meanExposure": 0,
+      "rebalances": 82,
+      "annualLogGrowthCI": [
+        0,
+        0
+      ],
+      "annualLogExcessCI": [
+        -0.15116503353148497,
+        0.02199623183698257
+      ],
+      "annualLogMatchedExcessCI": [
+        0,
+        0
+      ],
+      "matched": {
+        "netReturn": 0,
+        "cagr": 0,
+        "vol": 0,
+        "maxDrawdown": 0,
+        "turnover": 0,
+        "fees": 0,
+        "meanExposure": 0,
+        "rebalances": 82
+      },
+      "meanAnnualLogExcess": -0.06959990394725707
+    },
+    {
+      "arm": "equal",
+      "netReturn": 0.6134282203377561,
+      "cagr": 0.07207916079478127,
+      "vol": 0.11767928902876239,
+      "maxDrawdown": 0.20382800680215885,
+      "turnover": 4.279585951676372,
+      "fees": 0.0054578765763668245,
+      "meanExposure": 0.9942263279445728,
+      "rebalances": 82,
+      "annualLogGrowthCI": [
+        -0.021533498179049183,
+        0.15128197974124774
+      ],
+      "annualLogExcessCI": [
+        0,
+        0
+      ],
+      "annualLogMatchedExcessCI": [
+        0,
+        0
+      ],
+      "matched": {
+        "netReturn": 0.6134282203377561,
+        "cagr": 0.07207916079478127,
+        "vol": 0.11767928902876239,
+        "maxDrawdown": 0.20382800680215885,
+        "turnover": 4.279585951676372,
+        "fees": 0.0054578765763668245,
+        "meanExposure": 0.9942263279445728,
+        "rebalances": 82
+      },
+      "meanAnnualLogExcess": 0
+    },
+    {
+      "arm": "SPY",
+      "netReturn": 1.3305712922277797,
+      "cagr": 0.13100494862478906,
+      "vol": 0.20107652883867952,
+      "maxDrawdown": 0.33717270305391833,
+      "turnover": 1.9990009990010122,
+      "fees": 0.003331905195425194,
+      "meanExposure": 0.9994226327944573,
+      "rebalances": 0,
+      "annualLogGrowthCI": [
+        -0.020976486302624015,
+        0.2528017494601608
+      ],
+      "annualLogExcessCI": [
+        -0.01606774664709809,
+        0.11755524239919378
+      ],
+      "annualLogMatchedExcessCI": [
+        0,
+        0
+      ],
+      "matched": {
+        "netReturn": 1.3305712922277797,
+        "cagr": 0.13100494862478906,
+        "vol": 0.20107652883867952,
+        "maxDrawdown": 0.33717270305391833,
+        "turnover": 1.9990009990010122,
+        "fees": 0.003331905195425194,
+        "meanExposure": 0.9994226327944573,
+        "rebalances": 0
+      },
+      "meanAnnualLogExcess": 0.053506668619054155
+    },
+    {
+      "arm": "SHY",
+      "netReturn": 0.13098621289196588,
+      "cagr": 0.018070500429420155,
+      "vol": 0.018018713008749243,
+      "maxDrawdown": 0.057070719151301574,
+      "turnover": 1.9990009990010122,
+      "fees": 0.0021311193302241908,
+      "meanExposure": 0.9994226327944573,
+      "rebalances": 0,
+      "annualLogGrowthCI": [
+        0.004526574357038203,
+        0.03228624296797932
+      ],
+      "annualLogExcessCI": [
+        -0.13218459239857308,
+        0.04096739671483868
+      ],
+      "annualLogMatchedExcessCI": [
+        0,
+        0
+      ],
+      "matched": {
+        "netReturn": 0.13098621289196588,
+        "cagr": 0.018070500429420155,
+        "vol": 0.018018713008749243,
+        "maxDrawdown": 0.057070719151301574,
+        "turnover": 1.9990009990010122,
+        "fees": 0.0021311193302241908,
+        "meanExposure": 0.9994226327944573,
+        "rebalances": 0
+      },
+      "meanAnnualLogExcess": -0.051690734356922584
+    }
+  ],
+  "stress": null,
+  "qualification": "RESEARCH_ONLY"
+}
