@@ -1,5 +1,7 @@
 // Read-only evidence tools for a future Aurora adapter. No live actions.
 const catalog={
+  "hourly-data-audit-v10": {file:"hourly-data-audit-v10.json",kind:"data-quality-audit",status:"BLOCKED_DATA_QUALITY",label:"Rejected hourly derivatives mirror"},
+
 "diversified-etf-v8":{"file":"diversified-etf-v8.json","kind":"historical-strategy-study","status":"DIAGNOSTIC","label":"12 ETF slower-horizon allocation"},
 "funding-feature-v9":{"file":"funding-feature-v9.json","kind":"historical-strategy-study","status":"DIAGNOSTIC","label":"Lagged funding as BTC spot forecasting feature"},
 
@@ -73,7 +75,8 @@ const descriptors=[
             "volume-profile-fixture",
             "trade-ingestion-fixture",
             "diversified-etf-v8",
-            "funding-feature-v9"
+            "funding-feature-v9",
+            "hourly-data-audit-v10"
           ]
         }
       },
@@ -100,7 +103,8 @@ const descriptors=[
             "volume-profile-fixture",
             "trade-ingestion-fixture",
             "diversified-etf-v8",
-            "funding-feature-v9"
+            "funding-feature-v9",
+            "hourly-data-audit-v10"
           ]
         },
         "signal": {
@@ -146,7 +150,7 @@ function invoke(catalog,reports,name,args={}){
 
 function testTools(catalog,reports){
  let checks=0;const a=(x,s)=>{if(!x)throw Error(s);checks++},reject=(fn,s)=>{let fail=false;try{fn()}catch{fail=true}a(fail,s)};
- a(invoke(catalog,reports,"list_research_studies",{}).studies.length===9,"catalog");
+ a(invoke(catalog,reports,"list_research_studies",{}).studies.length===10,"catalog");
  a(invoke(catalog,reports,"get_research_study",{id:"volume-profile-fixture"}).status==="SOFTWARE_ONLY","synthetic distinction");
  const signal=invoke(catalog,reports,"get_signal_evidence",{id:"multi-horizon-v5",signal:"low-sweep-reclaim",horizonMinutes:120});
  a(signal.results.length===1&&signal.results[0].meanNet<0&&signal.results[0].meanMatchedExcess>0,"actual result");
@@ -160,6 +164,7 @@ function testTools(catalog,reports){
  reject(()=>invoke(catalog,reports,"submit_order",{}),"no order tool");
  a(invoke(catalog,reports,"get_signal_evidence",{id:"diversified-etf-v8",signal:"absolute"}).results[0].maxDrawdown>0,"ETF evidence");
  a(invoke(catalog,reports,"get_signal_evidence",{id:"funding-feature-v9",signal:"funding-ridge"}).selected==="cash","funding evidence");
+ a(invoke(catalog,reports,"get_research_study",{id:"hourly-data-audit-v10"}).report.performanceCalculated===false,"blocked data not performance");
  return {checks,example:signal,readiness:invoke(catalog,reports,"get_release_readiness",{})};
 }
 export {catalog,descriptors,invoke,testTools};
