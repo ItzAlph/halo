@@ -57,6 +57,12 @@ Both positive candidates were positive in seven of eight annual reset periods at
 
 Regime plus risk is positive six of six base periods, five of six under stress; 2022 remains negative under combined stress. Dynamic sizing beats same-period matched gross only two of six base periods. Matching average gross is not matching volatility or beta; the ex-post comparator is not deployable. No promotion. [Phase 20](PHASE-20.md) · [Phase 21](PHASE-21.md) · [Phase 22](PHASE-22.md).
 
+## Strategy selection and qualification
+
+![Annual lagged selector versus fixed benchmarks](assets/selection-diagnostic.svg)
+
+The two-year lagged selector failed to improve on fixed SMA and missed the 2023–2024 recovery. It returned +232.89% base / +118.32% stress versus +631.30% / +384.87% for fixed SMA across the 2021–Nov 28, 2026 annual-reset simulation. Neither candidate qualifies for release. [Phase 29](PHASE-29.md) · [Selection JSON](candidate-selection-v29.json). These are compounded annual retrospective outcomes, not a fresh walk-forward test.
+
 ## Funding feasibility
 
 ![Gross funding and excess cash-flow budget deteriorate over three historical windows](assets/funding-economics.svg)
@@ -89,6 +95,7 @@ node run-all-tests.mjs
 node test-paper-store.mjs
 node generate-visuals.mjs
 node generate-audit-visual.mjs
+node generate-selection-visual.mjs
 ```
 
 The SVG generator uses committed report JSON; it does not fetch raw data. Historical replay itself requires authorized input, the exact pinned source revisions and assumptions in the protocols. Do not commit raw third-party datasets, credentials or private strategy details to this public fork. No model server is started by these commands. [Visual provenance](VISUALS.md) · [Phase 26](PHASE-26.md).
@@ -121,6 +128,7 @@ The SVG generator uses committed report JSON; it does not fetch raw data. Histor
 | [26](PHASE-26.md) | Verified CI and model-facing evaluation |
 | [27 — Visual update](VISUALS.md) | Reproducible dashboard, provenance and limitations |
 | [28](PHASE-28.md) | Original benchmark failure audit and data rights gate |
+| [29](PHASE-29.md) | Fail-closed candidate gate and failed lagged selector |
 
 ## Next release gates
 
