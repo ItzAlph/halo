@@ -1,0 +1,11 @@
+{
+  "status": "SOFTWARE_ONLY",
+  "realDataAcquired": false,
+  "checks": 18,
+  "fixtureAudit": {
+    "gridRows": 3,
+    "maxObservedAgeMs": 20,
+    "maxObservedSkewMs": 0,
+    "minDisplayedSize": 2
+  }
+}
