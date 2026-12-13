@@ -1,0 +1,171 @@
+{
+  "source": {
+    "repository": "ff137/bitstamp-btcusd-minute-data",
+    "path": "data/updates/btcusd_bitstamp_1min_latest.csv",
+    "blob": "d49a87eb7046f29eda819212435f1b6984da3232",
+    "lines": [
+      1,
+      259201
+    ],
+    "attribution": "Bitstamp BTC/USD minute data, github.com/ff137/bitstamp-btcusd-minute-data; repository identifies update data as CC BY 4.0. Exchange commercial rights not independently established; no raw data copied."
+  },
+  "checks": 7,
+  "status": "EXPLORATORY_ONLY",
+  "bars5m": 51839,
+  "minuteRows": 259200,
+  "from": "2025-01-07T00:01:00.000Z",
+  "to": "2025-07-06T00:00:00.000Z",
+  "counts": {
+    "train": 5175,
+    "dev": 1719,
+    "test": 1719
+  },
+  "dates": {
+    "train": [
+      "2025-01-07",
+      "2025-04-24"
+    ],
+    "dev": [
+      "2025-04-25",
+      "2025-05-30"
+    ],
+    "test": [
+      "2025-05-31",
+      "2025-07-05"
+    ]
+  },
+  "parameters": {
+    "horizonMinutes": 30,
+    "lookbackMinutes": 60,
+    "embargoBars": 48,
+    "costBpsPerSide": 10,
+    "developmentTail": 0.0020833333333333333,
+    "volatilityCut": 0.0014943719097176827
+  },
+  "development": [
+    {
+      "name": "low-sweep-reclaim",
+      "opportunities": 1719,
+      "events": 95,
+      "matchedEvents": 87,
+      "days": 36,
+      "meanNet": -0.002268266970494392,
+      "meanMatchedExcess": 0.00006492146584016616,
+      "positiveRate": 0.18947368421052632,
+      "netCI": [
+        -0.0031753367070913433,
+        -0.0015397526502847177
+      ],
+      "matchedCI": [
+        -0.0008937475628861776,
+        0.0007642252383637404
+      ],
+      "isolatedTradeCompounded": -0.19430042607107878,
+      "eventExitDrawdown": 0.19430042607107878
+    },
+    {
+      "name": "low-sweep-uptrend",
+      "opportunities": 1719,
+      "events": 28,
+      "matchedEvents": 27,
+      "days": 36,
+      "meanNet": -0.0021601750372643924,
+      "meanMatchedExcess": 0.0005637489797561977,
+      "positiveRate": 0.21428571428571427,
+      "netCI": [
+        -0.004324927761968742,
+        -0.0009062687787157422
+      ],
+      "matchedCI": [
+        -0.002438627991987802,
+        0.002312959888088725
+      ],
+      "isolatedTradeCompounded": -0.05888351338644682,
+      "eventExitDrawdown": 0.05888351338644682
+    },
+    {
+      "name": "low-sweep-gap-flip-proxy",
+      "opportunities": 1719,
+      "events": 6,
+      "matchedEvents": 5,
+      "days": 36,
+      "meanNet": -0.0018684730848760507,
+      "meanMatchedExcess": -0.0006452441830085293,
+      "positiveRate": 0.5,
+      "netCI": [
+        -0.005277121454829799,
+        0.0013484852448517604
+      ],
+      "matchedCI": [
+        -0.004088475653716098,
+        0.003906443503734924
+      ],
+      "isolatedTradeCompounded": -0.011179576368044009,
+      "eventExitDrawdown": 0.012562360604309597
+    },
+    {
+      "name": "low-sweep-relative-volume",
+      "opportunities": 1719,
+      "events": 26,
+      "matchedEvents": 24,
+      "days": 36,
+      "meanNet": -0.002655781942969205,
+      "meanMatchedExcess": -0.00022622400061221443,
+      "positiveRate": 0.11538461538461539,
+      "netCI": [
+        -0.004231987771995834,
+        -0.0011830243095662003
+      ],
+      "matchedCI": [
+        -0.0017731462046746693,
+        0.0014947416770111624
+      ],
+      "isolatedTradeCompounded": -0.0668817389994959,
+      "eventExitDrawdown": 0.0668817389994959
+    },
+    {
+      "name": "upper-breakout-uptrend",
+      "opportunities": 1719,
+      "events": 109,
+      "matchedEvents": 98,
+      "days": 36,
+      "meanNet": -0.0017964265392507357,
+      "meanMatchedExcess": -0.0003428499912792062,
+      "positiveRate": 0.1743119266055046,
+      "netCI": [
+        -0.0021756585711789223,
+        -0.001422951961217429
+      ],
+      "matchedCI": [
+        -0.0009976983946627404,
+        0.0003619139103384575
+      ],
+      "isolatedTradeCompounded": -0.17830482877031695,
+      "eventExitDrawdown": 0.17830482877031695
+    },
+    {
+      "name": "upper-sweep-reclaim-long-control",
+      "opportunities": 1719,
+      "events": 116,
+      "matchedEvents": 111,
+      "days": 36,
+      "meanNet": -0.0021758353562214396,
+      "meanMatchedExcess": -0.00047333181084037484,
+      "positiveRate": 0.1206896551724138,
+      "netCI": [
+        -0.002799697543524839,
+        -0.0015812734752088825
+      ],
+      "matchedCI": [
+        -0.0013264400297458984,
+        0.00028749002443118884
+      ],
+      "isolatedTradeCompounded": -0.22350003574036026,
+      "eventExitDrawdown": 0.22350003574036026
+    }
+  ],
+  "selected": null,
+  "holdout": null,
+  "stress": null,
+  "evidence": "NO_EDGE_ESTABLISHED"
+}
