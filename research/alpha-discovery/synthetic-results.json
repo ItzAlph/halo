@@ -1,0 +1,377 @@
+{
+  "checks": 11,
+  "planted": {
+    "status": "RESEARCH_ONLY",
+    "horizon": 5,
+    "bpsPerSide": 10,
+    "margin": 0.001,
+    "counts": {
+      "train": 211,
+      "dev": 70,
+      "test": 70
+    },
+    "boundaries": [
+      1080,
+      1440
+    ],
+    "development": [
+      {
+        "name": "cash",
+        "n": 70,
+        "trades": 0,
+        "coverage": 0,
+        "netReturn": 0,
+        "maxDrawdown": 0,
+        "meanPerOpportunity": 0,
+        "meanPerTrade": null,
+        "meanExcessPerOpportunity": 0.007223122434290701,
+        "opportunityCI": [
+          0,
+          0
+        ],
+        "excessCI": [
+          0.00039658652864970847,
+          0.014250704693453306
+        ]
+      },
+      {
+        "name": "always-invested-periodic",
+        "n": 70,
+        "trades": 70,
+        "coverage": 1,
+        "netReturn": -0.4162274509539895,
+        "maxDrawdown": 0.4925981233932264,
+        "meanPerOpportunity": -0.007223122434290701,
+        "meanPerTrade": -0.007223122434290701,
+        "meanExcessPerOpportunity": 0,
+        "opportunityCI": [
+          -0.014206655545195287,
+          -0.00026381878693459347
+        ],
+        "excessCI": [
+          0,
+          0
+        ]
+      },
+      {
+        "name": "momentum",
+        "n": 70,
+        "trades": 24,
+        "coverage": 0.34285714285714286,
+        "netReturn": -0.19736953044672678,
+        "maxDrawdown": 0.28191210687217505,
+        "meanPerOpportunity": -0.002980979072708337,
+        "meanPerTrade": -0.008694522295399318,
+        "meanExcessPerOpportunity": 0.004242143361582364,
+        "opportunityCI": [
+          -0.006865237451281226,
+          0.0012940128522275075
+        ],
+        "excessCI": [
+          -0.0008355683563488703,
+          0.010480543633805867
+        ]
+      },
+      {
+        "name": "reversal",
+        "n": 70,
+        "trades": 43,
+        "coverage": 0.6142857142857143,
+        "netReturn": -0.29205950760470656,
+        "maxDrawdown": 0.365127995949753,
+        "meanPerOpportunity": -0.004649368589892293,
+        "meanPerTrade": -0.007568739564940943,
+        "meanExcessPerOpportunity": 0.0025737538443984078,
+        "opportunityCI": [
+          -0.010195971425363987,
+          0.00038596943661030217
+        ],
+        "excessCI": [
+          -0.0020087063031164064,
+          0.007258581859264915
+        ]
+      },
+      {
+        "name": "ridge",
+        "n": 70,
+        "trades": 28,
+        "coverage": 0.4,
+        "netReturn": 1.22045229140195,
+        "maxDrawdown": 0,
+        "meanPerOpportunity": 0.011560443633047174,
+        "meanPerTrade": 0.02890110908261793,
+        "meanExcessPerOpportunity": 0.018783566067337873,
+        "opportunityCI": [
+          0.008225595130668764,
+          0.014944849299871572
+        ],
+        "excessCI": [
+          0.015211488720369811,
+          0.022479084438791916
+        ]
+      },
+      {
+        "name": "boosted-stumps",
+        "n": 70,
+        "trades": 31,
+        "coverage": 0.44285714285714284,
+        "netReturn": 1.0142629871040016,
+        "maxDrawdown": 0.06075028017759965,
+        "meanPerOpportunity": 0.010190623765920994,
+        "meanPerTrade": 0.02301108592304741,
+        "meanExcessPerOpportunity": 0.0174137462002117,
+        "opportunityCI": [
+          0.005541936956952355,
+          0.014304053800207954
+        ],
+        "excessCI": [
+          0.013971904930861317,
+          0.020604740732261363
+        ]
+      }
+    ],
+    "selected": "ridge",
+    "holdout": {
+      "n": 70,
+      "trades": 34,
+      "coverage": 0.4857142857142857,
+      "netReturn": 1.5783688243140945,
+      "maxDrawdown": 0,
+      "meanPerOpportunity": 0.013722301098755404,
+      "meanPerTrade": 0.02825179637979054,
+      "meanExcessPerOpportunity": 0.01631167467088614,
+      "opportunityCI": [
+        0.009791855271414006,
+        0.017822947371763802
+      ],
+      "excessCI": [
+        0.011916503028786553,
+        0.020507724023409005
+      ]
+    },
+    "holdoutPassive": {
+      "n": 70,
+      "trades": 70,
+      "coverage": 1,
+      "netReturn": -0.1920286070078081,
+      "maxDrawdown": 0.41080072561348446,
+      "meanPerOpportunity": -0.0025893735721307376,
+      "meanPerTrade": -0.0025893735721307376,
+      "meanExcessPerOpportunity": 0,
+      "opportunityCI": [
+        -0.010620177411595738,
+        0.005941102184996258
+      ],
+      "excessCI": [
+        0,
+        0
+      ]
+    },
+    "costStress": {
+      "n": 70,
+      "trades": 34,
+      "coverage": 0.4857142857142857,
+      "netReturn": 1.408867696652346,
+      "maxDrawdown": 0,
+      "meanPerOpportunity": 0.012724423806666768,
+      "meanPerTrade": 0.026197343131372758,
+      "meanExcessPerOpportunity": 0.01730662978491206,
+      "opportunityCI": [
+        0.00908228632558139,
+        0.016531447536712717
+      ],
+      "excessCI": [
+        0.012634810294934545,
+        0.02175118189012556
+      ]
+    },
+    "holdoutEvidence": "EXPLORATORY_PASS"
+  },
+  "null": {
+    "status": "RESEARCH_ONLY",
+    "horizon": 5,
+    "bpsPerSide": 10,
+    "margin": 0.001,
+    "counts": {
+      "train": 211,
+      "dev": 70,
+      "test": 70
+    },
+    "boundaries": [
+      1080,
+      1440
+    ],
+    "development": [
+      {
+        "name": "cash",
+        "n": 70,
+        "trades": 0,
+        "coverage": 0,
+        "netReturn": 0,
+        "maxDrawdown": 0,
+        "meanPerOpportunity": 0,
+        "meanPerTrade": null,
+        "meanExcessPerOpportunity": 0.0016858961368604907,
+        "opportunityCI": [
+          0,
+          0
+        ],
+        "excessCI": [
+          0.0011887770427666518,
+          0.0021981608122119277
+        ]
+      },
+      {
+        "name": "always-invested-periodic",
+        "n": 70,
+        "trades": 70,
+        "coverage": 1,
+        "netReturn": -0.11152062312648181,
+        "maxDrawdown": 0.11152062312648181,
+        "meanPerOpportunity": -0.0016858961368604907,
+        "meanPerTrade": -0.0016858961368604907,
+        "meanExcessPerOpportunity": 0,
+        "opportunityCI": [
+          -0.0021961234738947528,
+          -0.001187345462011835
+        ],
+        "excessCI": [
+          0,
+          0
+        ]
+      },
+      {
+        "name": "momentum",
+        "n": 70,
+        "trades": 40,
+        "coverage": 0.5714285714285714,
+        "netReturn": -0.0545974807868016,
+        "maxDrawdown": 0.0545974807868016,
+        "meanPerOpportunity": -0.000800405251235557,
+        "meanPerTrade": -0.0014007091896622247,
+        "meanExcessPerOpportunity": 0.0008854908856249336,
+        "opportunityCI": [
+          -0.0012235358955962076,
+          -0.00037812130887457303
+        ],
+        "excessCI": [
+          0.0003720963142773291,
+          0.0014199785672635722
+        ]
+      },
+      {
+        "name": "reversal",
+        "n": 70,
+        "trades": 31,
+        "coverage": 0.44285714285714284,
+        "netReturn": -0.04986790257256957,
+        "maxDrawdown": 0.04986790257256957,
+        "meanPerOpportunity": -0.0007294658445922348,
+        "meanPerTrade": -0.0016471809394018205,
+        "meanExcessPerOpportunity": 0.0009564302922682558,
+        "opportunityCI": [
+          -0.0010741110924382092,
+          -0.0004000449076181023
+        ],
+        "excessCI": [
+          0.0005865102654884665,
+          0.001315798413058484
+        ]
+      },
+      {
+        "name": "ridge",
+        "n": 70,
+        "trades": 0,
+        "coverage": 0,
+        "netReturn": 0,
+        "maxDrawdown": 0,
+        "meanPerOpportunity": 0,
+        "meanPerTrade": null,
+        "meanExcessPerOpportunity": 0.0016858961368604907,
+        "opportunityCI": [
+          0,
+          0
+        ],
+        "excessCI": [
+          0.0011887770427666518,
+          0.0021981608122119277
+        ]
+      },
+      {
+        "name": "boosted-stumps",
+        "n": 70,
+        "trades": 0,
+        "coverage": 0,
+        "netReturn": 0,
+        "maxDrawdown": 0,
+        "meanPerOpportunity": 0,
+        "meanPerTrade": null,
+        "meanExcessPerOpportunity": 0.0016858961368604907,
+        "opportunityCI": [
+          0,
+          0
+        ],
+        "excessCI": [
+          0.0011887770427666518,
+          0.0021981608122119277
+        ]
+      }
+    ],
+    "selected": "cash",
+    "holdout": {
+      "n": 70,
+      "trades": 0,
+      "coverage": 0,
+      "netReturn": 0,
+      "maxDrawdown": 0,
+      "meanPerOpportunity": 0,
+      "meanPerTrade": null,
+      "meanExcessPerOpportunity": 0.002184388124324626,
+      "opportunityCI": [
+        0,
+        0
+      ],
+      "excessCI": [
+        0.001740469056914451,
+        0.0026652222187232765
+      ]
+    },
+    "holdoutPassive": {
+      "n": 70,
+      "trades": 70,
+      "coverage": 1,
+      "netReturn": -0.14206644635772825,
+      "maxDrawdown": 0.14206644635772825,
+      "meanPerOpportunity": -0.002184388124324626,
+      "meanPerTrade": -0.002184388124324626,
+      "meanExcessPerOpportunity": 0,
+      "opportunityCI": [
+        -0.0026586182554205195,
+        -0.001729845741853491
+      ],
+      "excessCI": [
+        0,
+        0
+      ]
+    },
+    "costStress": {
+      "n": 70,
+      "trades": 0,
+      "coverage": 0,
+      "netReturn": 0,
+      "maxDrawdown": 0,
+      "meanPerOpportunity": 0,
+      "meanPerTrade": null,
+      "meanExcessPerOpportunity": 0.004178029693789764,
+      "opportunityCI": [
+        0,
+        0
+      ],
+      "excessCI": [
+        0.003734997579335364,
+        0.004657903078787616
+      ]
+    },
+    "holdoutEvidence": "NO_EDGE_ESTABLISHED"
+  }
+}
