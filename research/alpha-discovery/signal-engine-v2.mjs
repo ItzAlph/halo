@@ -65,4 +65,4 @@ function testV2(base){
  a(positive.dates.train[1]<positive.dates.dev[0]&&positive.dates.dev[1]<positive.dates.test[0],"chronology");
  return {checks:n,positive:{selected:positive.selected,evidence:positive.evidence},negative:{selected:negative.selected,evidence:negative.evidence}};
 }
-export {parseBTC,ledger,studyV2,testV2};
+export {parseBTC,ledger,interval,studyV2,testV2};
