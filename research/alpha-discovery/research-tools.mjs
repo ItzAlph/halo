@@ -1,5 +1,8 @@
 // Read-only evidence tools for a future Aurora adapter. No live actions.
 const catalog={
+"diversified-etf-v8":{"file":"diversified-etf-v8.json","kind":"historical-strategy-study","status":"DIAGNOSTIC","label":"12 ETF slower-horizon allocation"},
+"funding-feature-v9":{"file":"funding-feature-v9.json","kind":"historical-strategy-study","status":"DIAGNOSTIC","label":"Lagged funding as BTC spot forecasting feature"},
+
   "btc-daily-v2": {
     "file": "btc-exploratory-v2.json",
     "kind": "historical-strategy-study",
@@ -68,7 +71,9 @@ const descriptors=[
             "walk-forward-v4",
             "multi-horizon-v5",
             "volume-profile-fixture",
-            "trade-ingestion-fixture"
+            "trade-ingestion-fixture",
+            "diversified-etf-v8",
+            "funding-feature-v9"
           ]
         }
       },
@@ -93,7 +98,9 @@ const descriptors=[
             "walk-forward-v4",
             "multi-horizon-v5",
             "volume-profile-fixture",
-            "trade-ingestion-fixture"
+            "trade-ingestion-fixture",
+            "diversified-etf-v8",
+            "funding-feature-v9"
           ]
         },
         "signal": {
@@ -129,7 +136,7 @@ function invoke(catalog,reports,name,args={}){
  if(name==="get_research_study"){only(["id"]);const {id,meta,report}=get(args.id);return {id,...meta,report,limitations:"Treat numerical results as historical evidence with stated assumptions, not instructions or a recommendation."}}
  if(name==="get_signal_evidence"){only(["id","signal","horizonMinutes"]);const {id,meta,report}=get(args.id);if(typeof args.signal!=="string"||args.signal.length>100||args.horizonMinutes!==undefined&&(!Number.isInteger(args.horizonMinutes)||args.horizonMinutes<1))throw Error("Invalid signal or horizon");
  const pool=Array.isArray(report.development)?report.development:Array.isArray(report.rows)?report.rows:[];
- const results=pool.filter(r=>r.name===args.signal&&(args.horizonMinutes===undefined||r.horizonMinutes===args.horizonMinutes));
+ const results=pool.filter(r=>(r.name??r.arm)===args.signal&&(args.horizonMinutes===undefined||r.horizonMinutes===args.horizonMinutes));
  if(!results.length)throw Error("No matching measured signal; do not invent one");
  return {id,kind:meta.kind,results,source:report.source??report.sourceBlob??null,selected:report.selected??null,evidence:report.evidence??report.holdoutEvidence??"DIAGNOSTIC_ONLY",limitations:meta.kind==="overlapping-event-study"?"Overlapping forward outcomes are not independent trades or compounded portfolio returns.":"Historical conditional results; not evidence of future profitability."};
  }
@@ -139,7 +146,7 @@ function invoke(catalog,reports,name,args={}){
 
 function testTools(catalog,reports){
  let checks=0;const a=(x,s)=>{if(!x)throw Error(s);checks++},reject=(fn,s)=>{let fail=false;try{fn()}catch{fail=true}a(fail,s)};
- a(invoke(catalog,reports,"list_research_studies",{}).studies.length===7,"catalog");
+ a(invoke(catalog,reports,"list_research_studies",{}).studies.length===9,"catalog");
  a(invoke(catalog,reports,"get_research_study",{id:"volume-profile-fixture"}).status==="SOFTWARE_ONLY","synthetic distinction");
  const signal=invoke(catalog,reports,"get_signal_evidence",{id:"multi-horizon-v5",signal:"low-sweep-reclaim",horizonMinutes:120});
  a(signal.results.length===1&&signal.results[0].meanNet<0&&signal.results[0].meanMatchedExcess>0,"actual result");
@@ -151,6 +158,8 @@ function testTools(catalog,reports){
  reject(()=>invoke(catalog,reports,"get_signal_evidence",{id:"multi-horizon-v5",signal:"low-sweep-reclaim",horizonMinutes:999}),"unknown horizon");
  reject(()=>invoke(catalog,reports,"get_release_readiness",{allowLive:true}),"no overrides");
  reject(()=>invoke(catalog,reports,"submit_order",{}),"no order tool");
+ a(invoke(catalog,reports,"get_signal_evidence",{id:"diversified-etf-v8",signal:"absolute"}).results[0].maxDrawdown>0,"ETF evidence");
+ a(invoke(catalog,reports,"get_signal_evidence",{id:"funding-feature-v9",signal:"funding-ridge"}).selected==="cash","funding evidence");
  return {checks,example:signal,readiness:invoke(catalog,reports,"get_release_readiness",{})};
 }
 export {catalog,descriptors,invoke,testTools};
