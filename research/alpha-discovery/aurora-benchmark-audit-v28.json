@@ -1,0 +1,192 @@
+{
+  "sourceCommit": "9773f4a91f804a21eaf519a91a7ead64ab76fbbe",
+  "sourceBlob": "db4e917ca793ad7c45489041b397c0868ae7a926",
+  "status": "UPSTREAM_SAVED_EQUITY_BENCHMARK_DIAGNOSTIC_ONLY",
+  "groups": [
+    {
+      "group": "all",
+      "n": 60,
+      "positive": 22,
+      "beatsPassive": 9,
+      "meanReturn": -1.3501800000000002,
+      "meanAlpha": -6.500183333333334,
+      "meanRelativeScore": -0.20439141666666666,
+      "meanDrawdown": 21.234476666666673,
+      "meanCash": 28.543000000000003,
+      "meanTrades": 117.85,
+      "worstReturn": -18.0364,
+      "bestReturn": 24.8005,
+      "medianReturn": -2.80685
+    },
+    {
+      "group": "clean44",
+      "n": 44,
+      "positive": 16,
+      "beatsPassive": 6,
+      "meanReturn": -1.210159090909091,
+      "meanAlpha": -6.023379545454545,
+      "meanRelativeScore": -0.20503370454545464,
+      "meanDrawdown": 20.899734090909092,
+      "meanCash": 29.904318181818187,
+      "meanTrades": 124.5909090909091,
+      "worstReturn": -10.6353,
+      "bestReturn": 24.8005,
+      "medianReturn": -2.49625
+    },
+    {
+      "group": "overlap16",
+      "n": 16,
+      "positive": 6,
+      "beatsPassive": 3,
+      "meanReturn": -1.7352375,
+      "meanAlpha": -7.81139375,
+      "meanRelativeScore": -0.20262512500000002,
+      "meanDrawdown": 22.15501875,
+      "meanCash": 24.799375000000005,
+      "meanTrades": 99.3125,
+      "worstReturn": -18.0364,
+      "bestReturn": 13.6195,
+      "medianReturn": -4.42425
+    },
+    {
+      "group": "authoring",
+      "n": 42,
+      "positive": 16,
+      "beatsPassive": 5,
+      "meanReturn": -1.0372619047619047,
+      "meanAlpha": -6.264673809523809,
+      "meanRelativeScore": -0.21680790476190484,
+      "meanDrawdown": 21.002130952380952,
+      "meanCash": 30.507619047619052,
+      "meanTrades": 130.33333333333334,
+      "worstReturn": -10.6353,
+      "bestReturn": 24.8005,
+      "medianReturn": -2.424
+    },
+    {
+      "group": "constraint",
+      "n": 18,
+      "positive": 6,
+      "beatsPassive": 4,
+      "meanReturn": -2.080322222222222,
+      "meanAlpha": -7.049705555555556,
+      "meanRelativeScore": -0.17541961111111112,
+      "meanDrawdown": 21.776616666666666,
+      "meanCash": 23.958888888888893,
+      "meanTrades": 88.72222222222223,
+      "worstReturn": -18.0364,
+      "bestReturn": 13.6195,
+      "medianReturn": -4.42425
+    }
+  ],
+  "bins": [
+    {
+      "label": "negative return / negative alpha",
+      "count": 36
+    },
+    {
+      "label": "positive return / negative alpha",
+      "count": 15
+    },
+    {
+      "label": "negative return / positive alpha",
+      "count": 2
+    },
+    {
+      "label": "positive return / positive alpha",
+      "count": 7
+    }
+  ],
+  "modelSummary": [
+    {
+      "id": "aurora_r1",
+      "n": 60,
+      "active": 60,
+      "positive": 22,
+      "beatsPassive": 9,
+      "activeMeanReturn": -1.3501800000000002,
+      "activeMeanAlpha": -6.500183333333334
+    },
+    {
+      "id": "fable_52",
+      "n": 60,
+      "active": 60,
+      "positive": 26,
+      "beatsPassive": 6,
+      "activeMeanReturn": -1.7706433333333333,
+      "activeMeanAlpha": -6.920655000000001
+    },
+    {
+      "id": "gemini_neon",
+      "n": 60,
+      "active": 60,
+      "positive": 23,
+      "beatsPassive": 9,
+      "activeMeanReturn": -2.0934533333333336,
+      "activeMeanAlpha": -7.243463333333332
+    },
+    {
+      "id": "deepseek_v41",
+      "n": 60,
+      "active": 60,
+      "positive": 18,
+      "beatsPassive": 3,
+      "activeMeanReturn": -2.980796666666667,
+      "activeMeanAlpha": -8.130813333333332
+    },
+    {
+      "id": "nemotron_550b",
+      "n": 60,
+      "active": 47,
+      "positive": 18,
+      "beatsPassive": 7,
+      "activeMeanReturn": -3.698040425531915,
+      "activeMeanAlpha": -8.116148936170216
+    },
+    {
+      "id": "glm_54",
+      "n": 60,
+      "active": 49,
+      "positive": 20,
+      "beatsPassive": 9,
+      "activeMeanReturn": -2.6213591836734698,
+      "activeMeanAlpha": -6.980161224489799
+    },
+    {
+      "id": "gpt62_astra",
+      "n": 60,
+      "active": 47,
+      "positive": 21,
+      "beatsPassive": 4,
+      "activeMeanReturn": -2.3882744680851062,
+      "activeMeanAlpha": -7.817600000000001
+    },
+    {
+      "id": "base_inkling",
+      "n": 60,
+      "active": 44,
+      "positive": 12,
+      "beatsPassive": 5,
+      "activeMeanReturn": -4.247511363636364,
+      "activeMeanAlpha": -8.527963636363637
+    },
+    {
+      "id": "kimi_k31",
+      "n": 60,
+      "active": 44,
+      "positive": 18,
+      "beatsPassive": 4,
+      "activeMeanReturn": -2.7827568181818183,
+      "activeMeanAlpha": -7.359359090909091
+    }
+  ],
+  "descriptiveCorrelations": {
+    "tradeCountReturn": -0.05273323026479843,
+    "cashReturn": -0.11147035614844411,
+    "drawdownReturn": -0.33328227454039316
+  },
+  "hindsightOnly": {
+    "cashAbstentionMeanReturn": 2.2941483333333332,
+    "note": "Unattainable hindsight comparator selecting cash after observing average prompt return; not a strategy or a model performance improvement."
+  }
+}
