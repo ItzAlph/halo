@@ -1,3 +1,5 @@
+> **Independent Alpha Discovery research branch** — [Open our visual research dashboard](research/alpha-discovery/README.md) for strategy results, equity curves, stress tests, architecture, verified engineering checks and all 26 research phases. Research only; not verified profitable or connected to live trading. The original Aurora-R1 README below is retained unchanged for attribution and context.
+
 <div align="center">
 
 # Aurora-R1
