@@ -1,0 +1,249 @@
+{
+  "status": "SOFTWARE_ONLY",
+  "checks": 15,
+  "scenarios": {
+    "flat": {
+      "status": "ILLUSTRATIVE_HEDGE_ONLY",
+      "capital": 150,
+      "spotPnl": 0,
+      "perpPnl": 0,
+      "funding": 0,
+      "fees": 0,
+      "drag": 0,
+      "netPnl": 0,
+      "returnOnCapital": 0,
+      "maxDrawdown": 0,
+      "minMarginBuffer": 45,
+      "ledger": [
+        {
+          "ts": 0,
+          "transfer": 0,
+          "funding": 0,
+          "spotPnl": 0,
+          "perpPnl": 0,
+          "fees": 0,
+          "drag": 0,
+          "equity": 150,
+          "marginBuffer": 45
+        },
+        {
+          "ts": 3600000,
+          "transfer": 0,
+          "funding": 0,
+          "spotPnl": 0,
+          "perpPnl": 0,
+          "fees": 0,
+          "drag": 0,
+          "equity": 150,
+          "marginBuffer": 45
+        }
+      ]
+    },
+    "commonMove": {
+      "status": "ILLUSTRATIVE_HEDGE_ONLY",
+      "capital": 150,
+      "spotPnl": 20,
+      "perpPnl": -20,
+      "funding": 0,
+      "fees": 0,
+      "drag": 0,
+      "netPnl": 0,
+      "returnOnCapital": 0,
+      "maxDrawdown": 0,
+      "minMarginBuffer": 24,
+      "ledger": [
+        {
+          "ts": 0,
+          "transfer": 0,
+          "funding": 0,
+          "spotPnl": 0,
+          "perpPnl": 0,
+          "fees": 0,
+          "drag": 0,
+          "equity": 150,
+          "marginBuffer": 45
+        },
+        {
+          "ts": 3600000,
+          "transfer": 0,
+          "funding": 0,
+          "spotPnl": 20,
+          "perpPnl": -20,
+          "fees": 0,
+          "drag": 0,
+          "equity": 150,
+          "marginBuffer": 24
+        }
+      ]
+    },
+    "basisWidening": {
+      "status": "ILLUSTRATIVE_HEDGE_ONLY",
+      "capital": 150,
+      "spotPnl": 0,
+      "perpPnl": -3,
+      "funding": 0,
+      "fees": 0,
+      "drag": 0,
+      "netPnl": -3,
+      "returnOnCapital": -0.02,
+      "maxDrawdown": 0.02,
+      "minMarginBuffer": 41.75,
+      "ledger": [
+        {
+          "ts": 0,
+          "transfer": 0,
+          "funding": 0,
+          "spotPnl": 0,
+          "perpPnl": 0,
+          "fees": 0,
+          "drag": 0,
+          "equity": 150,
+          "marginBuffer": 44.9
+        },
+        {
+          "ts": 3600000,
+          "transfer": 0,
+          "funding": 0,
+          "spotPnl": 0,
+          "perpPnl": -3,
+          "fees": 0,
+          "drag": 0,
+          "equity": 147,
+          "marginBuffer": 41.75
+        }
+      ]
+    },
+    "positiveFunding": {
+      "status": "ILLUSTRATIVE_HEDGE_ONLY",
+      "capital": 150,
+      "spotPnl": 0,
+      "perpPnl": 0,
+      "funding": 1,
+      "fees": 0,
+      "drag": 0,
+      "netPnl": 1,
+      "returnOnCapital": 0.006666666666666667,
+      "maxDrawdown": 0,
+      "minMarginBuffer": 45,
+      "ledger": [
+        {
+          "ts": 0,
+          "transfer": 0,
+          "funding": 0,
+          "spotPnl": 0,
+          "perpPnl": 0,
+          "fees": 0,
+          "drag": 0,
+          "equity": 150,
+          "marginBuffer": 45
+        },
+        {
+          "ts": 3600000,
+          "transfer": 1,
+          "funding": 1,
+          "spotPnl": 0,
+          "perpPnl": 0,
+          "fees": 0,
+          "drag": 0,
+          "equity": 151,
+          "marginBuffer": 46
+        }
+      ]
+    },
+    "fees": {
+      "status": "ILLUSTRATIVE_HEDGE_ONLY",
+      "capital": 150.1,
+      "spotPnl": 0,
+      "perpPnl": 0,
+      "funding": 0,
+      "fees": 0.4,
+      "drag": 0,
+      "netPnl": -0.4000000000000057,
+      "returnOnCapital": -0.002664890073284515,
+      "maxDrawdown": 0.002664890073284515,
+      "minMarginBuffer": 44.9,
+      "ledger": [
+        {
+          "ts": 0,
+          "transfer": 0,
+          "funding": 0,
+          "spotPnl": 0,
+          "perpPnl": 0,
+          "fees": 0.4,
+          "drag": 0,
+          "equity": 149.7,
+          "marginBuffer": 44.9
+        },
+        {
+          "ts": 3600000,
+          "transfer": 0,
+          "funding": 0,
+          "spotPnl": 0,
+          "perpPnl": 0,
+          "fees": 0.4,
+          "drag": 0,
+          "equity": 149.7,
+          "marginBuffer": 44.9
+        }
+      ]
+    },
+    "spreads": {
+      "status": "ILLUSTRATIVE_HEDGE_ONLY",
+      "capital": 151,
+      "spotPnl": -1,
+      "perpPnl": -1,
+      "funding": 0,
+      "fees": 0,
+      "drag": 0,
+      "netPnl": -2,
+      "returnOnCapital": -0.013245033112582781,
+      "maxDrawdown": 0.013245033112582781,
+      "minMarginBuffer": 45,
+      "ledger": [
+        {
+          "ts": 0,
+          "transfer": 0,
+          "funding": 0,
+          "spotPnl": -1,
+          "perpPnl": -1,
+          "fees": 0,
+          "drag": 0,
+          "equity": 149,
+          "marginBuffer": 45
+        },
+        {
+          "ts": 3600000,
+          "transfer": 0,
+          "funding": 0,
+          "spotPnl": -1,
+          "perpPnl": -1,
+          "fees": 0,
+          "drag": 0,
+          "equity": 149,
+          "marginBuffer": 45
+        }
+      ]
+    },
+    "marginBreach": {
+      "status": "MARGIN_BREACH_UNMODELED",
+      "at": 3600000,
+      "stage": "before_settlement",
+      "minMarginBuffer": -18,
+      "netPnl": null,
+      "returnOnCapital": null,
+      "ledger": [
+        {
+          "ts": 0,
+          "transfer": 0,
+          "funding": 0,
+          "spotPnl": 0,
+          "perpPnl": 0,
+          "fees": 0,
+          "drag": 0,
+          "equity": 150,
+          "marginBuffer": 45
+        }
+      ]
+    }
+  }
+}
