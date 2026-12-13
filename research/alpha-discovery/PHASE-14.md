@@ -1,0 +1,15 @@
+# Phase 14 — paired hedge accounting prototype
+
+Parent: 47cd049a9af00ad5e579c9042dcf6c72cf659948. Phase 13 isolated funding transfers; this prototype adds fixed-quantity long spot and short linear perpetual price P&L, executable-side quote inputs, four execution fees, segregated collateral, funding settlement, basis changes, indicative capital drag and mark-high margin breach detection. No automatic liquidation price or loss is invented; breach invalidates the return. No orders, Aurora inference, weights or actual market replay.
+
+## Results
+15 deterministic synthetic assertions executed in the JavaScript tool runtime. The accompanying JSON contains artificial inputs' results, not market observations. Flat zero-cost P&L 0; common +20 price move cancels; basis widening costs 3; positive funding +1 on capital 150 (0.667%); four 10 bps executions cost 0.4; two quote spreads cost 2; margin stress blocks P&L. These checks demonstrate accounting identities only.
+
+## Input contract
+Equal, UTC timestamped fixed-grid observations with same-venue synchronized spot/perp bid and ask, mark, preceding interval markHigh, explicit settles boolean, fundingRate (zero on nonsettlement), and actual settlementMark when settles. Entry follows first settlement, exit follows final settlement. Grid completeness is checked, but the caller must independently verify source completeness, actual settlement calendar, event ordering, instrument linearity, exact contract sizing, timestamp synchronization and quote size. Do not substitute candles for executable quotes. The interval high is treated conservatively before the funding event. Only a constant quantity, fully paid spot, and isolated initial margin are supported. Drawdown is sampled executable liquidation-value drawdown, not continuous intraperiod portfolio drawdown. No depth, partial fills, latency, outages, stablecoin depeg, collateral yield, tiered margins, venue liquidation rules, bankruptcy, or rebalancing. Annual drag is illustrative on total initial capital; no separate interest is implied.
+
+## Data acquisition gate
+Official Binance public archive (https://github.com/binance/binance-public-data) and USD-M market data docs (https://developers.binance.info/en/docs/catalog/core-trading-derivatives-trading-usd-s-m-futures/api/rest-api/market-data) are candidate sources for spot/perp trades, mark candles and funding. Verify usage permissions and actual synchronized historical executable quote coverage separately. Market data not downloaded in this phase: runtime cannot resolve external hosts. Do not publish vendor files or credentials. No real return is computed.
+
+## Next
+Normalize independently checked quotes, funding and mark data into the input contract; verify actual venue fee and maintenance tiers, add size and execution stress, reconcile against independent accounting, compare to cash yield and preregister a fresh paper evaluation. No candidate promoted. Run locally: node --input-type=module -e "import {tests14} from './paired-hedge.mjs'; console.log(tests14())". Node command not run here; exact source functions ran in JS runtime.
