@@ -1,6 +1,6 @@
 # Alpha Discovery — current research index
 
-Updated 2026-12-13. Latest: [Phase 13 funding cash-flow feasibility](PHASE-13.md) and [Phase 14 paired hedge accounting](PHASE-14.md). The latter is synthetic software validation only; synchronized executable market data remains required. See [Phase 2](PHASE-2.md) and [Phases 3–7](PHASE-3-7.md) for current real-market diagnostic results, exact trade profile and read-only research interface. The original Phase 1 description below is retained for history. No verified profitable edge, no actual Aurora integration, no live execution. Run the local all-phase suite with `node run-all-tests.mjs`.
+Updated 2026-12-13. [Phase 15 synchronized data gate](PHASE-15.md) adds an 18-check synthetic audit and private sample downloader; network DNS blocked actual acquisition. Latest: [Phase 13 funding cash-flow feasibility](PHASE-13.md) and [Phase 14 paired hedge accounting](PHASE-14.md). The latter is synthetic software validation only; synchronized executable market data remains required. See [Phase 2](PHASE-2.md) and [Phases 3–7](PHASE-3-7.md) for current real-market diagnostic results, exact trade profile and read-only research interface. The original Phase 1 description below is retained for history. No verified profitable edge, no actual Aurora integration, no live execution. Run the local all-phase suite with `node run-all-tests.mjs`.
 
 ---
 
