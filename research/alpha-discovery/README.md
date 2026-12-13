@@ -1,3 +1,9 @@
+# Alpha Discovery — current research index
+
+Updated 2026-12-13. See [Phase 2](PHASE-2.md) and [Phases 3–7](PHASE-3-7.md) for current real-market diagnostic results, exact trade profile and read-only research interface. The original Phase 1 description below is retained for history. No verified profitable edge, no actual Aurora integration, no live execution. Run the local all-phase suite with `node run-all-tests.mjs`.
+
+---
+
 # Signal-first alpha discovery — Phase 1 prototype
 
 **Status:** implemented and tested on synthetic fixtures, not on market data. No live trading, no Aurora weight changes, no claim of real alpha. This branch is public; do not commit restricted market data, private strategies or credentials.
