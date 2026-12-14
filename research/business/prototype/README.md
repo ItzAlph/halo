@@ -1,4 +1,8 @@
 # ProfitQuarry — local MVP
+
+![Approved ProfitQuarry logo — repository preview](profitquarry-logo-preview.jpg)
+
+Brand master: approved 1536×1024 PNG, SHA-256 `f3d2cf404eac034d140033df0d890660d46c08213bf2088d81e1c7da835b39be`. Repository display copy: 192×128 JPEG, derived from the approved artwork without redesign; not the full-resolution master. Do not recolor or redraw the brand.
 This is a functional browser prototype shared by the two business branches. Run from this directory:
 ```sh
 python -m http.server 8765 --bind 127.0.0.1
