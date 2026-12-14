@@ -1,0 +1,18 @@
+{
+  "runPublicAuthoredChallenge": false,
+  "sourcePermissionConfirmed": false,
+  "models": [
+    {
+      "id": "aurora-local",
+      "endpoint": "http://127.0.0.1:8080/v1/chat/completions",
+      "model": "REPLACE_WITH_LOCAL_MODEL_ID",
+      "revision": "REPLACE_WITH_PINNED_REVISION"
+    },
+    {
+      "id": "comparison-local",
+      "endpoint": "http://127.0.0.1:8081/v1/chat/completions",
+      "model": "REPLACE_WITH_LOCAL_MODEL_ID",
+      "revision": "REPLACE_WITH_PINNED_REVISION"
+    }
+  ]
+}
