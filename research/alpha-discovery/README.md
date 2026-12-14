@@ -9,6 +9,10 @@
 
 ## ProfitQuarry — product prototype
 
+![Model Arena mock integration results](assets/profitquarry-model-arena.svg)
+
+Phase 43 compares up to four configured local runtimes on identical tasks, tracks errors, token usage, estimated costs and latency, and prevents automatic approvals. Verified 75 mock HTTP requests and 15 assertions; no actual model scores. [Phase 43](PHASE-43.md) · [CI](https://github.com/ItzAlph/halo/actions/runs/49197491511).
+
 ![Approved ProfitQuarry logo — repository display copy](assets/profitquarry-logo-preview.jpg)
 
 ![Authored extraction challenge results](assets/profitquarry-extraction-benchmark.svg)
@@ -209,6 +213,7 @@ The SVG generator uses committed report JSON; it does not fetch raw data. Histor
 | [40](PHASE-40.md) | ProfitQuarry rebrand and source-grounded structured extraction |
 | [41](PHASE-41.md) | Local model proposals and explicit semantic review |
 | [42](PHASE-42.md) | Approved ProfitQuarry branding and authored extraction challenge |
+| [43](PHASE-43.md) | Multi-model arena, error-aware scoring and mock HTTP integration |
 
 ## Next release gates
 

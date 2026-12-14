@@ -1,0 +1,44 @@
+{
+  "phase43": 15,
+  "stable": {
+    "qualification": "MOCK_HTTP_ONLY",
+    "casesPerModel": 25,
+    "comparisonOrder": [
+      "strict",
+      "overconfident"
+    ],
+    "models": [
+      {
+        "id": "strict",
+        "correct": 7,
+        "missed": 6,
+        "correctAbstention": 12,
+        "falseAccept": 0,
+        "errors": 0,
+        "exactDecisionAccuracy": 0.76,
+        "estimatedCostUsd": 0.0035
+      },
+      {
+        "id": "overconfident",
+        "correct": 7,
+        "missed": 6,
+        "correctAbstention": 8,
+        "falseAccept": 4,
+        "errors": 0,
+        "exactDecisionAccuracy": 0.6,
+        "estimatedCostUsd": null
+      },
+      {
+        "id": "broken",
+        "correct": 7,
+        "missed": 6,
+        "correctAbstention": 11,
+        "falseAccept": 0,
+        "errors": 1,
+        "exactDecisionAccuracy": 0.72,
+        "estimatedCostUsd": null
+      }
+    ],
+    "automaticApprovals": 0
+  }
+}
