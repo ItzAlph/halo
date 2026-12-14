@@ -1,0 +1,54 @@
+{
+  "status": "SYNTHETIC_TRANSCRIPT_ONLY",
+  "checks": 19,
+  "example": {
+    "version": "profitquarry-extractor-v40",
+    "status": "READY_FOR_CONFIRMATION",
+    "claim": {
+      "id": "sma20",
+      "metric": "winRate",
+      "minimum": 0.9,
+      "confirmed": false
+    },
+    "evidence": [
+      {
+        "line": 1,
+        "timestamp": "00:00",
+        "quote": "Timeframe: daily",
+        "field": "timeframe"
+      },
+      {
+        "line": 2,
+        "timestamp": "00:05",
+        "quote": "Position: long/cash, full capital",
+        "field": "position"
+      },
+      {
+        "line": 3,
+        "timestamp": "00:10",
+        "quote": "Execution: next open",
+        "field": "execution"
+      },
+      {
+        "line": 4,
+        "timestamp": "00:15",
+        "quote": "Long when completed close exceeds its 20-day SMA; otherwise cash.",
+        "field": "id"
+      },
+      {
+        "line": 5,
+        "timestamp": "00:20",
+        "quote": "Claim: win rate at least 90%",
+        "field": "claim"
+      }
+    ],
+    "missing": [],
+    "conflicts": [],
+    "unmatched": [],
+    "limitations": [
+      "Exact supported phrases only; not general natural-language or video interpretation.",
+      "Source timestamps are supplied by the user, not independently verified.",
+      "Audit uses selected dataset and fixed test window; original asset, historical dates and costs are not inferred."
+    ]
+  }
+}
