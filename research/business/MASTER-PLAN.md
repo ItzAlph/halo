@@ -1,6 +1,10 @@
 # Business 01 — AI Strategy Discovery Engine
 Date: 2026-12-13 | Status: business and technical proposal | Working name only
 
+## Phase 39 implementation
+
+[Run the local Strategy Evidence Lab](prototype/README.md). Shared pinned research core, six hypothesis rules, claim audit and bounded discovery, private CSV input and JSON evidence export. [Synthetic report visual](prototype/strategy-evidence-lab.svg). This is not a deployed paid product or a real market edge. Browser smoke tests and synthetic screenshot artifacts are configured in GitHub Actions.
+
 ## Thesis and customer
 "Give the AI a hypothesis. Watch it test, reject and refine strategies — with receipts." Active systematic retail traders, quant learners, Pine/Python developers, small research teams. Their problem is time spent manually coding, backtesting and sorting false positives. Sell research productivity, not guaranteed alpha. Desktop/web professional product; mobile companion for read-only run monitoring, shared reports and notifications.
 
