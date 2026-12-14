@@ -1,0 +1,215 @@
+{
+  "checks": 15,
+  "study": {
+    "status": "SYNTHETIC_CALIBRATION_ONLY",
+    "seedsPerScenario": 128,
+    "trainTrialsPerSeed": 500,
+    "testTrialsPerSeed": 500,
+    "totalTestOpportunities": 192000,
+    "scenarios": [
+      {
+        "scenario": "null",
+        "edgeBps": 0,
+        "seeds": 128,
+        "meanSlope": 0.07308514450870567,
+        "meanMse": 134.69697007757446,
+        "meanBaselineMse": 134.42581405923994,
+        "mseImprovedSeeds": 46,
+        "rows": [
+          {
+            "arm": "cash",
+            "feeBps": 5,
+            "meanNetBps": 0,
+            "meanTradeFraction": 0,
+            "positiveSeeds": 0
+          },
+          {
+            "arm": "alwaysLong",
+            "feeBps": 5,
+            "meanNetBps": -17.910755207451007,
+            "meanTradeFraction": 1,
+            "positiveSeeds": 0
+          },
+          {
+            "arm": "imbalance",
+            "feeBps": 5,
+            "meanNetBps": -8.845894960887787,
+            "meanTradeFraction": 0.4939062500000003,
+            "positiveSeeds": 0
+          },
+          {
+            "arm": "regression",
+            "feeBps": 5,
+            "meanNetBps": 0,
+            "meanTradeFraction": 0,
+            "positiveSeeds": 0
+          },
+          {
+            "arm": "cash",
+            "feeBps": 15,
+            "meanNetBps": 0,
+            "meanTradeFraction": 0,
+            "positiveSeeds": 0
+          },
+          {
+            "arm": "alwaysLong",
+            "feeBps": 15,
+            "meanNetBps": -37.855004406026545,
+            "meanTradeFraction": 1,
+            "positiveSeeds": 0
+          },
+          {
+            "arm": "imbalance",
+            "feeBps": 15,
+            "meanNetBps": -18.696484968901554,
+            "meanTradeFraction": 0.4939062500000003,
+            "positiveSeeds": 0
+          },
+          {
+            "arm": "regression",
+            "feeBps": 15,
+            "meanNetBps": 0,
+            "meanTradeFraction": 0,
+            "positiveSeeds": 0
+          }
+        ]
+      },
+      {
+        "scenario": "weak",
+        "edgeBps": 5,
+        "seeds": 128,
+        "meanSlope": 5.073085144508706,
+        "meanMse": 134.69697007757458,
+        "meanBaselineMse": 142.7803587734465,
+        "mseImprovedSeeds": 127,
+        "rows": [
+          {
+            "arm": "cash",
+            "feeBps": 5,
+            "meanNetBps": 0,
+            "meanTradeFraction": 0,
+            "positiveSeeds": 0
+          },
+          {
+            "arm": "alwaysLong",
+            "feeBps": 5,
+            "meanNetBps": -17.943512078855957,
+            "meanTradeFraction": 1,
+            "positiveSeeds": 0
+          },
+          {
+            "arm": "imbalance",
+            "feeBps": 5,
+            "meanNetBps": -7.612228612980038,
+            "meanTradeFraction": 0.4939062500000003,
+            "positiveSeeds": 0
+          },
+          {
+            "arm": "regression",
+            "feeBps": 5,
+            "meanNetBps": 0,
+            "meanTradeFraction": 0,
+            "positiveSeeds": 0
+          },
+          {
+            "arm": "cash",
+            "feeBps": 15,
+            "meanNetBps": 0,
+            "meanTradeFraction": 0,
+            "positiveSeeds": 0
+          },
+          {
+            "arm": "alwaysLong",
+            "feeBps": 15,
+            "meanNetBps": -37.88769582908794,
+            "meanTradeFraction": 1,
+            "positiveSeeds": 0
+          },
+          {
+            "arm": "imbalance",
+            "feeBps": 15,
+            "meanNetBps": -17.465283490668597,
+            "meanTradeFraction": 0.4939062500000003,
+            "positiveSeeds": 0
+          },
+          {
+            "arm": "regression",
+            "feeBps": 15,
+            "meanNetBps": 0,
+            "meanTradeFraction": 0,
+            "positiveSeeds": 0
+          }
+        ]
+      },
+      {
+        "scenario": "strong",
+        "edgeBps": 80,
+        "seeds": 128,
+        "meanSlope": 80.07308514450871,
+        "meanMse": 134.6969700775745,
+        "meanBaselineMse": 2276.408699752203,
+        "mseImprovedSeeds": 128,
+        "rows": [
+          {
+            "arm": "cash",
+            "feeBps": 5,
+            "meanNetBps": 0,
+            "meanTradeFraction": 0,
+            "positiveSeeds": 0
+          },
+          {
+            "arm": "alwaysLong",
+            "feeBps": 5,
+            "meanNetBps": -18.434865149930452,
+            "meanTradeFraction": 1,
+            "positiveSeeds": 0
+          },
+          {
+            "arm": "imbalance",
+            "feeBps": 5,
+            "meanNetBps": 10.892766605636172,
+            "meanTradeFraction": 0.4939062500000003,
+            "positiveSeeds": 128
+          },
+          {
+            "arm": "regression",
+            "feeBps": 5,
+            "meanNetBps": 11.871966487310596,
+            "meanTradeFraction": 0.38443750000000004,
+            "positiveSeeds": 128
+          },
+          {
+            "arm": "cash",
+            "feeBps": 15,
+            "meanNetBps": 0,
+            "meanTradeFraction": 0,
+            "positiveSeeds": 0
+          },
+          {
+            "arm": "alwaysLong",
+            "feeBps": 15,
+            "meanNetBps": -38.37806717500915,
+            "meanTradeFraction": 1,
+            "positiveSeeds": 0
+          },
+          {
+            "arm": "imbalance",
+            "feeBps": 15,
+            "meanNetBps": 1.0027386828257114,
+            "meanTradeFraction": 0.4939062500000003,
+            "positiveSeeds": 111
+          },
+          {
+            "arm": "regression",
+            "feeBps": 15,
+            "meanNetBps": 5.418313273814794,
+            "meanTradeFraction": 0.25807812500000005,
+            "positiveSeeds": 128
+          }
+        ]
+      }
+    ],
+    "liveExecutionAllowed": false,
+    "prospectiveEvidence": false
+  }
+}
