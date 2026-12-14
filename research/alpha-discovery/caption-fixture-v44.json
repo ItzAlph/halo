@@ -1,0 +1,27 @@
+{
+  "checks": 12,
+  "fixture": {
+    "version": "profitquarry-caption-v44",
+    "format": "srt",
+    "cues": [
+      {
+        "index": 1,
+        "id": "1",
+        "startMs": 125,
+        "endMs": 2500,
+        "text": "Daily bars only."
+      },
+      {
+        "index": 2,
+        "id": "2",
+        "startMs": 2500,
+        "endMs": 4000,
+        "text": "Long or cash."
+      }
+    ],
+    "transcript": "00:00:00.125 Daily bars only.\n00:00:02.500 Long or cash.",
+    "sourceClass": "USER_SUPPLIED_CAPTIONS_NOT_VERIFIED_TRANSCRIPTION",
+    "speechAccuracyVerified": false,
+    "automaticApprovalAllowed": false
+  }
+}
