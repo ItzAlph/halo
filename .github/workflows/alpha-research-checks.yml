@@ -74,3 +74,8 @@ jobs:
       - name: ProfitQuarry model evidence review and mock adapter
         working-directory: research/alpha-discovery
         run: node test-model-extraction.mjs
+      - name: Reproduce ProfitQuarry public extraction challenge
+        working-directory: research/alpha-discovery
+        run: |
+          node --check run-extraction-benchmark.mjs
+          node --input-type=module -e 'import assert from "node:assert/strict"; import {readFileSync} from "node:fs"; import {tests42} from "./extraction-benchmark.mjs"; const r=tests42(); assert.deepEqual(r,JSON.parse(readFileSync("extraction-benchmark-v42.json","utf8"))); console.log(JSON.stringify({phase42:r.checks,baseline:r.baseline.metrics,automaticApprovals:r.mock.automaticApprovals}));'
