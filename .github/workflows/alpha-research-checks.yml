@@ -52,3 +52,7 @@ jobs:
       - name: Coinbase streaming diagnostic
         working-directory: research/alpha-discovery
         run: node test-coinbase-stream.mjs
+      - name: Reproduce saved microstructure fixture
+        working-directory: research/alpha-discovery
+        run: |
+          node --input-type=module -e 'import assert from "node:assert/strict"; import {readFileSync} from "node:fs"; import {tests37} from "./microstructure.mjs"; const {status,...saved}=JSON.parse(readFileSync("microstructure-fixture-v37.json","utf8")); assert.deepEqual(tests37(),saved); console.log("Microstructure fixture reproduced");'
