@@ -1,5 +1,5 @@
 // Phase 33: Coinbase Exchange public read-only data adapter. No private endpoints or orders.
-const DAY=86400000,BASE="https://api.exchange.coinbase.com",products=["BTC-USD","ETH-USD"];
+const DAY=86400000,BASE="https://api.exchange.coinbase.com",products=["BTC-USD","ETH-USD","SOL-USD","XRP-USD","ADA-USD","AVAX-USD","LINK-USD","DOGE-USD"];
 function requireConsent33(rights,now){
  if(!rights||rights.reviewed!==true||rights.aiResearchWrittenConsent!==true||typeof rights.aiConsentReference!=="string"||!rights.aiConsentReference.trim()||!rights.scopes||rights.scopes.internalResearch!==true||!Number.isSafeInteger(now))throw Error("reviewed Coinbase written consent required");
  const review=Date.parse(rights.reviewDate),expiry=rights.expires===null?Infinity:Date.parse(rights.expires);
