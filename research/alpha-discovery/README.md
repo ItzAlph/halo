@@ -9,7 +9,7 @@
 
 ## Executive summary
 
-The project extends Aurora-R1 with deterministic research tools, cost-aware simulation, independent accounting, portfolio construction and a prospective paper framework. The original model benchmark is not evidence of positive alpha. Our first positive historical spot results appeared in Phase 18; subsequent tests revealed cost sensitivity, bear-market losses and unresolved statistical uncertainty. The latest engineering run verified 223 research assertions and five distinct filesystem checks on Linux with Node 22, at commit 8c65a7a. No new market observations were collected after Phase 18/20 inputs. The current visuals describe saved results, not a live dashboard.
+The project extends Aurora-R1 with deterministic research tools, cost-aware simulation, independent accounting, portfolio construction and a prospective paper framework. The original model benchmark is not evidence of positive alpha. Our first positive historical spot results appeared in Phase 18; subsequent tests revealed cost sensitivity, bear-market losses and unresolved statistical uncertainty. The latest verified engineering run ([49182628755](https://github.com/ItzAlph/halo/actions/runs/49182628755)) passed 233 research assertions and five distinct filesystem checks on Linux with Node 22, at commit b73b369. The older verification graphic is a Phase 26 snapshot. No new market observations were collected after Phase 18/20 inputs. The current visuals describe saved results, not a live dashboard.
 
 ## Original Aurora failure audit
 
@@ -68,6 +68,10 @@ The two-year lagged selector failed to improve on fixed SMA and missed the 2023â
 ![Daily regime stress sensitivity](assets/daily-regime.svg)
 
 Phase 30: 192 retrospective spot cases, exact parity with 128 prior baseline results. Adaptive daily selection slightly outperformed fixed SMA in compounded base results but lagged badly under stress and lost 3.79% under 2026 stress. Not a robust improvement. [Report](PHASE-30.md) Â· [Data](daily-regime-v30.json).
+
+## Authorized dataset intake
+
+Phase 31 introduces a private, fail-closed dataset contract and fixed-rule venue replication runner. Twelve intake checks passed in JS; no licensed new data acquired. See [provider rights review and local commands](PHASE-31.md) and [blocked example manifest](dataset-manifest-example.json). Public API access is not a commercial data license. 
 
 ## Funding feasibility
 
@@ -137,6 +141,7 @@ The SVG generator uses committed report JSON; it does not fetch raw data. Histor
 | [28](PHASE-28.md) | Original benchmark failure audit and data rights gate |
 | [29](PHASE-29.md) | Fail-closed candidate gate and failed lagged selector |
 | [30](PHASE-30.md) | Daily regime diagnostic; stress-sensitive adaptive selection |
+| [31](PHASE-31.md) | Provider rights and private dataset intake |
 
 ## Next release gates
 
