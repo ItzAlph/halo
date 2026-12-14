@@ -73,6 +73,10 @@ Phase 30: 192 retrospective spot cases, exact parity with 128 prior baseline res
 
 Phase 31 introduces a private, fail-closed dataset contract and fixed-rule venue replication runner. Twelve intake checks passed in JS; no licensed new data acquired. See [provider rights review and local commands](PHASE-31.md) and [blocked example manifest](dataset-manifest-example.json). Public API access is not a commercial data license. 
 
+## Independent replay verification
+
+Phase 32: [verified CI](https://github.com/ItzAlph/halo/actions/runs/49184006700) passed 245 regression, five filesystem and 12 grouped synthetic end-to-end checks. Subsequent source classification hardening requires explicit synthetic/historical labels; new CI pending. No new market data. [Phase 32 report and licensing inquiry draft](PHASE-32.md).
+
 ## Funding feasibility
 
 ![Gross funding and excess cash-flow budget deteriorate over three historical windows](assets/funding-economics.svg)
@@ -142,6 +146,7 @@ The SVG generator uses committed report JSON; it does not fetch raw data. Histor
 | [29](PHASE-29.md) | Fail-closed candidate gate and failed lagged selector |
 | [30](PHASE-30.md) | Daily regime diagnostic; stress-sensitive adaptive selection |
 | [31](PHASE-31.md) | Provider rights and private dataset intake |
+| [32](PHASE-32.md) | End-to-end private replay verification and source classification |
 
 ## Next release gates
 
