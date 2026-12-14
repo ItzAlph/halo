@@ -77,6 +77,10 @@ Phase 31 introduces a private, fail-closed dataset contract and fixed-rule venue
 
 Phase 32: [verified CI](https://github.com/ItzAlph/halo/actions/runs/49184006700) passed 245 regression, five filesystem and 12 grouped synthetic end-to-end checks. Subsequent source classification hardening requires explicit synthetic/historical labels; new CI pending. No new market data. [Phase 32 report and licensing inquiry draft](PHASE-32.md).
 
+## Coinbase market data
+
+Phase 33 adds a read-only Coinbase Exchange adapter (BTC-USD and ETH-USD daily candles and level-1 book), private six-column OHLCV intake and explicit AI written-consent checks. 14 adapter fixture assertions and 20 intake assertions executed in JS; no actual Coinbase market data collected. [Integration notes](PHASE-33.md) · [Blocked manifest](coinbase-manifest-example.json).
+
 ## Funding feasibility
 
 ![Gross funding and excess cash-flow budget deteriorate over three historical windows](assets/funding-economics.svg)
@@ -147,6 +151,7 @@ The SVG generator uses committed report JSON; it does not fetch raw data. Histor
 | [30](PHASE-30.md) | Daily regime diagnostic; stress-sensitive adaptive selection |
 | [31](PHASE-31.md) | Provider rights and private dataset intake |
 | [32](PHASE-32.md) | End-to-end private replay verification and source classification |
+| [33](PHASE-33.md) | Coinbase provider integration and consent gate |
 
 ## Next release gates
 
