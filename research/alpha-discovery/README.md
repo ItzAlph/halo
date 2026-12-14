@@ -9,6 +9,10 @@
 
 ## ProfitQuarry — product prototype
 
+![Verified local video and caption intake](assets/profitquarry-video-intake.svg)
+
+Phase 44 adds private FFmpeg audio preparation and SRT/WebVTT caption intake with millisecond provenance and confirmed-claim audit. Actual generated-video conversion and authored caption tests passed; no ASR inference. [Phase 44](PHASE-44.md).
+
 ![Model Arena mock integration results](assets/profitquarry-model-arena.svg)
 
 Phase 43 compares up to four configured local runtimes on identical tasks, tracks errors, token usage, estimated costs and latency, and prevents automatic approvals. Verified 75 mock HTTP requests and 15 assertions; no actual model scores. [Phase 43](PHASE-43.md) · [CI](https://github.com/ItzAlph/halo/actions/runs/49197491511).
@@ -214,6 +218,7 @@ The SVG generator uses committed report JSON; it does not fetch raw data. Histor
 | [41](PHASE-41.md) | Local model proposals and explicit semantic review |
 | [42](PHASE-42.md) | Approved ProfitQuarry branding and authored extraction challenge |
 | [43](PHASE-43.md) | Multi-model arena, error-aware scoring and mock HTTP integration |
+| [44](PHASE-44.md) | Local media audio preparation and timestamped caption audit |
 
 ## Next release gates
 
