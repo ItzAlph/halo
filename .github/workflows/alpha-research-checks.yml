@@ -43,3 +43,6 @@ jobs:
       - name: Private replay end-to-end
         working-directory: research/alpha-discovery
         run: node test-private-replication.mjs
+      - name: Coinbase mock collection and replay
+        working-directory: research/alpha-discovery
+        run: node test-coinbase-collection.mjs
