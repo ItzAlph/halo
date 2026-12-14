@@ -1,4 +1,4 @@
-name: Strategy Evidence Lab verification
+name: ProfitQuarry verification
 on:
   push:
     branches: [business/01-ai-strategy-discovery, business/03-ai-strategy-fact-checker]
@@ -33,4 +33,5 @@ jobs:
           path: |
             research/business/prototype/audit-demo.png
             research/business/prototype/discovery-demo.png
+            research/business/prototype/transcript-demo.png
           if-no-files-found: error
