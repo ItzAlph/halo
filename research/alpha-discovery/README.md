@@ -85,6 +85,12 @@ Phase 34 adds private paginated collection, normalized files, manifest and recei
 
 Phase 33 adds a read-only Coinbase Exchange adapter (BTC-USD and ETH-USD daily candles and level-1 book), private six-column OHLCV intake and explicit AI written-consent checks. 14 adapter fixture assertions and 20 intake assertions executed in JS; no actual Coinbase market data collected. [Integration notes](PHASE-33.md) · [Blocked manifest](coinbase-manifest-example.json).
 
+## Coinbase real-time streaming
+
+![Coinbase streaming state machine](assets/coinbase-streaming.svg)
+
+Phase 36 adds bounded read-only level2_batch/heartbeat diagnostics, exact decimal book maintenance, freshness and skew checks, and fail-closed state invalidation. No live connection made; 18 state fixture checks executed; transport CI verification pending. [Streaming report](PHASE-36.md).
+
 ## Multi-asset research
 
 ![Eight-asset research architecture](assets/multiasset-research.svg)
@@ -164,6 +170,7 @@ The SVG generator uses committed report JSON; it does not fetch raw data. Histor
 | [33](PHASE-33.md) | Coinbase provider integration and consent gate |
 | [34](PHASE-34.md) | Private Coinbase collection-to-replay pipeline |
 | [35](PHASE-35.md) | Eight-asset Coinbase collection and cross-sectional strategies |
+| [36](PHASE-36.md) | Read-only streaming state machine and transport diagnostic |
 
 ## Next release gates
 
