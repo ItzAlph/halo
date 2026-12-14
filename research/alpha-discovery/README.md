@@ -9,6 +9,10 @@
 
 ## ProfitQuarry — product prototype
 
+![Local model review architecture](assets/profitquarry-model-review.svg)
+
+Phase 41 adds a loopback inference adapter, exact-span model proposal validation and source-hash-bound human review before audit. Mock inference only; actual model accuracy unverified. [Phase 41](PHASE-41.md).
+
 ![ProfitQuarry source-to-audit workflow](assets/profitquarry-source-workflow.svg)
 
 Phase 40 renames the commercial product ProfitQuarry (working name; clearance pending) and adds a conservative structured transcript extractor with timestamp/line evidence, missing-rule and conflict rejection, explicit confirmation, source hashing and private report export. Aurora remains the research engine. [Phase 40](PHASE-40.md).
@@ -197,6 +201,7 @@ The SVG generator uses committed report JSON; it does not fetch raw data. Histor
 | [38](PHASE-38.md) | Synthetic causal signal and cost-aware prediction calibration |
 | [39](PHASE-39.md) | Shared discovery and fact-check product core |
 | [40](PHASE-40.md) | ProfitQuarry rebrand and source-grounded structured extraction |
+| [41](PHASE-41.md) | Local model proposals and explicit semantic review |
 
 ## Next release gates
 
