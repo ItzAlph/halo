@@ -49,3 +49,6 @@ jobs:
       - name: Eight-asset research integration
         working-directory: research/alpha-discovery
         run: node test-multiasset.mjs
+      - name: Coinbase streaming diagnostic
+        working-directory: research/alpha-discovery
+        run: node test-coinbase-stream.mjs
