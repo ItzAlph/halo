@@ -40,3 +40,6 @@ jobs:
         working-directory: research/alpha-discovery
         run: |
           node --input-type=module -e 'import assert from "node:assert/strict"; import {readFileSync} from "node:fs"; import {selection29} from "./candidate-selection.mjs"; const source=JSON.parse(readFileSync("annual-robustness-v19.json","utf8")); const {sourceBlob,protocolCommit,tests,...saved}=JSON.parse(readFileSync("candidate-selection-v29.json","utf8")); assert.deepEqual(selection29(source),saved); console.log("Selection diagnostic reproduced");'
+      - name: Private replay end-to-end
+        working-directory: research/alpha-discovery
+        run: node test-private-replication.mjs
