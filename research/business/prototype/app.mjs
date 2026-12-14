@@ -5,7 +5,7 @@ for(const r of CATALOG){const o=make("option",r.id);o.value=r.id;$("strategy").a
 function ruleDescription(){const r=CATALOG.find(r=>r.id===$("strategy").value);text($("rule-description"),r.family==="sma"?`Long when completed close exceeds its ${r.lookback}-day SMA; otherwise cash.`:r.family==="momentum"?`Long when completed close exceeds close ${r.lookback} days earlier; otherwise cash.`:`Enter on close above prior ${r.lookback}-day high; exit below prior ${r.exit}-day low.`)}
 function clear(){latest=null;$("export").disabled=true;$("report").replaceChildren(make("div","Ready for a new test.","empty"));text($("error"),"")}
 function sync(){const local=$("source").value==="local",audit=$("mode").value==="audit";$("local").hidden=!local;$("audit-fields").hidden=!audit;$("discovery-fields").hidden=audit;$("minimum").max=$("metric").value==="winRate"?"100":"10000";ruleDescription();clear()}
-for(const id of ["source","mode","strategy","metric","minimum","budget","confirmed","rights","csv"])$(id).addEventListener("change",sync);
+for(const id of ["source","mode","strategy","metric","minimum","budget","confirmed","rights","csv"])$(id).addEventListener("change",()=>{if(["source","mode","strategy","metric","minimum"].includes(id))$("confirmed").checked=false;if(id==="source"||id==="csv")$("rights").checked=false;sync()});
 sync();
 function parseCsv(raw){
  const lines=raw.trim().split(/\r?\n/);if(lines.shift()!=="date,open,high,low,close")throw Error("Exact CSV header required: date,open,high,low,close");
@@ -23,13 +23,13 @@ function render(r){
  out.append(make("p",r.limitations.join(" · "),"muted"));
 }
 $("run").addEventListener("click",async()=>{
- clear();$("run").disabled=true;
+ clear();const controls=[...document.querySelectorAll("aside input,aside select,aside button")];controls.forEach(el=>el.disabled=true);
  try{
  const local=$("source").value==="local";let bars,raw,sourceClass;
  if(local){if(!$("rights").checked)throw Error("Reviewed dataset permission required");const f=$("csv").files[0];if(!f||f.size>1000000)throw Error("Choose a CSV under 1 MB");raw=await f.text();bars=parseCsv(raw);sourceClass="USER_ATTESTED_PRIVATE_HISTORICAL"}else{bars=fixture39();raw=JSON.stringify(bars);sourceClass="SYNTHETIC_FIXTURE"}
  const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(raw)),sha256=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join("");
  const r=$("mode").value==="audit"?audit39(bars,{id:$("strategy").value,metric:$("metric").value,minimum:$("minimum").valueAsNumber/100,confirmed:$("confirmed").checked}):discovery39(bars,{budget:$("budget").valueAsNumber});
  latest={...r,sourceClass,sha256,rightsAttested:local,sourceRows:bars.length,privateOnly:true};text($("classification"),local?"User-attested historical data; provenance and rights not independently verified. No public sharing.":"SYNTHETIC DEMO — invented market prices. No actual market edge.");render(latest);$("export").disabled=false;
- }catch(e){text($("error"),String(e.message));}finally{$("run").disabled=false}
+ }catch(e){text($("error"),String(e.message));}finally{controls.forEach(el=>el.disabled=false)}
 });
 $("export").addEventListener("click",()=>{if(!latest)return;const url=URL.createObjectURL(new Blob([JSON.stringify(latest,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="aurora-private-evidence.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
