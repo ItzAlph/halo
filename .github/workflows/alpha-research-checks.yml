@@ -30,6 +30,7 @@ jobs:
           node generate-visuals.mjs
           node generate-audit-visual.mjs
           node generate-selection-visual.mjs
+          node generate-regime-visual.mjs
           git diff --exit-code -- assets/
       - name: Verify saved benchmark audit
         working-directory: research/alpha-discovery
