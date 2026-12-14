@@ -41,7 +41,7 @@ $("extract").addEventListener("click",()=>{
  if(r.unmatched.length)out.append(make("p","Unsupported text on lines: "+r.unmatched.join(", ")));
  const list=make("ul");for(const e of r.evidence)list.append(make("li",(e.timestamp??"Line "+e.line)+" · "+e.field+" · "+e.quote));out.append(list);
  if(r.claim){extracted=r;$("strategy").value=r.claim.id;$("metric").value=r.claim.metric;$("minimum").value=String(r.claim.minimum*100);ruleDescription()}
- if(r.sourceEvidence?.captionIntake)out.append(make("p","Caption-linked audit · "+r.sourceEvidence.captionIntake.cues.length+" cues · speech accuracy unverified.","muted"));out.append(make("p",r.limitations.join(" · "),"muted"));
+ out.append(make("p",r.limitations.join(" · "),"muted"));
  }catch(e){text($("error"),String(e.message))}
 });
 function resetModel(){modelReview=null;$("confirmed").checked=false;$("model-rule-confirm").checked=false;$("model-claim-confirm").checked=false;$("model-evidence").replaceChildren();clear()}
@@ -80,7 +80,7 @@ function render(r){
  const cases=r.cases??r.holdout,base=cases.find(x=>x.bps===10&&x.delay===0),stress=cases.find(x=>x.bps===25&&x.delay===1);
  if(base){const grid=make("div",undefined,"metrics");for(const [k,v] of [["Base return",pct(base.return)],["Stress return",pct(stress.return)],["Max drawdown",pct(base.maxDrawdown)],["Win rate",pct(base.winRate)],["Round trips",String(base.roundTrips)],["Test period",date(base.start)+" – "+date(base.end)]]){const el=make("div",undefined,"metric");el.append(make("small",k),make("strong",v));grid.append(el)}out.append(grid,chart(base.equity),table(["Fee / side","Extra delay","Return","Drawdown","Trades"],cases.map(x=>[x.bps+" bps",x.delay,pct(x.return),pct(x.maxDrawdown),x.roundTrips])))}
  if(r.ledger){out.append(make("h3","Development ledger · "+(r.selected??"no selection")),table(["Rule","Stress return","Status","Reasons"],r.ledger.map(x=>[x.id,pct(x.cases.find(c=>c.bps===25&&c.delay===1).return),x.status,x.reasons.join(", ")||"Passed development screen"])));out.append(make("p","Only the selected candidate receives a later-period test. Re-running the same input can contaminate the holdout.","muted"))}
- if(r.claim)out.append(make("p","Confirmed claim: "+r.claim.id+" "+r.claim.metric+" ≥ "+pct(r.claim.minimum)));if(r.sourceEvidence)out.append(make("p","Transcript-linked hypothetical audit; original market, dates and costs not verified.","muted"));
+ if(r.claim)out.append(make("p","Confirmed claim: "+r.claim.id+" "+r.claim.metric+" ≥ "+pct(r.claim.minimum)));if(r.sourceEvidence)out.append(make("p","Transcript-linked hypothetical audit; original market, dates and costs not verified.","muted"));if(r.sourceEvidence?.captionIntake)out.append(make("p","Caption-linked audit · "+r.sourceEvidence.captionIntake.cues.length+" cues · speech accuracy unverified.","muted"));
  out.append(make("p",r.limitations.join(" · "),"muted"));
 }
 $("run").addEventListener("click",async()=>{
