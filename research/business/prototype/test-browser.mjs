@@ -1,5 +1,6 @@
 // Local browser smoke test; no user data, external web traffic or dependencies.
 import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
 import {createServer} from "node:http";
 import {readFileSync,writeFileSync,existsSync,mkdtempSync,rmSync} from "node:fs";
 import {tmpdir} from "node:os";
@@ -43,6 +44,8 @@ try{
  await click("caption-rights");await click("caption-import");await until(()=>ev("document.getElementById('caption-status').textContent.includes('5 cues imported')"));assert.match(await ev("document.getElementById('transcript').value"),/00:00:00\.125/);checks++;
  await click("transcript-rights");await click("extract");await until(()=>ev("document.getElementById('extraction').textContent.includes('READY FOR CONFIRMATION')"));checks++;
  await click("confirmed");await click("run");await until(()=>ev("!document.getElementById('export').disabled"));assert.match(await ev("document.getElementById('report').textContent"),/Caption-linked audit/);checks++;
+ const downloaded=await ev("(async()=>{let b;const orig=URL.createObjectURL,click=HTMLAnchorElement.prototype.click;URL.createObjectURL=x=>{b=x;return 'blob:mock'};HTMLAnchorElement.prototype.click=function(){};try{document.getElementById('export').click();return b?JSON.parse(await b.text()):null}finally{URL.createObjectURL=orig;HTMLAnchorElement.prototype.click=click}})()");
+ assert.equal(downloaded.sourceEvidence.captionIntake.originalSha256,createHash("sha256").update(cueFile).digest("hex"));assert.equal(downloaded.sourceEvidence.captionIntake.cues[0].startMs,125);assert.equal(downloaded.sourceEvidence.captionIntake.speechAccuracyVerified,false);assert.equal(downloaded.sourceEvidence.sha256,downloaded.sourceEvidence.captionIntake.normalizedSha256);checks++;
  const shot5=await cmd("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});writeFileSync("caption-demo.png",Buffer.from(shot5.data,"base64"));
  await ev("(()=>{const x=document.getElementById('transcript');x.value+=' changed';x.dispatchEvent(new Event('input'));return true})()");assert.equal(await ev("document.getElementById('export').disabled"),true);assert.equal(await ev("document.getElementById('caption-rights').checked"),false);checks++;
  await change("claim-source","model");await click("model-example");await until(()=>ev("document.getElementById('model-bundle').value.includes('MOCK_FIXTURE_NO_INFERENCE')"));
