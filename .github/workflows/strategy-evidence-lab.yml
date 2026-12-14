@@ -1,0 +1,26 @@
+name: Strategy Evidence Lab verification
+on:
+  push:
+    branches: [business/01-ai-strategy-discovery, business/03-ai-strategy-fact-checker]
+    paths:
+      - 'research/business/prototype/**'
+      - '.github/workflows/strategy-evidence-lab.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate prototype scripts and core
+        working-directory: research/business/prototype
+        run: |
+          node --check app.mjs
+          node test.mjs
+          test "$(git hash-object research-core.mjs)" = "83d2c0a86faa4ffab4c11ab1631b178f6dedcc43"
