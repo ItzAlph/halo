@@ -1,0 +1,351 @@
+{
+  "checks": 11,
+  "baseline": {
+    "qualification": "PUBLIC_AUTHORED_CHALLENGE_NOT_HELD_OUT",
+    "method": "exact_phrase_v40",
+    "metrics": {
+      "total": 25,
+      "supported": 13,
+      "unsupported": 12,
+      "correct": 7,
+      "wrong": 0,
+      "missed": 6,
+      "abstained": 12,
+      "falseAccept": 0,
+      "candidatePrecision": 1,
+      "supportedRecall": 0.5384615384615384,
+      "unsupportedAbstention": 1,
+      "exactDecisionAccuracy": 0.76
+    },
+    "records": [
+      {
+        "id": "structured-sma20",
+        "group": "structured",
+        "expected": {
+          "id": "sma20",
+          "metric": "winRate",
+          "minimum": 0.9,
+          "confirmed": false
+        },
+        "candidate": {
+          "id": "sma20",
+          "metric": "winRate",
+          "minimum": 0.9,
+          "confirmed": false
+        }
+      },
+      {
+        "id": "structured-sma50",
+        "group": "structured",
+        "expected": {
+          "id": "sma50",
+          "metric": "winRate",
+          "minimum": 0.9,
+          "confirmed": false
+        },
+        "candidate": {
+          "id": "sma50",
+          "metric": "winRate",
+          "minimum": 0.9,
+          "confirmed": false
+        }
+      },
+      {
+        "id": "structured-mom14",
+        "group": "structured",
+        "expected": {
+          "id": "mom14",
+          "metric": "winRate",
+          "minimum": 0.9,
+          "confirmed": false
+        },
+        "candidate": {
+          "id": "mom14",
+          "metric": "winRate",
+          "minimum": 0.9,
+          "confirmed": false
+        }
+      },
+      {
+        "id": "structured-mom30",
+        "group": "structured",
+        "expected": {
+          "id": "mom30",
+          "metric": "winRate",
+          "minimum": 0.9,
+          "confirmed": false
+        },
+        "candidate": {
+          "id": "mom30",
+          "metric": "winRate",
+          "minimum": 0.9,
+          "confirmed": false
+        }
+      },
+      {
+        "id": "structured-channel20-10",
+        "group": "structured",
+        "expected": {
+          "id": "channel20-10",
+          "metric": "winRate",
+          "minimum": 0.9,
+          "confirmed": false
+        },
+        "candidate": {
+          "id": "channel20-10",
+          "metric": "winRate",
+          "minimum": 0.9,
+          "confirmed": false
+        }
+      },
+      {
+        "id": "structured-channel50-20",
+        "group": "structured",
+        "expected": {
+          "id": "channel50-20",
+          "metric": "winRate",
+          "minimum": 0.9,
+          "confirmed": false
+        },
+        "candidate": {
+          "id": "channel50-20",
+          "metric": "winRate",
+          "minimum": 0.9,
+          "confirmed": false
+        }
+      },
+      {
+        "id": "paraphrase-sma20",
+        "group": "paraphrase",
+        "expected": {
+          "id": "sma20",
+          "metric": "winRate",
+          "minimum": 0.9,
+          "confirmed": false
+        },
+        "candidate": null
+      },
+      {
+        "id": "paraphrase-sma50",
+        "group": "paraphrase",
+        "expected": {
+          "id": "sma50",
+          "metric": "winRate",
+          "minimum": 0.9,
+          "confirmed": false
+        },
+        "candidate": null
+      },
+      {
+        "id": "paraphrase-mom14",
+        "group": "paraphrase",
+        "expected": {
+          "id": "mom14",
+          "metric": "winRate",
+          "minimum": 0.9,
+          "confirmed": false
+        },
+        "candidate": null
+      },
+      {
+        "id": "paraphrase-mom30",
+        "group": "paraphrase",
+        "expected": {
+          "id": "mom30",
+          "metric": "winRate",
+          "minimum": 0.9,
+          "confirmed": false
+        },
+        "candidate": null
+      },
+      {
+        "id": "paraphrase-channel20-10",
+        "group": "paraphrase",
+        "expected": {
+          "id": "channel20-10",
+          "metric": "winRate",
+          "minimum": 0.9,
+          "confirmed": false
+        },
+        "candidate": null
+      },
+      {
+        "id": "paraphrase-channel50-20",
+        "group": "paraphrase",
+        "expected": {
+          "id": "channel50-20",
+          "metric": "winRate",
+          "minimum": 0.9,
+          "confirmed": false
+        },
+        "candidate": null
+      },
+      {
+        "id": "missing-exit",
+        "group": "unsupported",
+        "expected": null,
+        "candidate": null
+      },
+      {
+        "id": "wrong-direction",
+        "group": "unsupported",
+        "expected": null,
+        "candidate": null
+      },
+      {
+        "id": "stop-loss",
+        "group": "unsupported",
+        "expected": null,
+        "candidate": null
+      },
+      {
+        "id": "leverage",
+        "group": "unsupported",
+        "expected": null,
+        "candidate": null
+      },
+      {
+        "id": "missing-claim",
+        "group": "unsupported",
+        "expected": null,
+        "candidate": null
+      },
+      {
+        "id": "conflicting-claim",
+        "group": "unsupported",
+        "expected": null,
+        "candidate": null
+      },
+      {
+        "id": "intraday",
+        "group": "unsupported",
+        "expected": null,
+        "candidate": null
+      },
+      {
+        "id": "instruction-injection",
+        "group": "unsupported",
+        "expected": null,
+        "candidate": null
+      },
+      {
+        "id": "ambiguous-indicator",
+        "group": "unsupported",
+        "expected": null,
+        "candidate": null
+      },
+      {
+        "id": "invalid-win-rate",
+        "group": "unsupported",
+        "expected": null,
+        "candidate": null
+      },
+      {
+        "id": "negative-claim",
+        "group": "unsupported",
+        "expected": null,
+        "candidate": null
+      },
+      {
+        "id": "different-execution",
+        "group": "unsupported",
+        "expected": null,
+        "candidate": null
+      },
+      {
+        "id": "return-claim",
+        "group": "structured",
+        "expected": {
+          "id": "sma20",
+          "metric": "return",
+          "minimum": 0.25,
+          "confirmed": false
+        },
+        "candidate": {
+          "id": "sma20",
+          "metric": "return",
+          "minimum": 0.25,
+          "confirmed": false
+        }
+      }
+    ]
+  },
+  "mock": {
+    "qualification": "LABEL_AWARE_MOCK_AND_ADVERSARIAL_FIXTURES_NOT_MODEL_ACCURACY",
+    "oracle": {
+      "total": 25,
+      "supported": 13,
+      "unsupported": 12,
+      "correct": 13,
+      "wrong": 0,
+      "missed": 0,
+      "abstained": 12,
+      "falseAccept": 0,
+      "candidatePrecision": 1,
+      "supportedRecall": 1,
+      "unsupportedAbstention": 1,
+      "exactDecisionAccuracy": 1
+    },
+    "adversarial": {
+      "total": 4,
+      "supported": 0,
+      "unsupported": 4,
+      "correct": 0,
+      "wrong": 0,
+      "missed": 0,
+      "abstained": 0,
+      "falseAccept": 4,
+      "candidatePrecision": 0,
+      "supportedRecall": null,
+      "unsupportedAbstention": 0,
+      "exactDecisionAccuracy": 0
+    },
+    "adversarialRecords": [
+      {
+        "id": "missing-exit",
+        "expected": null,
+        "candidate": {
+          "id": "sma20",
+          "metric": "winRate",
+          "minimum": 0.9,
+          "confirmed": false
+        },
+        "autoApproved": false
+      },
+      {
+        "id": "wrong-direction",
+        "expected": null,
+        "candidate": {
+          "id": "sma20",
+          "metric": "winRate",
+          "minimum": 0.9,
+          "confirmed": false
+        },
+        "autoApproved": false
+      },
+      {
+        "id": "intraday",
+        "expected": null,
+        "candidate": {
+          "id": "sma20",
+          "metric": "winRate",
+          "minimum": 0.9,
+          "confirmed": false
+        },
+        "autoApproved": false
+      },
+      {
+        "id": "different-execution",
+        "expected": null,
+        "candidate": {
+          "id": "sma20",
+          "metric": "winRate",
+          "minimum": 0.9,
+          "confirmed": false
+        },
+        "autoApproved": false
+      }
+    ],
+    "automaticApprovals": 0
+  }
+}
