@@ -63,6 +63,12 @@ Regime plus risk is positive six of six base periods, five of six under stress; 
 
 The two-year lagged selector failed to improve on fixed SMA and missed the 2023–2024 recovery. It returned +232.89% base / +118.32% stress versus +631.30% / +384.87% for fixed SMA across the 2021–Nov 28, 2026 annual-reset simulation. Neither candidate qualifies for release. [Phase 29](PHASE-29.md) · [Selection JSON](candidate-selection-v29.json). These are compounded annual retrospective outcomes, not a fresh walk-forward test.
 
+## Daily regime diagnostic
+
+![Daily regime stress sensitivity](assets/daily-regime.svg)
+
+Phase 30: 192 retrospective spot cases, exact parity with 128 prior baseline results. Adaptive daily selection slightly outperformed fixed SMA in compounded base results but lagged badly under stress and lost 3.79% under 2026 stress. Not a robust improvement. [Report](PHASE-30.md) · [Data](daily-regime-v30.json).
+
 ## Funding feasibility
 
 ![Gross funding and excess cash-flow budget deteriorate over three historical windows](assets/funding-economics.svg)
@@ -96,6 +102,7 @@ node test-paper-store.mjs
 node generate-visuals.mjs
 node generate-audit-visual.mjs
 node generate-selection-visual.mjs
+node generate-regime-visual.mjs
 ```
 
 The SVG generator uses committed report JSON; it does not fetch raw data. Historical replay itself requires authorized input, the exact pinned source revisions and assumptions in the protocols. Do not commit raw third-party datasets, credentials or private strategy details to this public fork. No model server is started by these commands. [Visual provenance](VISUALS.md) · [Phase 26](PHASE-26.md).
@@ -129,6 +136,7 @@ The SVG generator uses committed report JSON; it does not fetch raw data. Histor
 | [27 — Visual update](VISUALS.md) | Reproducible dashboard, provenance and limitations |
 | [28](PHASE-28.md) | Original benchmark failure audit and data rights gate |
 | [29](PHASE-29.md) | Fail-closed candidate gate and failed lagged selector |
+| [30](PHASE-30.md) | Daily regime diagnostic; stress-sensitive adaptive selection |
 
 ## Next release gates
 
