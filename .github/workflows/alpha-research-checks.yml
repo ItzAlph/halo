@@ -71,3 +71,6 @@ jobs:
         working-directory: research/alpha-discovery
         run: |
           node --input-type=module -e 'import assert from "node:assert/strict"; import {readFileSync} from "node:fs"; import {tests40,extract40,EXAMPLE} from "./transcript-extractor.mjs"; import {audit39,fixture39} from "./autonomous-research.mjs"; const r=tests40(); assert.deepEqual({status:"SYNTHETIC_TRANSCRIPT_ONLY",...r},JSON.parse(readFileSync("transcript-extraction-v40.json","utf8"))); assert.equal(audit39(fixture39(),{...extract40(EXAMPLE).claim,confirmed:true}).verdict,"CLAIM_NOT_MET_ON_TEST"); console.log(JSON.stringify({extraction:r.checks,integration:1,qualification:"SYNTHETIC_TRANSCRIPT_ONLY"}));'
+      - name: ProfitQuarry model evidence review and mock adapter
+        working-directory: research/alpha-discovery
+        run: node test-model-extraction.mjs
