@@ -1,6 +1,10 @@
 # Business 03 — AI Strategy Fact Checker
 Date: 2026-12-13 | Status: proposal | Working name only
 
+## Phase 39 implementation
+
+[Run the local Strategy Evidence Lab](prototype/README.md). Shared pinned research core, six hypothesis rules, claim audit and bounded discovery, private CSV input and JSON evidence export. [Synthetic report visual](prototype/strategy-evidence-lab.svg). This is not a deployed paid product or a real market edge. Browser smoke tests and synthetic screenshot artifacts are configured in GitHub Actions.
+
 ## Thesis
 "Send a trading video or strategy. Get a reproducible backtest, including what the creator left out." Retail traders evaluating social-media advice, educators, systematic traders validating rules, research creators. Web-first upload and public report, mobile share-sheet companion; desktop batch research later. Sell evidence and time savings, not recommendations or accusations of fraud.
 
