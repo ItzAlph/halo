@@ -9,3 +9,6 @@ Audit mode: manually select one of six supported rules, win rate or net return t
 ![ProfitQuarry source workflow](profitquarry-source-workflow.svg)
 
 Working commercial name only; trademark/domain clearance pending. Aurora remains the upstream research identity. No guaranteed profit claims. See research/alpha-discovery PHASE-40.md.
+
+## Verified browser demo
+[Successful Phase 40 CI run](https://github.com/ItzAlph/halo/actions/runs/49193233408): 19 extractor checks, one integration assertion, 12 browser checks. Download the synthetic-product-screenshots artifact for the three actual prototype screenshots. No production deployment or real-market result.
