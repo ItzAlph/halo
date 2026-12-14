@@ -12,10 +12,11 @@ const script=fileURLToPath(new URL("run-private-replication.mjs",import.meta.url
 let checks=0;
 try{
  const files={};for(const asset of ["BTC","ETH"]){const raw=Array.from({length:426},(_,i)=>{const price=100+(asset==="BTC"?i:0.25*i);return [(start-365*day+i*day)/1000,price,price+1,price-1,price,2,10].join(",")}).join("\n")+"\n";const path=join(dir,asset+".csv");writeFileSync(path,raw);files[asset]={raw,path};}
- const manifest={version:1,venue:"Kraken",marketType:"spot",quote:"USD",intervalMinutes:1440,purpose:"internalResearch",studyKind:"VENUE_REPLICATION",start:"2025-01-01",end:"2025-03-02",rights:{reference:"SYNTHETIC_FIXTURE_ONLY",reviewer:"fixture",reviewed:true,reviewDate:"2025-01-01",expires:null,scopes:{internalResearch:true,commercialResearch:false,modelTraining:false,derivedPublication:false,liveUse:false}},files:["BTC","ETH"].map(asset=>({asset,symbol:asset==="BTC"?"XBTUSD":"ETHUSD",sourceRevision:"SYNTHETIC_FIXTURE_ONLY",sourceUrl:"https://example.invalid/fixture",sha256:hash(files[asset].raw)}))};
+ const manifest={version:1,sourceClass:"SYNTHETIC_FIXTURE",venue:"Kraken",marketType:"spot",quote:"USD",intervalMinutes:1440,purpose:"internalResearch",studyKind:"VENUE_REPLICATION",start:"2025-01-01",end:"2025-03-02",rights:{reference:"SYNTHETIC_FIXTURE_ONLY",reviewer:"fixture",reviewed:true,reviewDate:"2025-01-01",expires:null,scopes:{internalResearch:true,commercialResearch:false,modelTraining:false,derivedPublication:false,liveUse:false}},files:["BTC","ETH"].map(asset=>({asset,symbol:asset==="BTC"?"XBTUSD":"ETHUSD",sourceRevision:"SYNTHETIC_FIXTURE_ONLY",sourceUrl:"https://example.invalid/fixture",sha256:hash(files[asset].raw)}))};
  const mp=join(dir,"manifest.json"),out=join(dir,"result.json"),save=m=>writeFileSync(mp,JSON.stringify(m)),run=(dest=out)=>spawnSync(process.execPath,[script,mp,files.BTC.path,files.ETH.path,dest],{encoding:"utf8",timeout:10000});
  save(manifest);let r=run();assert.equal(r.status,0,r.stderr);checks++;
  const report=JSON.parse(readFileSync(out,"utf8"));assert.equal(report.results.length,16);checks++;
+ assert.equal(report.status,"SYNTHETIC_END_TO_END_ONLY");assert.equal(report.sourceClass,"SYNTHETIC_FIXTURE");checks++;
  assert.deepEqual([...new Set(report.results.map(x=>x.arm))].sort(),["cash","momentum","passive","sma"]);checks++;
  assert.ok(report.results.filter(x=>x.arm==="cash").every(x=>x.return===0));checks++;
  assert.ok(report.results.filter(x=>x.arm==="momentum").every(x=>x.return>0));checks++;
