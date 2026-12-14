@@ -4,7 +4,9 @@ const scopes=["internalResearch","commercialResearch","modelTraining","derivedPu
 function gate31(manifest,files,hash,now){
  const fail=m=>{throw Error(m)},date=s=>{if(typeof s!=="string"||!/^\d{4}-\d{2}-\d{2}$/.test(s))fail("bad date");const t=Date.parse(s);if(!Number.isSafeInteger(t)||new Date(t).toISOString().slice(0,10)!==s)fail("bad date");return t};
  if(!manifest||manifest.version!==1||!["Kraken","Bitstamp"].includes(manifest.venue)||manifest.marketType!=="spot"||manifest.quote!=="USD"||manifest.intervalMinutes!==1440||!["internalResearch","commercialResearch","modelTraining"].includes(manifest.purpose))fail("unsupported manifest");
+ if(!["HISTORICAL_MARKET","SYNTHETIC_FIXTURE"].includes(manifest.sourceClass))fail("source classification required");
  const right=manifest.rights;if(!right||typeof right.reference!=="string"||!right.reference.trim()||typeof right.reviewer!=="string"||!right.reviewer.trim()||right.reviewed!==true||!right.scopes||!scopes.every(k=>typeof right.scopes[k]==="boolean")||right.scopes[manifest.purpose]!==true)fail("rights gate");
+ if(manifest.sourceClass==="SYNTHETIC_FIXTURE"&&(manifest.purpose!=="internalResearch"||right.scopes.commercialResearch||right.scopes.modelTraining||right.scopes.derivedPublication||right.scopes.liveUse||manifest.studyKind!=="VENUE_REPLICATION"))fail("fixture scope");
  const review=date(right.reviewDate);if(!Number.isSafeInteger(now)||review>now)fail("review clock");if(right.expires!==null&&date(right.expires)<now)fail("rights expired");
  const start=date(manifest.start),end=date(manifest.end),warmup=365,first=start-warmup*DAY;
  if(end<=start||end+DAY>now||(end-first)/DAY>10000)fail("invalid coverage window");
@@ -26,11 +28,11 @@ function gate31(manifest,files,hash,now){
   if(bars.length!==(end-first)/DAY+1||bars.some((b,i)=>b.t!==first+i*DAY))fail("gap in required window");
   data[m.asset]=bars;lineage.push({asset:m.asset,symbol:m.symbol,sha256:m.sha256,sourceRevision:m.sourceRevision,sourceUrl:m.sourceUrl,rows:bars.length});
  }
- return {status:"INPUT_CONTRACT_PASS_NOT_PERMISSION_PROOF",studyKind:manifest.studyKind,purpose:manifest.purpose,venue:manifest.venue,start:manifest.start,end:manifest.end,lineage,rightsReference:manifest.rights.reference,publicDerivedAllowed:manifest.rights.scopes.derivedPublication,prospectiveEvidence:false,liveExecutionAllowed:false,data};
+ return {status:"INPUT_CONTRACT_PASS_NOT_PERMISSION_PROOF",sourceClass:manifest.sourceClass,studyKind:manifest.studyKind,purpose:manifest.purpose,venue:manifest.venue,start:manifest.start,end:manifest.end,lineage,rightsReference:manifest.rights.reference,publicDerivedAllowed:manifest.rights.scopes.derivedPublication,prospectiveEvidence:false,liveExecutionAllowed:false,data};
 }
 function tests31(hash){
  const start=Date.UTC(2026,0,1),end=start+2*DAY,now=end+DAY,raw=Array.from({length:368},(_,i)=>[(start-365*DAY+i*DAY)/1000,100,102,99,101,2,10].join(",")).join("\n"),files={BTC:raw,ETH:raw};
- const m={version:1,venue:"Kraken",marketType:"spot",quote:"USD",intervalMinutes:1440,purpose:"commercialResearch",studyKind:"VENUE_REPLICATION",start:"2026-01-01",end:"2026-01-03",rights:{reference:"synthetic fixture only",reviewer:"fixture",reviewed:true,reviewDate:"2026-01-01",expires:null,scopes:{internalResearch:true,commercialResearch:true,modelTraining:false,derivedPublication:false,liveUse:false}},files:["BTC","ETH"].map(asset=>({asset,symbol:asset==="BTC"?"XBTUSD":"ETHUSD",sourceRevision:"fixture",sourceUrl:"https://example.invalid/fixture",sha256:hash(raw)}))};
+ const m={version:1,sourceClass:"HISTORICAL_MARKET",venue:"Kraken",marketType:"spot",quote:"USD",intervalMinutes:1440,purpose:"commercialResearch",studyKind:"VENUE_REPLICATION",start:"2026-01-01",end:"2026-01-03",rights:{reference:"synthetic fixture only",reviewer:"fixture",reviewed:true,reviewDate:"2026-01-01",expires:null,scopes:{internalResearch:true,commercialResearch:true,modelTraining:false,derivedPublication:false,liveUse:false}},files:["BTC","ETH"].map(asset=>({asset,symbol:asset==="BTC"?"XBTUSD":"ETHUSD",sourceRevision:"fixture",sourceUrl:"https://example.invalid/fixture",sha256:hash(raw)}))};
  let checks=0;const a=(x,s)=>{if(!x)throw Error(s);checks++},reject=(f,s)=>{let ok=false;try{f()}catch{ok=true}a(ok,s)},copy=x=>JSON.parse(JSON.stringify(x));
  const v=gate31(m,files,hash,now);a(v.data.BTC.length===368&&v.data.ETH.length===368,"coverage");a(!v.prospectiveEvidence&&!v.liveExecutionAllowed&&!v.publicDerivedAllowed,"separate scopes");
  reject(()=>gate31({...m,purpose:"modelTraining"},files,hash,now),"training denied");
@@ -43,6 +45,9 @@ function tests31(hash){
  reject(()=>gate31(m,files,hash,now-1),"incomplete last bar");
  const g=copy(m);g.files[0].symbol="BTCUSDT";reject(()=>gate31(g,files,hash,now),"symbol");
  const h=copy(m);h.rights.scopes.commercialResearch=false;reject(()=>gate31(h,files,hash,now),"commercial scope");
+ const fixture=copy(m);fixture.sourceClass="SYNTHETIC_FIXTURE";reject(()=>gate31(fixture,files,hash,now),"fixture cannot be commercial");
+ fixture.purpose="internalResearch";fixture.rights.scopes.commercialResearch=false;a(gate31(fixture,files,hash,now).sourceClass==="SYNTHETIC_FIXTURE","fixture classification retained");
+ reject(()=>gate31({...m,sourceClass:undefined},files,hash,now),"classification missing");
  return {checks};
 }
 export {gate31,tests31};
