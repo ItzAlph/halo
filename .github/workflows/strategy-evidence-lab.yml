@@ -35,4 +35,5 @@ jobs:
             research/business/prototype/discovery-demo.png
             research/business/prototype/transcript-demo.png
             research/business/prototype/model-review-demo.png
+            research/business/prototype/caption-demo.png
           if-no-files-found: error

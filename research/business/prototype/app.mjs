@@ -1,8 +1,9 @@
 import {CATALOG,fixture39,validate39,discovery39,audit39} from "./research-core.mjs";
 import {EXAMPLE,extract40} from "./transcript-extractor.mjs";
 import {DEMO,fixtureProposal41,proposal41,confirm41} from "./model-evidence-review.mjs";
+import {parse44} from "./caption-intake.mjs";
 const $=id=>document.getElementById(id),text=(el,s)=>{el.textContent=s},make=(tag,s,cls)=>{const el=document.createElement(tag);if(s!==undefined)text(el,s);if(cls)el.className=cls;return el},pct=n=>n===null?"N/A":(100*n).toFixed(2)+"%",date=t=>new Date(t).toISOString().slice(0,10);
-let latest=null,extracted=null,modelReview=null;
+let latest=null,extracted=null,modelReview=null,captionReceipt=null;
 const sha=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),b=>b.toString(16).padStart(2,'0')).join('');
 for(const r of CATALOG){const o=make("option",r.id);o.value=r.id;$("strategy").append(o)}
 function ruleDescription(){const r=CATALOG.find(r=>r.id===$("strategy").value);text($("rule-description"),r.family==="sma"?`Long when completed close exceeds its ${r.lookback}-day SMA; otherwise cash.`:r.family==="momentum"?`Long when completed close exceeds close ${r.lookback} days earlier; otherwise cash.`:`Enter on close above prior ${r.lookback}-day high; exit below prior ${r.exit}-day low.`)}
@@ -11,9 +12,26 @@ function sync(){const local=$("source").value==="local",audit=$("mode").value===
 for(const id of ["source","mode","claim-source","strategy","metric","minimum","budget","confirmed","rights","csv"])$(id).addEventListener("change",()=>{if(["source","mode","claim-source","strategy","metric","minimum"].includes(id))$("confirmed").checked=false;if(id==="source"||id==="csv")$("rights").checked=false;sync()});
 sync();
 function resetExtraction(){extracted=null;$("confirmed").checked=false;$("extraction").replaceChildren();clear()}
-$("transcript").addEventListener("input",()=>{$("transcript-rights").checked=false;resetExtraction()});
+function clearCaption(){captionReceipt=null;text($("caption-status"),"");$("caption-rights").checked=false}
+$("caption-file").addEventListener("change",()=>{clearCaption();$("transcript").value="";$("transcript-rights").checked=false;resetExtraction()});
+$("caption-rights").addEventListener("change",()=>{if(!$("caption-rights").checked){clearCaption();$("transcript").value="";$("transcript-rights").checked=false;resetExtraction()}});
+$("caption-import").addEventListener("click",async()=>{
+ captionReceipt=null;$("transcript").value="";$("transcript-rights").checked=false;resetExtraction();text($("caption-status"),"");
+ const controls=[...document.querySelectorAll("aside input,aside select,aside textarea,aside button")];controls.forEach(el=>el.disabled=true);
+ try{
+ if(!$("caption-rights").checked)throw Error("Confirm caption processing permission.");
+ const f=$("caption-file").files[0];if(!f||f.size>200000)throw Error("Choose an SRT or VTT file under 200 KB.");
+ const format=f.name.toLowerCase().split(".").at(-1),bytes=await f.arrayBuffer();
+ const raw=new TextDecoder("utf-8",{fatal:true}).decode(bytes),parsed=parse44(raw,format);
+ const originalSha256=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),b=>b.toString(16).padStart(2,"0")).join("");
+ captionReceipt={...parsed,originalSha256,originalBytes:bytes.byteLength,normalizedSha256:await sha(parsed.transcript),sourcePermissionAttested:true};
+ $("transcript").value=parsed.transcript;
+ text($("caption-status"),parsed.cues.length+" cues imported · timestamps preserved · transcription unverified. Review and confirm transcript permission separately.");
+ }catch(e){text($("error"),String(e.message))}finally{controls.forEach(el=>el.disabled=false);for(const id of ["strategy","metric","minimum"])$(id).disabled=true}
+});
+$("transcript").addEventListener("input",()=>{clearCaption();$("transcript-rights").checked=false;resetExtraction()});
 $("transcript-rights").addEventListener("change",resetExtraction);
-$("load-example").addEventListener("click",()=>{$("transcript").value=EXAMPLE;$("transcript-rights").checked=false;resetExtraction()});
+$("load-example").addEventListener("click",()=>{clearCaption();$("transcript").value=EXAMPLE;$("transcript-rights").checked=false;resetExtraction()});
 $("extract").addEventListener("click",()=>{
  resetExtraction();try{
  if(!$("transcript-rights").checked)throw Error("Confirm permission to process the transcript.");
@@ -23,7 +41,7 @@ $("extract").addEventListener("click",()=>{
  if(r.unmatched.length)out.append(make("p","Unsupported text on lines: "+r.unmatched.join(", ")));
  const list=make("ul");for(const e of r.evidence)list.append(make("li",(e.timestamp??"Line "+e.line)+" · "+e.field+" · "+e.quote));out.append(list);
  if(r.claim){extracted=r;$("strategy").value=r.claim.id;$("metric").value=r.claim.metric;$("minimum").value=String(r.claim.minimum*100);ruleDescription()}
- out.append(make("p",r.limitations.join(" · "),"muted"));
+ if(r.sourceEvidence?.captionIntake)out.append(make("p","Caption-linked audit · "+r.sourceEvidence.captionIntake.cues.length+" cues · speech accuracy unverified.","muted"));out.append(make("p",r.limitations.join(" · "),"muted"));
  }catch(e){text($("error"),String(e.message))}
 });
 function resetModel(){modelReview=null;$("confirmed").checked=false;$("model-rule-confirm").checked=false;$("model-claim-confirm").checked=false;$("model-evidence").replaceChildren();clear()}
@@ -85,7 +103,7 @@ $("run").addEventListener("click",async()=>{
  const rechecked=extract40($("transcript").value);
  if(JSON.stringify(rechecked)!==JSON.stringify(extracted))throw Error("Transcript changed; extract and confirm again.");
  const hash=await crypto.subtle.digest("SHA-256",new TextEncoder().encode($("transcript").value));
- sourceEvidence={...rechecked,sha256:Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,"0")).join(""),rightsAttested:true,claim:{...rechecked.claim,confirmed:true},originalClaimContextVerified:false};
+ sourceEvidence={...rechecked,sha256:Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,"0")).join(""),rightsAttested:true,claim:{...rechecked.claim,confirmed:true},originalClaimContextVerified:false};if(captionReceipt){if(!$("caption-rights").checked||captionReceipt.normalizedSha256!==sourceEvidence.sha256)throw Error("Caption provenance changed; import again.");sourceEvidence.captionIntake=captionReceipt;}
  }
  const r=$("mode").value==="audit"?audit39(bars,(transcriptMode||modelMode)?sourceEvidence.claim:{id:$("strategy").value,metric:$("metric").value,minimum:$("minimum").valueAsNumber/100,confirmed:$("confirmed").checked}):discovery39(bars,{budget:$("budget").valueAsNumber});
  latest={...r,product:"ProfitQuarry",sourceEvidence,sourceClass,sha256,rightsAttested:local,sourceRows:bars.length,privateOnly:true};text($("classification"),local?"User-attested historical data; provenance and rights not independently verified. No public sharing.":"SYNTHETIC DEMO — invented market prices. No actual market edge.");render(latest);$("export").disabled=false;
