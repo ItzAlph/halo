@@ -93,6 +93,10 @@ Phase 36 adds bounded read-only level2_batch/heartbeat diagnostics, exact decima
 
 ## Market microstructure
 
+![Synthetic prediction calibration](assets/microstructure-prediction.svg)
+
+Phase 38 tested 384 synthetic train/test experiments, 192,000 test opportunities: weak predictable returns did not cover costs, while a deliberately planted strong signal did. This is software calibration, not discovered alpha. [Protocol](PHASE-38-PROTOCOL.md) · [Report](PHASE-38.md) · [Saved results](microstructure-prediction-v38.json).
+
 ![Synthetic displayed liquidity and hypothetical cost fixture](assets/microstructure-depth.svg)
 
 Phase 37 adds spread, imbalance, microprice, depth bands and static displayed-depth sweep costs. Fifteen fixture assertions executed; no actual market observations or executable fills. [Report](PHASE-37.md) · [Synthetic result](microstructure-fixture-v37.json).
@@ -138,6 +142,7 @@ node generate-audit-visual.mjs
 node generate-selection-visual.mjs
 node generate-regime-visual.mjs
 node generate-microstructure-visual.mjs
+node generate-prediction-visual.mjs
 ```
 
 The SVG generator uses committed report JSON; it does not fetch raw data. Historical replay itself requires authorized input, the exact pinned source revisions and assumptions in the protocols. Do not commit raw third-party datasets, credentials or private strategy details to this public fork. No model server is started by these commands. [Visual provenance](VISUALS.md) · [Phase 26](PHASE-26.md).
@@ -179,6 +184,7 @@ The SVG generator uses committed report JSON; it does not fetch raw data. Histor
 | [35](PHASE-35.md) | Eight-asset Coinbase collection and cross-sectional strategies |
 | [36](PHASE-36.md) | Read-only streaming state machine and transport diagnostic |
 | [37](PHASE-37.md) | Market microstructure depth and static sweep diagnostics |
+| [38](PHASE-38.md) | Synthetic causal signal and cost-aware prediction calibration |
 
 ## Next release gates
 
