@@ -32,6 +32,7 @@ jobs:
           node generate-selection-visual.mjs
           node generate-regime-visual.mjs
           node generate-microstructure-visual.mjs
+          node generate-prediction-visual.mjs
           git diff --exit-code -- assets/
       - name: Verify saved benchmark audit
         working-directory: research/alpha-discovery
@@ -57,3 +58,7 @@ jobs:
         working-directory: research/alpha-discovery
         run: |
           node --input-type=module -e 'import assert from "node:assert/strict"; import {readFileSync} from "node:fs"; import {tests37} from "./microstructure.mjs"; const {status,...saved}=JSON.parse(readFileSync("microstructure-fixture-v37.json","utf8")); assert.deepEqual(tests37(),saved); console.log("Microstructure fixture reproduced");'
+      - name: Reproduce saved prediction calibration
+        working-directory: research/alpha-discovery
+        run: |
+          node --input-type=module -e 'import assert from "node:assert/strict"; import {readFileSync} from "node:fs"; import {tests38} from "./microstructure-prediction.mjs"; assert.deepEqual(tests38(),JSON.parse(readFileSync("microstructure-prediction-v38.json","utf8"))); console.log("Prediction calibration reproduced");'
