@@ -1,0 +1,119 @@
+{
+  "status": "SYNTHETIC_SOFTWARE_ONLY",
+  "checks": 15,
+  "fixture": {
+    "status": "DISPLAYED_BOOK_DIAGNOSTIC_ONLY",
+    "products": {
+      "BTC-USD": {
+        "mid": 100,
+        "spreadBps": 20,
+        "topImbalance": 0.3333333333333333,
+        "microprice": 100.03333333333333,
+        "bands": [
+          {
+            "bps": 10,
+            "bidLevels": 1,
+            "askLevels": 1,
+            "bidBase": 2,
+            "askBase": 1,
+            "bidUsd": 199.8,
+            "askUsd": 100.1,
+            "imbalance": 0.3333333333333333
+          },
+          {
+            "bps": 25,
+            "bidLevels": 1,
+            "askLevels": 1,
+            "bidBase": 2,
+            "askBase": 1,
+            "bidUsd": 199.8,
+            "askUsd": 100.1,
+            "imbalance": 0.3333333333333333
+          },
+          {
+            "bps": 50,
+            "bidLevels": 2,
+            "askLevels": 2,
+            "bidBase": 12,
+            "askBase": 21,
+            "bidUsd": 1196.8,
+            "askUsd": 2106.1,
+            "imbalance": -0.2727272727272727
+          }
+        ],
+        "sweeps": [
+          {
+            "referenceUsd": 100,
+            "buy": {
+              "status": "DISPLAYED_DEPTH_ONLY",
+              "requestedBase": 1,
+              "availableBase": 1,
+              "coverage": 1,
+              "vwap": 100.09999999999998,
+              "costBps": 9.999999999999998,
+              "levels": 1
+            },
+            "sell": {
+              "status": "DISPLAYED_DEPTH_ONLY",
+              "requestedBase": 1,
+              "availableBase": 1,
+              "coverage": 1,
+              "vwap": 99.9,
+              "costBps": 9.999999999999998,
+              "levels": 1
+            }
+          },
+          {
+            "referenceUsd": 1000,
+            "buy": {
+              "status": "DISPLAYED_DEPTH_ONLY",
+              "requestedBase": 10,
+              "availableBase": 10,
+              "coverage": 1,
+              "vwap": 100.28,
+              "costBps": 28,
+              "levels": 2
+            },
+            "sell": {
+              "status": "DISPLAYED_DEPTH_ONLY",
+              "requestedBase": 10,
+              "availableBase": 10,
+              "coverage": 1,
+              "vwap": 99.74,
+              "costBps": 26,
+              "levels": 2
+            }
+          },
+          {
+            "referenceUsd": 10000,
+            "buy": {
+              "status": "INSUFFICIENT_DISPLAYED_DEPTH",
+              "requestedBase": 100,
+              "availableBase": 71,
+              "coverage": 0.71,
+              "vwap": null,
+              "costBps": null,
+              "levels": 3
+            },
+            "sell": {
+              "status": "INSUFFICIENT_DISPLAYED_DEPTH",
+              "requestedBase": 100,
+              "availableBase": 62,
+              "coverage": 0.62,
+              "vwap": null,
+              "costBps": null,
+              "levels": 3
+            }
+          }
+        ],
+        "eventTs": 1767225600000,
+        "receivedTs": 1767225600000
+      }
+    },
+    "observedTs": 1767225600000,
+    "sequenceVerified": false,
+    "prospectiveEvidence": false,
+    "liveExecutionAllowed": false,
+    "limitations": "Static displayed book; no queue, cancellations, fees, latency, hidden liquidity or actual fill probability."
+  }
+}
