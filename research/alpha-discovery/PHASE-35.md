@@ -1,0 +1,14 @@
+# Phase 35 — eight-asset Coinbase research
+Protocol 0a95d7a3fb813dd556f61d54b8edf7a09f63b17b. Eight fixed USD products (BTC, ETH, SOL, XRP, ADA, AVAX, LINK, DOGE) supported in adapter code; actual trading/listing/coverage not verified. No additional products substituted. No raw market data downloaded and no licensing permission obtained. 
+## Implementation
+multiasset-replay.mjs: complete synchronized UTC candles, 365-day warmup, final liquidation, fixed cash/passive/SMA/top-three 20-day positive momentum/top-three with 100-day trend filter. Weekly rank at first observation and Monday UTC; lexical tie-break; unused slots cash. Base 10bps and stress 25bps with both execution delays, 20 scenarios; normalized weights self-finance, no leverage, no funding, no cash yield. Reports sampled open drawdown, return, gross, largest weight, fees, turnover and rebalancing days. No intraday liquidity or depth simulation. Fixed present-day universe creates selection/survivorship bias; not point-in-time cross-sectional universe. 
+multiasset-collection.mjs: requires reviewed Coinbase written AI-use permission and scoped evaluation attestation; collects complete windows sequentially (250-day pages), normalized SHA-256 per file and private receipt. Explicit source class, no missing bar imputation, no partial universe. Bundle replay checks current and capture-date permission fields, file integrity, fixed product set and chronology. Attestations do not establish authenticity or legal rights. No raw response byte hashes. run-multiasset-private.mjs collects or replays locally, output outside recognized Git worktrees, exclusive outputs, completion marker; not a power-loss-atomic store. 
+## Verification
+Prior Phase 34 final CI run 49186935135 succeeded. 14 simulator assertions executed in JS, 20 synthetic scenarios. Added integration test for mock HTTP capture (16 pages, 3,408 candles across 8 assets, 60-day replay), SHA-256 mismatch, missing asset, unauthorized requests, missing candle despite correct checksum, private CLI replay and no-overwrite. Registered CI; verify actual run before claiming test pass. No real API call or actual performance result. 
+## Operator commands after written authorization
+Use the same private config fields in Phase 34: start/end, purpose, studyKind, reviewed rights. For the eight-asset universe all products require full coverage. No file templates attest to real consent.
+```sh
+node run-multiasset-private.mjs collect /private/config.json /private/new-universe-bundle
+node run-multiasset-private.mjs replay /private/new-universe-bundle /private/replayed.json
+```
+No actual Aurora inference/training, prospective testing or live release. Next gate is genuine permission and new observations, not another retrospective optimization. Real data, rights contracts and private results must remain outside the public repository.
