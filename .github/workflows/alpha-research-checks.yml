@@ -62,3 +62,7 @@ jobs:
         working-directory: research/alpha-discovery
         run: |
           node --input-type=module -e 'import assert from "node:assert/strict"; import {readFileSync} from "node:fs"; import {tests38} from "./microstructure-prediction.mjs"; assert.deepEqual(tests38(),JSON.parse(readFileSync("microstructure-prediction-v38.json","utf8"))); console.log("Prediction calibration reproduced");'
+      - name: Autonomous discovery and claim audit
+        working-directory: research/alpha-discovery
+        run: |
+          node --input-type=module -e 'import assert from "node:assert/strict"; import {readFileSync} from "node:fs"; import {tests39} from "./autonomous-research.mjs"; const r=tests39(); const expected={status:"SYNTHETIC_SOFTWARE_ONLY",checks:r.checks,discovery:{...r.discovery,sourceClass:"SYNTHETIC_FIXTURE"},audit:{...r.audit,sourceClass:"SYNTHETIC_FIXTURE"}}; assert.deepEqual(expected,JSON.parse(readFileSync("autonomous-research-v39.json","utf8"))); console.log(JSON.stringify({phase39:r.checks,qualification:"SYNTHETIC_ONLY"}));'
