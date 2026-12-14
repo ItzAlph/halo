@@ -7,6 +7,12 @@
 
 ![Engineering verification: 223 regression assertions and 5 filesystem checks, 18 reports, zero prospective sessions](assets/verification.svg)
 
+## Strategy Evidence Lab — product prototype
+
+![Synthetic strategy evidence report](assets/strategy-evidence-lab.svg)
+
+Phase 39 ships a bounded six-hypothesis discovery core and confirmed-claim fact checker, with a private browser prototype on [strategy discovery](https://github.com/ItzAlph/halo/tree/business/01-ai-strategy-discovery/research/business/prototype) and [strategy fact checker](https://github.com/ItzAlph/halo/tree/business/03-ai-strategy-fact-checker/research/business/prototype). Same pinned core, synthetic test results only. [Phase 39](PHASE-39.md).
+
 ## Executive summary
 
 The project extends Aurora-R1 with deterministic research tools, cost-aware simulation, independent accounting, portfolio construction and a prospective paper framework. The original model benchmark is not evidence of positive alpha. Our first positive historical spot results appeared in Phase 18; subsequent tests revealed cost sensitivity, bear-market losses and unresolved statistical uncertainty. The latest verified engineering run ([49182628755](https://github.com/ItzAlph/halo/actions/runs/49182628755)) passed 233 research assertions and five distinct filesystem checks on Linux with Node 22, at commit b73b369. The older verification graphic is a Phase 26 snapshot. No new market observations were collected after Phase 18/20 inputs. The current visuals describe saved results, not a live dashboard.
@@ -185,6 +191,7 @@ The SVG generator uses committed report JSON; it does not fetch raw data. Histor
 | [36](PHASE-36.md) | Read-only streaming state machine and transport diagnostic |
 | [37](PHASE-37.md) | Market microstructure depth and static sweep diagnostics |
 | [38](PHASE-38.md) | Synthetic causal signal and cost-aware prediction calibration |
+| [39](PHASE-39.md) | Shared discovery and fact-check product core |
 
 ## Next release gates
 
