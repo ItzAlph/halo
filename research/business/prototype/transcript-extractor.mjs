@@ -16,7 +16,7 @@ function extract40(raw){
  const accept=(key,value,record)=>{if(Object.hasOwn(fields,key)&&JSON.stringify(fields[key])!==JSON.stringify(value))conflicts.push(key);else fields[key]=value;evidence.push({...record,field:key})};
  for(const [i,line] of raw.split(/\r?\n/).entries()){
  if(!line.trim())continue;
- const match=line.trim().match(/^(?:(\d{1,3}:[0-5]\d(?::[0-5]\d)?)\s+)?(.+)$/);
+ const match=line.trim().match(/^(?:(\d{1,3}:[0-5]\d(?::[0-5]\d)?(?:\.\d{3})?)\s+)?(.+)$/);
  if(!match){unmatched.push(i+1);continue}
  const [,timestamp,body]=match,s=norm(body),record={line:i+1,timestamp:timestamp??null,quote:body};
  const rule=RULES.find(x=>norm(x[1])===s);

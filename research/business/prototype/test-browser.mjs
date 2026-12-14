@@ -6,7 +6,7 @@ import {tmpdir} from "node:os";
 import {join} from "node:path";
 import {spawn} from "node:child_process";
 import {setTimeout as sleep} from "node:timers/promises";
-const files={"/":"index.html","/index.html":"index.html","/style.css":"style.css","/app.mjs":"app.mjs","/research-core.mjs":"research-core.mjs","/transcript-extractor.mjs":"transcript-extractor.mjs","/model-evidence-review.mjs":"model-evidence-review.mjs","/profitquarry-logo-preview.jpg":"profitquarry-logo-preview.jpg"};
+const files={"/":"index.html","/index.html":"index.html","/style.css":"style.css","/app.mjs":"app.mjs","/research-core.mjs":"research-core.mjs","/transcript-extractor.mjs":"transcript-extractor.mjs","/model-evidence-review.mjs":"model-evidence-review.mjs","/profitquarry-logo-preview.jpg":"profitquarry-logo-preview.jpg","/caption-intake.mjs":"caption-intake.mjs"};
 const types={html:"text/html",css:"text/css",mjs:"text/javascript",jpg:"image/jpeg"};
 const server=createServer((req,res)=>{const name=files[req.url];if(!name){res.writeHead(404);res.end();return}res.writeHead(200,{"Content-Type":types[name.split(".").at(-1)]});res.end(readFileSync(new URL(name,import.meta.url)))});
 await new Promise(r=>server.listen(0,"127.0.0.1",r));
@@ -36,6 +36,15 @@ try{
  await ev("(()=>{const x=document.getElementById('transcript');x.value+='\\nUse 10x leverage';x.dispatchEvent(new Event('input'));return true})()");assert.equal(await ev("document.getElementById('export').disabled"),true);checks++;
  await click("transcript-rights");await click("extract");await until(()=>ev("document.getElementById('extraction').textContent.includes('INSUFFICIENT SPECIFICATION')"));checks++;
  await click("confirmed");await click("run");await until(()=>ev("document.getElementById('error').textContent.includes('Extract complete')"));checks++;
+ // Caption workflow: upload authored fixture through the actual browser file input.
+ const cueFile="1\n00:00:00,125 --> 00:00:01,900\nTimeframe: daily\n\n2\n00:00:02,125 --> 00:00:03,900\nPosition: long/cash, full capital\n\n3\n00:00:04,125 --> 00:00:05,900\nExecution: next open\n\n4\n00:00:06,125 --> 00:00:07,900\nLong when completed close exceeds its 20-day SMA; otherwise cash.\n\n5\n00:00:08,125 --> 00:00:09,900\nClaim: win rate at least 90%";
+ await ev("(()=>{const d=new DataTransfer();d.items.add(new File(["+JSON.stringify(cueFile)+"],'fixture.srt',{type:'text/plain'}));const e=document.getElementById('caption-file');e.files=d.files;e.dispatchEvent(new Event('change'));return true})()");
+ await click("caption-import");await until(()=>ev("document.getElementById('error').textContent.includes('caption processing permission')"));checks++;
+ await click("caption-rights");await click("caption-import");await until(()=>ev("document.getElementById('caption-status').textContent.includes('5 cues imported')"));assert.match(await ev("document.getElementById('transcript').value"),/00:00:00\.125/);checks++;
+ await click("transcript-rights");await click("extract");await until(()=>ev("document.getElementById('extraction').textContent.includes('READY FOR CONFIRMATION')"));checks++;
+ await click("confirmed");await click("run");await until(()=>ev("!document.getElementById('export').disabled"));assert.match(await ev("document.getElementById('report').textContent"),/Caption-linked audit/);checks++;
+ const shot5=await cmd("Page.captureScreenshot",{format:"png",captureBeyondViewport:false});writeFileSync("caption-demo.png",Buffer.from(shot5.data,"base64"));
+ await ev("(()=>{const x=document.getElementById('transcript');x.value+=' changed';x.dispatchEvent(new Event('input'));return true})()");assert.equal(await ev("document.getElementById('export').disabled"),true);assert.equal(await ev("document.getElementById('caption-rights').checked"),false);checks++;
  await change("claim-source","model");await click("model-example");await until(()=>ev("document.getElementById('model-bundle').value.includes('MOCK_FIXTURE_NO_INFERENCE')"));
  await click("model-rights");await click("model-review");await until(()=>ev("document.getElementById('model-evidence').textContent.includes('SEMANTIC REVIEW REQUIRED')"));checks++;
  await click("confirmed");await click("run");await until(()=>ev("document.getElementById('error').textContent.includes('human review')"));checks++;

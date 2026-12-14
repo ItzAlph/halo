@@ -22,3 +22,6 @@ Working commercial name only; trademark/domain clearance pending. Aurora remains
 Choose Review local AI proposal. Load the clearly labeled mock example, or run the private local inference CLI in research/alpha-discovery (PHASE-41.md) and paste the exact original text and proposal JSON. Verify each source line and proposed meanings, then confirm test assumptions. No browser model requests; no automatic compilation; no actual inference verified. Exact spans do not establish semantic accuracy. Source hash mismatches block review. Keep all outputs private.
 
 [Verified Phase 41 browser run](https://github.com/ItzAlph/halo/actions/runs/49194109383): 16 browser checks; download synthetic-product-screenshots for four real headless-browser captures. No actual inference or live-market results.
+
+## Phase 44: authorized caption intake
+Choose Structured transcript, import a private SRT or plain WebVTT file, confirm permission and review the normalized text. Millisecond cue times, original caption-byte SHA-256, normalized transcript hash and cue mapping are retained in private audit output. Edits clear imported provenance and confirmation. No speech recognition, video upload, network access or verification of spoken words. Strict nonoverlapping plain cues, at most 15 minutes. See research Phase 44 for audio preparation.
