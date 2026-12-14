@@ -12,3 +12,7 @@ Working commercial name only; trademark/domain clearance pending. Aurora remains
 
 ## Verified browser demo
 [Successful Phase 40 CI run](https://github.com/ItzAlph/halo/actions/runs/49193233408): 19 extractor checks, one integration assertion, 12 browser checks. Download the synthetic-product-screenshots artifact for the three actual prototype screenshots. No production deployment or real-market result.
+
+## Phase 41 local model review
+![Proposal review architecture](profitquarry-model-review.svg)
+Choose Review local AI proposal. Load the clearly labeled mock example, or run the private local inference CLI in research/alpha-discovery (PHASE-41.md) and paste the exact original text and proposal JSON. Verify each source line and proposed meanings, then confirm test assumptions. No browser model requests; no automatic compilation; no actual inference verified. Exact spans do not establish semantic accuracy. Source hash mismatches block review. Keep all outputs private.
