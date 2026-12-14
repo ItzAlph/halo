@@ -46,3 +46,6 @@ jobs:
       - name: Coinbase mock collection and replay
         working-directory: research/alpha-discovery
         run: node test-coinbase-collection.mjs
+      - name: Eight-asset research integration
+        working-directory: research/alpha-discovery
+        run: node test-multiasset.mjs
