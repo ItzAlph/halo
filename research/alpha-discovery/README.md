@@ -91,6 +91,12 @@ Phase 33 adds a read-only Coinbase Exchange adapter (BTC-USD and ETH-USD daily c
 
 Phase 36 adds bounded read-only level2_batch/heartbeat diagnostics, exact decimal book maintenance, freshness and skew checks, and fail-closed state invalidation. No live connection made; 18 state fixture checks executed; transport CI verification pending. [Streaming report](PHASE-36.md).
 
+## Market microstructure
+
+![Synthetic displayed liquidity and hypothetical cost fixture](assets/microstructure-depth.svg)
+
+Phase 37 adds spread, imbalance, microprice, depth bands and static displayed-depth sweep costs. Fifteen fixture assertions executed; no actual market observations or executable fills. [Report](PHASE-37.md) · [Synthetic result](microstructure-fixture-v37.json).
+
 ## Multi-asset research
 
 ![Eight-asset research architecture](assets/multiasset-research.svg)
@@ -131,6 +137,7 @@ node generate-visuals.mjs
 node generate-audit-visual.mjs
 node generate-selection-visual.mjs
 node generate-regime-visual.mjs
+node generate-microstructure-visual.mjs
 ```
 
 The SVG generator uses committed report JSON; it does not fetch raw data. Historical replay itself requires authorized input, the exact pinned source revisions and assumptions in the protocols. Do not commit raw third-party datasets, credentials or private strategy details to this public fork. No model server is started by these commands. [Visual provenance](VISUALS.md) · [Phase 26](PHASE-26.md).
@@ -171,6 +178,7 @@ The SVG generator uses committed report JSON; it does not fetch raw data. Histor
 | [34](PHASE-34.md) | Private Coinbase collection-to-replay pipeline |
 | [35](PHASE-35.md) | Eight-asset Coinbase collection and cross-sectional strategies |
 | [36](PHASE-36.md) | Read-only streaming state machine and transport diagnostic |
+| [37](PHASE-37.md) | Market microstructure depth and static sweep diagnostics |
 
 ## Next release gates
 
