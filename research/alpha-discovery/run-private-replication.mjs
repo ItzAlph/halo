@@ -17,6 +17,6 @@ const load=(path,max)=>{const p=privatePath(path),st=lstatSync(p);if(!st.isFile(
 const dest=privatePath(outPath,true),manifest=JSON.parse(load(manifestPath,100000)),files={BTC:load(btcPath,4000000),ETH:load(ethPath,4000000)},checked=gate31(manifest,files,hash,Date.now());
 if(checked.purpose==="modelTraining")throw Error("this runner is evaluation only");
 const {data,...meta}=checked,r=regime30(data,meta.start,meta.end);
-const result={...meta,status:"PRIVATE_RETROSPECTIVE_REPLICATION_ONLY",engine:"daily-regime-v30",manifestHash:hash(JSON.stringify(manifest)),results:r.out.filter(x=>["cash","passive","sma","momentum"].includes(x.arm)),notes:"Fixed four Phase 19 arms only. Same historical market dates on another venue are not independent economic outcomes. Not prospective or executable evidence."};
+const result={...meta,status:meta.sourceClass==="SYNTHETIC_FIXTURE"?"SYNTHETIC_END_TO_END_ONLY":"PRIVATE_RETROSPECTIVE_REPLICATION_ONLY",engine:"daily-regime-v30",manifestHash:hash(JSON.stringify(manifest)),results:r.out.filter(x=>["cash","passive","sma","momentum"].includes(x.arm)),notes:"Fixed four Phase 19 arms only. Same historical market dates on another venue are not independent economic outcomes. Not prospective or executable evidence."};
 writeFileSync(dest,JSON.stringify(result,null,2)+"\n",{flag:"wx",mode:0o600});
 console.log("Private report written; no market prices printed or uploaded.");
