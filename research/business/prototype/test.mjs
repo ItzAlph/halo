@@ -1,0 +1,1 @@
+import assert from "node:assert/strict";import {tests39,fixture39,audit39} from "./research-core.mjs";const r=tests39();assert.equal(r.checks,16);assert.equal(audit39(fixture39(),{id:"sma20",metric:"winRate",minimum:.9,confirmed:true}).verdict,"CLAIM_NOT_MET_ON_TEST");console.log(JSON.stringify({core:r.checks,product:1,qualification:"SYNTHETIC_ONLY"}));
