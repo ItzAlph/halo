@@ -34,4 +34,4 @@ try{
  await change("source","local");await click("run");await until(()=>ev("document.getElementById('error').textContent.includes('permission')"));checks++;
  assert.equal(await ev("document.getElementById('export').disabled"),true);checks++;
  console.log(JSON.stringify({browserChecks:checks,qualification:"SYNTHETIC_BROWSER_ONLY"}));
-}finally{try{ws?.close()}catch{};if(proc.exitCode===null){proc.kill();await Promise.race([new Promise(r=>proc.once("exit",r)),sleep(2000)])}await new Promise(r=>server.close(r));rmSync(profile,{recursive:true,force:true})}
+}finally{try{ws?.close()}catch{};if(proc.exitCode===null){proc.kill();await Promise.race([new Promise(r=>proc.once("exit",r)),sleep(2000)])}await new Promise(r=>server.close(r));rmSync(profile,{recursive:true,force:true,maxRetries:10,retryDelay:150})}
