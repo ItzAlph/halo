@@ -85,6 +85,12 @@ Phase 34 adds private paginated collection, normalized files, manifest and recei
 
 Phase 33 adds a read-only Coinbase Exchange adapter (BTC-USD and ETH-USD daily candles and level-1 book), private six-column OHLCV intake and explicit AI written-consent checks. 14 adapter fixture assertions and 20 intake assertions executed in JS; no actual Coinbase market data collected. [Integration notes](PHASE-33.md) · [Blocked manifest](coinbase-manifest-example.json).
 
+## Multi-asset research
+
+![Eight-asset research architecture](assets/multiasset-research.svg)
+
+Phase 35 extends Coinbase collection and fixed-rule research to BTC, ETH, SOL, XRP, ADA, AVAX, LINK and DOGE. Five arms, 20 cost/delay scenarios, 14 simulator fixture checks. No actual eight-asset history or new market results. [Protocol](PHASE-35-PROTOCOL.md) · [Implementation and operator commands](PHASE-35.md).
+
 ## Funding feasibility
 
 ![Gross funding and excess cash-flow budget deteriorate over three historical windows](assets/funding-economics.svg)
@@ -157,6 +163,7 @@ The SVG generator uses committed report JSON; it does not fetch raw data. Histor
 | [32](PHASE-32.md) | End-to-end private replay verification and source classification |
 | [33](PHASE-33.md) | Coinbase provider integration and consent gate |
 | [34](PHASE-34.md) | Private Coinbase collection-to-replay pipeline |
+| [35](PHASE-35.md) | Eight-asset Coinbase collection and cross-sectional strategies |
 
 ## Next release gates
 
