@@ -1,11 +1,13 @@
 import {CATALOG,fixture39,validate39,discovery39,audit39} from "./research-core.mjs";
 import {EXAMPLE,extract40} from "./transcript-extractor.mjs";
+import {DEMO,fixtureProposal41,proposal41,confirm41} from "./model-evidence-review.mjs";
 const $=id=>document.getElementById(id),text=(el,s)=>{el.textContent=s},make=(tag,s,cls)=>{const el=document.createElement(tag);if(s!==undefined)text(el,s);if(cls)el.className=cls;return el},pct=n=>n===null?"N/A":(100*n).toFixed(2)+"%",date=t=>new Date(t).toISOString().slice(0,10);
-let latest=null,extracted=null;
+let latest=null,extracted=null,modelReview=null;
+const sha=async s=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),b=>b.toString(16).padStart(2,'0')).join('');
 for(const r of CATALOG){const o=make("option",r.id);o.value=r.id;$("strategy").append(o)}
 function ruleDescription(){const r=CATALOG.find(r=>r.id===$("strategy").value);text($("rule-description"),r.family==="sma"?`Long when completed close exceeds its ${r.lookback}-day SMA; otherwise cash.`:r.family==="momentum"?`Long when completed close exceeds close ${r.lookback} days earlier; otherwise cash.`:`Enter on close above prior ${r.lookback}-day high; exit below prior ${r.exit}-day low.`)}
 function clear(){latest=null;$("export").disabled=true;$("report").replaceChildren(make("div","Ready for a new test.","empty"));text($("error"),"")}
-function sync(){const local=$("source").value==="local",audit=$("mode").value==="audit";$("local").hidden=!local;$("audit-fields").hidden=!audit;$("discovery-fields").hidden=audit;const fromTranscript=audit&&$("claim-source").value==="transcript";$("transcript-fields").hidden=!fromTranscript;for(const id of ["strategy","metric","minimum"])$(id).disabled=fromTranscript;$("minimum").max=$("metric").value==="winRate"?"100":"10000";ruleDescription();clear()}
+function sync(){const local=$("source").value==="local",audit=$("mode").value==="audit";$("local").hidden=!local;$("audit-fields").hidden=!audit;$("discovery-fields").hidden=audit;const fromTranscript=audit&&$("claim-source").value==="transcript",fromModel=audit&&$("claim-source").value==="model";$("transcript-fields").hidden=!fromTranscript;$("model-fields").hidden=!fromModel;for(const id of ["strategy","metric","minimum"])$(id).disabled=fromTranscript||fromModel;$("minimum").max=$("metric").value==="winRate"?"100":"10000";ruleDescription();clear()}
 for(const id of ["source","mode","claim-source","strategy","metric","minimum","budget","confirmed","rights","csv"])$(id).addEventListener("change",()=>{if(["source","mode","claim-source","strategy","metric","minimum"].includes(id))$("confirmed").checked=false;if(id==="source"||id==="csv")$("rights").checked=false;sync()});
 sync();
 function resetExtraction(){extracted=null;$("confirmed").checked=false;$("extraction").replaceChildren();clear()}
@@ -23,6 +25,30 @@ $("extract").addEventListener("click",()=>{
  if(r.claim){extracted=r;$("strategy").value=r.claim.id;$("metric").value=r.claim.metric;$("minimum").value=String(r.claim.minimum*100);ruleDescription()}
  out.append(make("p",r.limitations.join(" · "),"muted"));
  }catch(e){text($("error"),String(e.message))}
+});
+function resetModel(){modelReview=null;$("confirmed").checked=false;$("model-rule-confirm").checked=false;$("model-claim-confirm").checked=false;$("model-evidence").replaceChildren();clear()}
+for(const id of ["model-source","model-bundle"])$(id).addEventListener("input",()=>{$("model-rights").checked=false;resetModel()});
+$("model-rights").addEventListener("change",resetModel);
+for(const id of ["model-rule-confirm","model-claim-confirm"])$(id).addEventListener("change",()=>{$("confirmed").checked=false;clear()});
+$("model-example").addEventListener("click",async()=>{
+ resetModel();$("model-rights").checked=false;
+ $("model-source").value=DEMO;$("model-bundle").value=JSON.stringify({version:"profitquarry-proposal-bundle-v41",sourceSha256:await sha(DEMO),model:"MOCK_FIXTURE_NO_INFERENCE",revision:"fixture",revisionVerified:false,proposal:fixtureProposal41(),qualification:"MOCK_MODEL_ONLY"},null,2);
+});
+async function checkBundle(){
+ const raw=$("model-source").value,b=JSON.parse($("model-bundle").value);
+ if(!b||b.version!=="profitquarry-proposal-bundle-v41"||typeof b.model!=="string"||!b.model.trim()||b.model.length>200||typeof b.revision!=="string"||!b.revision.trim()||b.revision.length>200||b.sourceSha256!==await sha(raw))throw Error("Proposal bundle or exact source hash mismatch.");
+ return {bundle:b,review:proposal41(raw,b.proposal)};
+}
+$("model-review").addEventListener("click",async()=>{
+ resetModel();const controls=[...document.querySelectorAll("aside input,aside select,aside textarea,aside button")];controls.forEach(el=>el.disabled=true);
+ try{
+ if(!$("model-rights").checked)throw Error("Confirm source processing permission.");
+ const {bundle,review}=await checkBundle();modelReview={bundle,review};const out=$("model-evidence");out.append(make("strong",review.status.replaceAll("_"," ")),make("p","Model: "+bundle.model+" · revision not verified"));
+ for(const field of ["missing","uncovered","unresolved"])if(review[field].length)out.append(make("p",field+": "+JSON.stringify(review[field])));
+ for(const line of review.sourceLines){const label=make("label",undefined,"check"),check=make("input");check.type="checkbox";check.dataset.reviewLine=String(line.line);check.addEventListener("change",()=>{$("confirmed").checked=false;clear()});label.append(check,make("span","Line "+line.line+" · "+line.text));out.append(label)}
+ const list=make("ul");for(const e of review.evidence)list.append(make("li","Line "+e.line+" · "+e.field+" · "+e.quote));out.append(list,make("p",review.limitations.join(" · "),"muted"));
+ if(review.candidate){$("strategy").value=review.candidate.id;$("metric").value=review.candidate.metric;$("minimum").value=String(review.candidate.minimum*100);ruleDescription()}
+ }catch(e){text($("error"),String(e.message))}finally{controls.forEach(el=>el.disabled=false);for(const id of ["strategy","metric","minimum"])$(id).disabled=true}
 });
 function parseCsv(raw){
  const lines=raw.trim().split(/\r?\n/);if(lines.shift()!=="date,open,high,low,close")throw Error("Exact CSV header required: date,open,high,low,close");
@@ -46,7 +72,14 @@ $("run").addEventListener("click",async()=>{
  if(local){if(!$("rights").checked)throw Error("Reviewed dataset permission required");const f=$("csv").files[0];if(!f||f.size>1000000)throw Error("Choose a CSV under 1 MB");raw=await f.text();bars=parseCsv(raw);sourceClass="USER_ATTESTED_PRIVATE_HISTORICAL"}else{bars=fixture39();raw=JSON.stringify(bars);sourceClass="SYNTHETIC_FIXTURE"}
  const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(raw)),sha256=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join("");
  const transcriptMode=$("mode").value==="audit"&&$("claim-source").value==="transcript";
+ const modelMode=$("mode").value==="audit"&&$("claim-source").value==="model";
  let sourceEvidence=null;
+ if(modelMode){
+ if(!$("model-rights").checked||!modelReview||!$("confirmed").checked)throw Error("Review model proposal and explicitly confirm before running.");
+ const fresh=await checkBundle();if(JSON.stringify(fresh)!==JSON.stringify(modelReview))throw Error("Source or proposal changed; review again.");
+ const approved=confirm41(fresh.review,{reviewedLines:[...document.querySelectorAll("[data-review-line]:checked")].map(e=>Number(e.dataset.reviewLine)),ruleMeaningConfirmed:$("model-rule-confirm").checked,claimMeaningConfirmed:$("model-claim-confirm").checked,testAssumptionsConfirmed:$("confirmed").checked,sourcePermissionConfirmed:$("model-rights").checked});
+ sourceEvidence={...fresh.review,claim:approved.claim,qualification:approved.qualification,sha256:fresh.bundle.sourceSha256,model:fresh.bundle.model,revision:fresh.bundle.revision,revisionVerified:false,originalClaimContextVerified:false};
+ }
  if(transcriptMode){
  if(!$("transcript-rights").checked||!extracted||extracted.status!=="READY_FOR_CONFIRMATION"||!$("confirmed").checked)throw Error("Extract complete authorized evidence and confirm before running.");
  const rechecked=extract40($("transcript").value);
@@ -54,8 +87,8 @@ $("run").addEventListener("click",async()=>{
  const hash=await crypto.subtle.digest("SHA-256",new TextEncoder().encode($("transcript").value));
  sourceEvidence={...rechecked,sha256:Array.from(new Uint8Array(hash),b=>b.toString(16).padStart(2,"0")).join(""),rightsAttested:true,claim:{...rechecked.claim,confirmed:true},originalClaimContextVerified:false};
  }
- const r=$("mode").value==="audit"?audit39(bars,transcriptMode?sourceEvidence.claim:{id:$("strategy").value,metric:$("metric").value,minimum:$("minimum").valueAsNumber/100,confirmed:$("confirmed").checked}):discovery39(bars,{budget:$("budget").valueAsNumber});
+ const r=$("mode").value==="audit"?audit39(bars,(transcriptMode||modelMode)?sourceEvidence.claim:{id:$("strategy").value,metric:$("metric").value,minimum:$("minimum").valueAsNumber/100,confirmed:$("confirmed").checked}):discovery39(bars,{budget:$("budget").valueAsNumber});
  latest={...r,product:"ProfitQuarry",sourceEvidence,sourceClass,sha256,rightsAttested:local,sourceRows:bars.length,privateOnly:true};text($("classification"),local?"User-attested historical data; provenance and rights not independently verified. No public sharing.":"SYNTHETIC DEMO — invented market prices. No actual market edge.");render(latest);$("export").disabled=false;
- }catch(e){text($("error"),String(e.message));}finally{controls.forEach(el=>el.disabled=false);if($("mode").value==="audit"&&$("claim-source").value==="transcript")for(const id of ["strategy","metric","minimum"])$(id).disabled=true}
+ }catch(e){text($("error"),String(e.message));}finally{controls.forEach(el=>el.disabled=false);if($("mode").value==="audit"&&["transcript","model"].includes($("claim-source").value))for(const id of ["strategy","metric","minimum"])$(id).disabled=true}
 });
 $("export").addEventListener("click",()=>{if(!latest)return;const url=URL.createObjectURL(new Blob([JSON.stringify(latest,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="profitquarry-private-evidence.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
