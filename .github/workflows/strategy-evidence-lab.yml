@@ -24,3 +24,13 @@ jobs:
           node --check app.mjs
           node test.mjs
           test "$(git hash-object research-core.mjs)" = "83d2c0a86faa4ffab4c11ab1631b178f6dedcc43"
+      - name: Headless Chromium browser smoke
+        working-directory: research/business/prototype
+        run: node test-browser.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: synthetic-product-screenshots
+          path: |
+            research/business/prototype/audit-demo.png
+            research/business/prototype/discovery-demo.png
+          if-no-files-found: error
