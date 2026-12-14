@@ -1,0 +1,35 @@
+import {CATALOG,fixture39,validate39,discovery39,audit39} from "./research-core.mjs";
+const $=id=>document.getElementById(id),text=(el,s)=>{el.textContent=s},make=(tag,s,cls)=>{const el=document.createElement(tag);if(s!==undefined)text(el,s);if(cls)el.className=cls;return el},pct=n=>n===null?"N/A":(100*n).toFixed(2)+"%",date=t=>new Date(t).toISOString().slice(0,10);
+let latest=null;
+for(const r of CATALOG){const o=make("option",r.id);o.value=r.id;$("strategy").append(o)}
+function ruleDescription(){const r=CATALOG.find(r=>r.id===$("strategy").value);text($("rule-description"),r.family==="sma"?`Long when completed close exceeds its ${r.lookback}-day SMA; otherwise cash.`:r.family==="momentum"?`Long when completed close exceeds close ${r.lookback} days earlier; otherwise cash.`:`Enter on close above prior ${r.lookback}-day high; exit below prior ${r.exit}-day low.`)}
+function clear(){latest=null;$("export").disabled=true;$("report").replaceChildren(make("div","Ready for a new test.","empty"));text($("error"),"")}
+function sync(){const local=$("source").value==="local",audit=$("mode").value==="audit";$("local").hidden=!local;$("audit-fields").hidden=!audit;$("discovery-fields").hidden=audit;$("minimum").max=$("metric").value==="winRate"?"100":"10000";ruleDescription();clear()}
+for(const id of ["source","mode","strategy","metric","minimum","budget","confirmed","rights","csv"])$(id).addEventListener("change",sync);
+sync();
+function parseCsv(raw){
+ const lines=raw.trim().split(/\r?\n/);if(lines.shift()!=="date,open,high,low,close")throw Error("Exact CSV header required: date,open,high,low,close");
+ const bars=lines.map(line=>{const x=line.split(",");if(x.length!==5||!/^\d{4}-\d{2}-\d{2}$/.test(x[0])||x.slice(1).some(v=>!v.trim()||!Number.isFinite(Number(v))))throw Error("Invalid CSV row");const t=Date.parse(x[0]);if(!Number.isSafeInteger(t)||date(t)!==x[0])throw Error("Invalid date");const [open,high,low,close]=x.slice(1).map(Number);return {t,open,high,low,close}});
+ validate39(bars);if(bars.at(-1).t+86400000>Date.now())throw Error("Incomplete final candle");return bars;
+}
+function table(headers,rows){const wrap=make("div",undefined,"scroll"),t=make("table"),head=make("tr");headers.forEach(x=>head.append(make("th",x)));t.append(head);for(const row of rows){const tr=make("tr");row.forEach(x=>tr.append(make("td",String(x))));t.append(tr)}wrap.append(t);return wrap}
+function chart(points){const ns="http://www.w3.org/2000/svg",svg=document.createElementNS(ns,"svg");svg.setAttribute("viewBox","0 0 600 200");svg.setAttribute("class","chart");svg.setAttribute("role","img");svg.setAttribute("aria-label","Simulated equity at daily opens");const vals=points.map(x=>x.value),lo=Math.min(1,...vals)*.99,hi=Math.max(1,...vals)*1.01,y=v=>185-170*(v-lo)/(hi-lo),path=document.createElementNS(ns,"path");path.setAttribute("d",vals.map((v,i)=>(i?"L":"M")+(15+i*570/(vals.length-1))+" "+y(v)).join(" "));path.setAttribute("fill","none");path.setAttribute("stroke","#63e2b4");path.setAttribute("stroke-width","2.5");svg.append(path);return svg}
+function render(r){
+ const out=$("report");out.replaceChildren(make("p",r.verdict.replaceAll("_"," "),"verdict"));
+ const cases=r.cases??r.holdout,base=cases.find(x=>x.bps===10&&x.delay===0),stress=cases.find(x=>x.bps===25&&x.delay===1);
+ if(base){const grid=make("div",undefined,"metrics");for(const [k,v] of [["Base return",pct(base.return)],["Stress return",pct(stress.return)],["Max drawdown",pct(base.maxDrawdown)],["Win rate",pct(base.winRate)],["Round trips",String(base.roundTrips)],["Test period",date(base.start)+" – "+date(base.end)]]){const el=make("div",undefined,"metric");el.append(make("small",k),make("strong",v));grid.append(el)}out.append(grid,chart(base.equity),table(["Fee / side","Extra delay","Return","Drawdown","Trades"],cases.map(x=>[x.bps+" bps",x.delay,pct(x.return),pct(x.maxDrawdown),x.roundTrips])))}
+ if(r.ledger){out.append(make("h3","Development ledger · "+(r.selected??"no selection")),table(["Rule","Stress return","Status","Reasons"],r.ledger.map(x=>[x.id,pct(x.cases.find(c=>c.bps===25&&c.delay===1).return),x.status,x.reasons.join(", ")||"Passed development screen"])));out.append(make("p","Only the selected candidate receives a later-period test. Re-running the same input can contaminate the holdout.","muted"))}
+ if(r.claim)out.append(make("p","Confirmed claim: "+r.claim.id+" "+r.claim.metric+" ≥ "+pct(r.claim.minimum)));
+ out.append(make("p",r.limitations.join(" · "),"muted"));
+}
+$("run").addEventListener("click",async()=>{
+ clear();$("run").disabled=true;
+ try{
+ const local=$("source").value==="local";let bars,raw,sourceClass;
+ if(local){if(!$("rights").checked)throw Error("Reviewed dataset permission required");const f=$("csv").files[0];if(!f||f.size>1000000)throw Error("Choose a CSV under 1 MB");raw=await f.text();bars=parseCsv(raw);sourceClass="USER_ATTESTED_PRIVATE_HISTORICAL"}else{bars=fixture39();raw=JSON.stringify(bars);sourceClass="SYNTHETIC_FIXTURE"}
+ const digest=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(raw)),sha256=Array.from(new Uint8Array(digest),b=>b.toString(16).padStart(2,"0")).join("");
+ const r=$("mode").value==="audit"?audit39(bars,{id:$("strategy").value,metric:$("metric").value,minimum:$("minimum").valueAsNumber/100,confirmed:$("confirmed").checked}):discovery39(bars,{budget:$("budget").valueAsNumber});
+ latest={...r,sourceClass,sha256,rightsAttested:local,sourceRows:bars.length,privateOnly:true};text($("classification"),local?"User-attested historical data; provenance and rights not independently verified. No public sharing.":"SYNTHETIC DEMO — invented market prices. No actual market edge.");render(latest);$("export").disabled=false;
+ }catch(e){text($("error"),String(e.message));}finally{$("run").disabled=false}
+});
+$("export").addEventListener("click",()=>{if(!latest)return;const url=URL.createObjectURL(new Blob([JSON.stringify(latest,null,2)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="aurora-private-evidence.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)});
