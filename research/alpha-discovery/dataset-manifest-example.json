@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "sourceClass": "HISTORICAL_MARKET",
   "venue": "Kraken",
   "marketType": "spot",
   "quote": "USD",
