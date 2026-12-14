@@ -1,0 +1,16 @@
+# Phase 42 — approved branding and authored extraction challenge
+## Brand
+The user approved the generated ProfitQuarry logo (PQ gemstone/quarry emblem, green growth accent, wordmark). Original PNG 1536×1024, SHA-256 `f3d2cf404eac034d140033df0d890660d46c08213bf2088d81e1c7da835b39be`, Git blob hash `a7a4b0f4a6e9c6b616d210d7358dc92cff7ea1f5`. The local file remains unchanged. The GitHub connector cannot directly ingest the large local binary; a 192×128 JPEG display copy of the original artwork was transferred instead (Git blob `8e14d91704202bdaeebd1b8ea0a6fc95f8965857`, verified identical to the locally generated preview). This is a resampled, compressed derivative, not a redesign or the full-resolution master. The original is not yet stored in GitHub. Both product headers and READMEs show the display copy; research README also includes it. Do not substitute a redrawn logo. Trademark/domain clearance still pending.
+## Verified product branding
+- Discovery [49196707550](https://github.com/ItzAlph/halo/actions/runs/49196707550): succeeded, 16 existing browser checks plus asserted loaded logo natural width 192, four screenshots uploaded.
+- Fact-checker [49196719369](https://github.com/ItzAlph/halo/actions/runs/49196719369): succeeded, same browser checks and logo-load assertion, four screenshots uploaded.
+## Extraction baseline
+25 public, authored cases: 13 supported (7 exact structured cases and 6 paraphrases) and 12 unsupported. Labels were authored with the fixtures, not independently annotated or blind. Exact extractor v40: 7 correct, 6 missed, 12 correct abstentions, 0 wrong or unsupported candidate proposals. Candidate precision 100% on 7 proposals, supported recall 53.85%, exact decision accuracy 76%; unsupported abstention 100% on 12 cases. This is a narrow benchmark, not generalization accuracy.
+Label-aware mock returns all 13 supported labels and abstains on all 12 unsupported cases by construction; not actual model inference. Four deliberately incorrect but structurally valid proposals (missing exit, reversed direction, intraday timeframe, wrong execution) survive exact-span validation as unconfirmed candidates. Zero automatic approvals. Semantic review remains mandatory; structural checks are not semantic proof.
+11 checks executed in JS; saved report and visualization committed; Node CI verification registered. The local-only model runner evaluates all 25 cases against an operator-configured literal-loopback endpoint with revision attestation and explicit benchmark authorization. It preserves adapter errors separately and reports scores with and without errors; no automatic approval. CLI syntax checked in CI when run passes; actual runtime not executed.
+## Local actual model benchmark (after setup)
+Config JSON fields: endpoint, model, revision, sourcePermissionConfirmed:true, runPublicAuthoredChallenge:true. Run:
+```sh
+node run-extraction-benchmark.mjs /private/config.json /private/extraction-report.json
+```
+Only authorized local runtime, no orders or real market data. For a meaningful comparison, next obtain separately authored and independently labeled sources hidden from tuning, and execute actual Aurora and other authorized models on identical cases. No actual inference, no new trading returns, no commercial launch.

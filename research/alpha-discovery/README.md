@@ -9,6 +9,12 @@
 
 ## ProfitQuarry — product prototype
 
+![Approved ProfitQuarry logo — repository display copy](assets/profitquarry-logo-preview.jpg)
+
+![Authored extraction challenge results](assets/profitquarry-extraction-benchmark.svg)
+
+Phase 42 adds the approved logo display copy and a 25-case authored extraction challenge. Exact baseline: 7/13 supported candidates, 12/12 unsupported abstentions; no actual AI model score. [Phase 42](PHASE-42.md).
+
 ![Local model review architecture](assets/profitquarry-model-review.svg)
 
 Phase 41 adds a loopback inference adapter, exact-span model proposal validation and source-hash-bound human review before audit. Mock inference only; actual model accuracy unverified. [Phase 41](PHASE-41.md).
@@ -202,6 +208,7 @@ The SVG generator uses committed report JSON; it does not fetch raw data. Histor
 | [39](PHASE-39.md) | Shared discovery and fact-check product core |
 | [40](PHASE-40.md) | ProfitQuarry rebrand and source-grounded structured extraction |
 | [41](PHASE-41.md) | Local model proposals and explicit semantic review |
+| [42](PHASE-42.md) | Approved ProfitQuarry branding and authored extraction challenge |
 
 ## Next release gates
 
