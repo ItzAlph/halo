@@ -79,3 +79,8 @@ jobs:
         run: |
           node --check run-extraction-benchmark.mjs
           node --input-type=module -e 'import assert from "node:assert/strict"; import {readFileSync} from "node:fs"; import {tests42} from "./extraction-benchmark.mjs"; const r=tests42(); assert.deepEqual(r,JSON.parse(readFileSync("extraction-benchmark-v42.json","utf8"))); console.log(JSON.stringify({phase42:r.checks,baseline:r.baseline.metrics,automaticApprovals:r.mock.automaticApprovals}));'
+      - name: ProfitQuarry model arena loopback integration
+        working-directory: research/alpha-discovery
+        run: |
+          node --check run-model-arena.mjs
+          node test-model-arena.mjs
