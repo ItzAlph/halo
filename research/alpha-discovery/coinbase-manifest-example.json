@@ -1,0 +1,44 @@
+{
+  "version": 1,
+  "sourceClass": "HISTORICAL_MARKET",
+  "venue": "Coinbase",
+  "marketType": "spot",
+  "quote": "USD",
+  "intervalMinutes": 1440,
+  "purpose": "commercialResearch",
+  "studyKind": "VENUE_REPLICATION",
+  "start": "2026-01-01",
+  "end": "2026-09-30",
+  "rights": {
+    "reference": "REPLACE_WITH_PRIVATE_WRITTEN_PERMISSION_REFERENCE",
+    "reviewer": "REPLACE_WITH_REVIEWER",
+    "reviewed": false,
+    "reviewDate": "2026-12-13",
+    "expires": null,
+    "scopes": {
+      "internalResearch": false,
+      "commercialResearch": false,
+      "modelTraining": false,
+      "derivedPublication": false,
+      "liveUse": false
+    },
+    "aiResearchWrittenConsent": false,
+    "aiConsentReference": "REPLACE_WITH_PRIVATE_COINBASE_WRITTEN_CONSENT"
+  },
+  "files": [
+    {
+      "asset": "BTC",
+      "symbol": "BTC-USD",
+      "sourceRevision": "REPLACE_WITH_ARCHIVE_REVISION",
+      "sourceUrl": "https://example.invalid/replace",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "asset": "ETH",
+      "symbol": "ETH-USD",
+      "sourceRevision": "REPLACE_WITH_ARCHIVE_REVISION",
+      "sourceUrl": "https://example.invalid/replace",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ]
+}
