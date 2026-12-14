@@ -7,7 +7,11 @@
 
 ![Engineering verification: 223 regression assertions and 5 filesystem checks, 18 reports, zero prospective sessions](assets/verification.svg)
 
-## Strategy Evidence Lab — product prototype
+## ProfitQuarry — product prototype
+
+![ProfitQuarry source-to-audit workflow](assets/profitquarry-source-workflow.svg)
+
+Phase 40 renames the commercial product ProfitQuarry (working name; clearance pending) and adds a conservative structured transcript extractor with timestamp/line evidence, missing-rule and conflict rejection, explicit confirmation, source hashing and private report export. Aurora remains the research engine. [Phase 40](PHASE-40.md).
 
 ![Synthetic strategy evidence report](assets/strategy-evidence-lab.svg)
 
@@ -192,6 +196,7 @@ The SVG generator uses committed report JSON; it does not fetch raw data. Histor
 | [37](PHASE-37.md) | Market microstructure depth and static sweep diagnostics |
 | [38](PHASE-38.md) | Synthetic causal signal and cost-aware prediction calibration |
 | [39](PHASE-39.md) | Shared discovery and fact-check product core |
+| [40](PHASE-40.md) | ProfitQuarry rebrand and source-grounded structured extraction |
 
 ## Next release gates
 
