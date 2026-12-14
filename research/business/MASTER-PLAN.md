@@ -1,6 +1,10 @@
 # Business 03 — AI Strategy Fact Checker
 Date: 2026-12-13 | Status: proposal | Working name only
 
+## ProfitQuarry — Phase 40
+
+Commercial working name: ProfitQuarry. Aurora remains the research/model identity. [Structured source verification and local app](prototype/README.md). Trademark/domain clearance pending; no registration or purchase. No actual LLM extraction or verified profits.
+
 ## Phase 39 implementation
 
 [Run the local Strategy Evidence Lab](prototype/README.md). Shared pinned research core, six hypothesis rules, claim audit and bounded discovery, private CSV input and JSON evidence export. [Synthetic report visual](prototype/strategy-evidence-lab.svg). This is not a deployed paid product or a real market edge. Browser smoke tests and synthetic screenshot artifacts are configured in GitHub Actions.
